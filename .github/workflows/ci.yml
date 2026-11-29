@@ -76,7 +76,19 @@ jobs:
   # Postgres: ltree, pg_trgm, the immutability trigger and the atomic publish
   # swap are the things most worth testing, and none of them can be faked.
   knowledge-base:
-    runs-on: ubuntu-latest
+    # Pinned, deliberately not ubuntu-latest. That label moved to Ubuntu 26.04
+    # in November 2026, which ships PostgreSQL 18; Ubuntu 24.04 ships 16, which
+    # is what this job, kb/'s Alembic migrations and its tests were written
+    # against. The first failure read "specified cluster '16 main' does not
+    # exist" and the second "no initdb program for version 16 found" — not a
+    # packaging change, just a different major version underneath.
+    #
+    # Pinning keeps the database the code was built for. Moving the knowledge
+    # base to PostgreSQL 18 is a real change to what the schema invariants, the
+    # ltree and pg_trgm usage, the immutability trigger and the atomic publish
+    # swap are tested against, so it wants its own PR and its own decision
+    # rather than arriving as a side effect of a runner label.
+    runs-on: ubuntu-24.04
     env:
       ATUKB_DSN: postgresql://atukb:atukb@127.0.0.1:5432/atukb
     steps:
@@ -87,9 +99,15 @@ jobs:
       # postgres:16 from Docker Hub on every run, which buys nothing here and
       # fails the job outright when the registry is briefly unreachable — as it
       # was on this workflow's first run.
+      # The runner image documents one way to start it — "PostgreSQL service is
+      # disabled by default. Use the following command as a part of your job to
+      # start the service: sudo systemctl start postgresql.service" — so use
+      # that, and keep the versioned cluster start only as a fallback. The old
+      # order relied on the unit name `postgresql@16-main.service`, which the
+      # image never promised and which says 16 twice over.
       - name: Start PostgreSQL
         run: |
-          sudo systemctl start postgresql@16-main.service \
+          sudo systemctl start postgresql.service \
             || sudo pg_ctlcluster 16 main start
           for _ in $(seq 1 30); do pg_isready -q && break; sleep 1; done
           pg_isready
