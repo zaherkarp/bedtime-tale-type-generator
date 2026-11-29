@@ -23,7 +23,8 @@
       },
       "gift": {
         "a": "a pair of glass-grey slippers",
-        "the": "the slippers"
+        "the": "the slippers",
+        "plural": true
       },
       "token": {
         "a": "a single glass-grey slipper",

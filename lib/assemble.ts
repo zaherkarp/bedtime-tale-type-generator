@@ -28,10 +28,12 @@
  */
 
 import {
+  AGREEMENT_FORMS,
   SLOT_PATTERN,
   UNIVERSAL_SLOTS,
   indexSlots,
   scoreGroup,
+  type BindForms,
   type BindValue,
   type Fragment,
   type FragmentGroup,
@@ -288,6 +290,13 @@ export function placeholdersIn(text: string): string[] {
   return [...text.matchAll(SLOT_PATTERN)].map((m) => m[1]);
 }
 
+/** Every placeholder with the grammatical form it asked for, for the audit. */
+export function placeholderRefsIn(
+  text: string,
+): { name: string; form: string | undefined }[] {
+  return [...text.matchAll(SLOT_PATTERN)].map((m) => ({ name: m[1], form: m[2] }));
+}
+
 /**
  * Merge chosen tags into the model: replace within a category, else append.
  *
@@ -336,6 +345,12 @@ function substitute(
       }
 
       const resolved = selectForm(value, form);
+      if (resolved === null) {
+        // An unknown form is a bake error, not something to guess at. Recorded
+        // as "name:form" so the audit's message names the typo.
+        unresolved.add(`${name}:${form}`);
+        return "";
+      }
       if (resolved === "") {
         unresolved.add(name);
         return "";
@@ -351,10 +366,28 @@ function substitute(
   );
 }
 
-/** Pick the requested grammatical form, defaulting to first mention. */
-function selectForm(value: BindValue, form: string | undefined): string {
-  if (typeof value === "string") return value;
-  return form === "the" ? value.the : value.a;
+/**
+ * Pick the requested grammatical form, defaulting to first mention.
+ *
+ * Returns null for a form this engine does not know, so the caller can report
+ * it rather than silently fall back to the introduction form and ship
+ * "{{gift:teh}}" as the gift's full name.
+ *
+ * A plain string value is treated as singular with no distinct later-mention
+ * form, which is what it is: a place name like "the lantern-lit barn" reads
+ * correctly in every position and inflects for nothing.
+ */
+function selectForm(value: BindValue, form: string | undefined): string | null {
+  const forms: BindForms =
+    typeof value === "string" ? { a: value, the: value } : value;
+
+  if (form === undefined) return forms.a;
+  if (form === "the") return forms.the;
+
+  const agreement = AGREEMENT_FORMS[form];
+  if (agreement) return agreement[forms.plural ? 1 : 0];
+
+  return null;
 }
 
 /** True when this offset begins a sentence (start of text, or after . ! ? or a newline). */
