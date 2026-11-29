@@ -78,9 +78,49 @@ export interface BindForms {
   a: string;
   /** Later mentions: "the cloak". */
   the: string;
+  /**
+   * True when the value is grammatically plural, e.g. "a pair of glass-grey
+   * slippers". Defaults to false.
+   *
+   * Reading assembled tellings is how this became necessary. A fragment wrote
+   * "come with {{gift}} ... offering it plainly", which is correct for a cloak
+   * and wrong for a pair of slippers, and nothing in the engine knew the
+   * difference. Rather than ask the bake to write a plural variant of every
+   * fragment that pronominalises a bound value — twice the corpus, and a rule
+   * it would sometimes forget — the flag drives the small closed set of
+   * agreement forms below.
+   */
+  plural?: boolean;
 }
 
 export type BindValue = string | BindForms;
+
+/**
+ * The agreement forms a fragment may ask a bound value for, beyond `a` and
+ * `the`: `{{gift:it}}`, `{{gift:was}}`, and so on.
+ *
+ * Deliberately a closed, tiny set. Each entry is [singular, plural], chosen by
+ * the value's `plural` flag. Anything outside it — including a form on a
+ * universal slot such as `{{hero:the}}`, which means nothing — is a bake error
+ * that `scripts/audit-fragments.ts` fails the build on, rather than something
+ * to resolve approximately.
+ *
+ * Forms that do not inflect need no entry: "had", "did" and "caught" are the
+ * same either way, so a fragment writes them literally.
+ */
+export const AGREEMENT_FORMS: Readonly<Record<string, readonly [string, string]>> = {
+  /** Subject pronoun. */
+  it: ["it", "they"],
+  /** Object pronoun. */
+  them: ["it", "them"],
+  /** Past copula. */
+  was: ["was", "were"],
+  /** Present copula. */
+  is: ["is", "are"],
+};
+
+/** Every form name a placeholder may carry after the colon. */
+export const BIND_FORM_NAMES: readonly string[] = ["the", ...Object.keys(AGREEMENT_FORMS)];
 
 /**
  * One correlated set of frozen values.

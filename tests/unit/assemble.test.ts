@@ -339,3 +339,150 @@ describe("the reviewed cast file and the corpus agree", () => {
     }
   });
 });
+
+describe("bound values agree in number", () => {
+  /** A store whose single fragment asks for every agreement form. */
+  function agreementStore(plural: boolean): FragmentStore {
+    return store([
+      {
+        slotId: "opener",
+        groups: [
+          {
+            tags: [["slot", "opener"]],
+            fragments: [
+              {
+                id: "opener#0",
+                text: "They brought {{gift}} and set {{gift:them}} down. {{gift:it}} {{gift:was}} right. {{gift:the}} {{gift:is}} here.",
+                binds: [
+                  {
+                    gift: plural
+                      ? { a: "a pair of slippers", the: "the slippers", plural: true }
+                      : { a: "a cloak", the: "the cloak" },
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+  }
+
+  it("inflects every form for a plural value", () => {
+    // The defect this exists for: a fragment wrote "come with {{gift}} ...
+    // offering it plainly", which is right for a cloak and wrong for a pair of
+    // slippers, and nothing in the engine knew the difference.
+    const out = assemble({
+      plan: plan(["opener"]),
+      store: agreementStore(true),
+      seed: 1,
+      details: { heroName: "Ada" },
+    });
+    expect(out.text).toContain(
+      "They brought a pair of slippers and set them down. They were right. The slippers are here.",
+    );
+    expect(out.unresolved).toEqual([]);
+  });
+
+  it("leaves a singular value singular", () => {
+    const out = assemble({
+      plan: plan(["opener"]),
+      store: agreementStore(false),
+      seed: 1,
+      details: { heroName: "Ada" },
+    });
+    expect(out.text).toContain(
+      "They brought a cloak and set it down. It was right. The cloak is here.",
+    );
+  });
+
+  it("treats a plain string value as singular", () => {
+    // A place name like "the lantern-lit barn" reads correctly in every
+    // position and inflects for nothing, so it needs no forms object.
+    const s = store([
+      {
+        slotId: "opener",
+        groups: [
+          {
+            tags: [["slot", "opener"]],
+            fragments: [
+              {
+                id: "opener#0",
+                text: "{{place:the}} {{place:was}} lit.",
+                binds: [{ place: "the barn" }],
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+    const out = assemble({ plan: plan(["opener"]), store: s, seed: 1, details: { heroName: "Ada" } });
+    expect(out.text).toContain("The barn was lit.");
+  });
+
+  it("reports an unknown form rather than guessing at it", () => {
+    // Without this, a typo silently renders the introduction form, so
+    // "{{gift:teh}}" would ship the gift's full name mid-sentence.
+    const s = store([
+      {
+        slotId: "opener",
+        groups: [
+          {
+            tags: [["slot", "opener"]],
+            fragments: [
+              {
+                id: "opener#0",
+                text: "Then {{gift:teh}} arrived.",
+                binds: [{ gift: { a: "a cloak", the: "the cloak" } }],
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+    const out = assemble({ plan: plan(["opener"]), store: s, seed: 1, details: { heroName: "Ada" } });
+    expect(out.unresolved).toEqual(["gift:teh"]);
+    expect(out.text).not.toContain("{{");
+  });
+});
+
+describe("the committed corpus agrees in number", () => {
+  it("renders no singular pronoun for a plural gift, over every bundle", () => {
+    // The end-to-end guard: walk enough seeds to exercise both the plural
+    // bundle and the singular ones, and assert the sentences that broke.
+    const corpus: FragmentStore = JSON.parse(
+      readFileSync("data/fragments/cinderella.6-8.medium.json", "utf8"),
+    );
+    const cinderella = ORIGINAL_TALE_TYPES.find((t) => t.id === "cinderella")!;
+    let sawPlural = false;
+    let sawSingular = false;
+
+    for (let i = 0; i < 400; i++) {
+      const seed = tellingSeed({
+        heroName: "Ada",
+        sourceId: "cinderella",
+        ageBand: "6-8",
+        length: "medium",
+        nonce: String(i),
+      });
+      const p = planAtu(cinderella, "6-8", "medium", makeRng(deriveSeed(seed, "plan")));
+      const out = assemble({ plan: p, store: corpus, seed, details: { heroName: "Ada" } });
+      expect(out.unresolved).toEqual([]);
+
+      const gift = out.bindings.gift;
+      const plural = typeof gift !== "string" && gift.plural === true;
+      if (plural) {
+        sawPlural = true;
+        expect(out.text).not.toMatch(/offering it plainly/);
+        expect(out.text).not.toMatch(/set it down/);
+        expect(out.text).not.toMatch(/slippers did what it had come/);
+      } else {
+        sawSingular = true;
+        expect(out.text).not.toMatch(/offering them plainly/);
+      }
+    }
+
+    expect(sawPlural).toBe(true);
+    expect(sawSingular).toBe(true);
+  });
+});

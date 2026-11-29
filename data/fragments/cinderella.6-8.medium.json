@@ -132,7 +132,8 @@
                   },
                   "gift": {
                     "a": "a pair of glass-grey slippers",
-                    "the": "the slippers"
+                    "the": "the slippers",
+                    "plural": true
                   },
                   "token": {
                     "a": "a single glass-grey slipper",
@@ -174,7 +175,7 @@
             },
             {
               "id": "spine:1#g1",
-              "text": "{{helper}} arrived the way sleep arrives, which is to say without being noticed starting. One moment the hearth was a hearth. The next there was company, and the company was kind, and it had brought {{gift}} along, and set it down where {{hero}} could see it without having to decide anything yet.",
+              "text": "{{helper}} arrived the way sleep arrives, which is to say without being noticed starting. One moment the hearth was a hearth. The next there was company, and the company was kind, and it had brought {{gift}} along, and set {{gift:them}} down where {{hero}} could see without having to decide anything yet.",
               "binds": [
                 {
                   "helper": {
@@ -198,7 +199,8 @@
                   },
                   "gift": {
                     "a": "a pair of glass-grey slippers",
-                    "the": "the slippers"
+                    "the": "the slippers",
+                    "plural": true
                   },
                   "token": {
                     "a": "a single glass-grey slipper",
@@ -240,7 +242,7 @@
             },
             {
               "id": "spine:1#g2",
-              "text": "Something gentle had come into the kitchen. {{hero}} knew it before looking, the way you know a window has been opened. It was {{helper}}, come with {{gift}} and nothing at all to ask for, offering it plainly and then waiting, which was the kindest part of the whole evening.",
+              "text": "Something gentle had come into the kitchen. {{hero}} knew it before looking, the way you know a window has been opened. It was {{helper}}, come with {{gift}} and nothing at all to ask for, offering {{gift:them}} plainly and then waiting, which was the kindest part of the whole evening.",
               "binds": [
                 {
                   "helper": {
@@ -264,7 +266,8 @@
                   },
                   "gift": {
                     "a": "a pair of glass-grey slippers",
-                    "the": "the slippers"
+                    "the": "the slippers",
+                    "plural": true
                   },
                   "token": {
                     "a": "a single glass-grey slipper",
@@ -345,7 +348,8 @@
                   },
                   "gift": {
                     "a": "a pair of glass-grey slippers",
-                    "the": "the slippers"
+                    "the": "the slippers",
+                    "plural": true
                   },
                   "token": {
                     "a": "a single glass-grey slipper",
@@ -387,7 +391,7 @@
             },
             {
               "id": "spine:1#e1",
-              "text": "There was {{helper}}, warm as a banked fire and patient as a Sunday. And set down beside {{helper:the}} was {{gift}}, which shimmered the way still water shimmers when a lamp goes by. It was not grand. It was better than grand. It was right, and it was {{hero}}'s, and it had been waiting a while.",
+              "text": "There was {{helper}}, warm as a banked fire and patient as a Sunday. And set down beside {{helper:the}} was {{gift}}, which shimmered the way still water shimmers when a lamp goes by. {{gift:it}} {{gift:was}} not grand. Better than grand, in fact. {{gift:it}} {{gift:was}} right, and {{gift:it}} {{gift:was}} {{hero}}'s, and had been waiting a while.",
               "binds": [
                 {
                   "helper": {
@@ -411,7 +415,8 @@
                   },
                   "gift": {
                     "a": "a pair of glass-grey slippers",
-                    "the": "the slippers"
+                    "the": "the slippers",
+                    "plural": true
                   },
                   "token": {
                     "a": "a single glass-grey slipper",
@@ -477,7 +482,7 @@
             },
             {
               "id": "expansion:after-1#g2",
-              "text": "There are gifts that make a noise and gifts that do not. This one did not. It simply sat there being lovely, and the lovely spread out slowly into the corners of the kitchen, warming the jars and the broom handle and the cold end of the room where nobody usually stood."
+              "text": "There are gifts that make a noise and gifts that do not. This was one of the quiet kind, and the loveliness spread out slowly into the corners of the kitchen, warming the jars and the broom handle and the cold end of the room where nobody usually stood."
             }
           ]
         }
@@ -501,7 +506,7 @@
             },
             {
               "id": "spine:2#g1",
-              "text": "{{gift:the}} did what it had come to do. {{hero}} went out into the evening looking like the evening's best idea, and the lane carried {{them}} gently along to {{gathering}}, where music was doing something soft and there were so many small lamps that the dark had quite given up on the place."
+              "text": "{{gift:the}} did what {{gift:it}} had come to do. {{hero}} went out into the evening looking like the evening's best idea, and the lane carried {{them}} gently along to {{gathering}}, where music was doing something soft and there were so many small lamps that the dark had quite given up on the place."
             },
             {
               "id": "spine:2#g2",

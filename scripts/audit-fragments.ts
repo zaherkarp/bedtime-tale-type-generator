@@ -43,9 +43,9 @@
  */
 
 import { readFileSync, readdirSync } from "node:fs";
-import { UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fragments.ts";
+import { BIND_FORM_NAMES, UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fragments.ts";
 import { planAtu, slotSpace } from "../lib/narration-plan.ts";
-import { assemble, placeholdersIn } from "../lib/assemble.ts";
+import { assemble, placeholderRefsIn } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
 import { getTaleType, ORIGINAL_TALE_TYPES, type AgeBand, type TaleLength } from "../lib/tale-types.ts";
 
@@ -105,12 +105,32 @@ for (const file of readdirSync(DIR).filter((f) => CORPUS_FILE.test(f)).sort()) {
           for (const key of Object.keys(bundle)) boundKeys.add(key);
 
   const allowed = new Set<string>([...UNIVERSAL_SLOTS, ...boundKeys]);
+  const forms = new Set<string>(BIND_FORM_NAMES);
   for (const slot of store.slots)
     for (const group of slot.groups)
       for (const fragment of group.fragments)
-        for (const name of placeholdersIn(fragment.text))
-          if (!allowed.has(name))
-            failures.push(`${file}: fragment ${fragment.id} uses unknown placeholder {{${name}}}`);
+        for (const ref of placeholderRefsIn(fragment.text)) {
+          if (!allowed.has(ref.name)) {
+            failures.push(
+              `${file}: fragment ${fragment.id} uses unknown placeholder {{${ref.name}}}`,
+            );
+            continue;
+          }
+          if (ref.form === undefined) continue;
+          // A grammatical form is only meaningful on a bound value, and only
+          // from the closed set. Checked statically as well as by running,
+          // because a typo in a rarely-selected fragment would otherwise wait
+          // for the telling that happens to pick it.
+          if (!boundKeys.has(ref.name)) {
+            failures.push(
+              `${file}: fragment ${fragment.id} asks for form {{${ref.name}:${ref.form}}}, but ${ref.name} is not a bound value`,
+            );
+          } else if (!forms.has(ref.form)) {
+            failures.push(
+              `${file}: fragment ${fragment.id} asks for unknown form {{${ref.name}:${ref.form}}} (known: ${BIND_FORM_NAMES.join(", ")})`,
+            );
+          }
+        }
 
   // 3-6. Run the corpus.
   const uses = new Map<string, number>();

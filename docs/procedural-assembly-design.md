@@ -2,7 +2,7 @@
 
 Status: layers 1 and 3 are built, with one tale type's corpus and the audit gate.
 The bake script exists but has never run against the live API. See **What building
-it changed** at the end: four things in this document were wrong, and the
+it changed** at the end: five things in this document were wrong, and the
 corrections are recorded there rather than quietly edited in above.
 
 ## What problem this solves
@@ -269,6 +269,30 @@ a label too.
 
 This is also the clearest evidence for the gate itself. The skew was invisible in
 the prose, would never have been caught by reading, and was a real defect.
+
+### 5. A bound value needs grammatical number too
+
+Found by reading the preview output after the merge, and the same shape as
+correction 3. A fragment wrote `come with {{gift}} ... offering it plainly`,
+which is correct for a cloak and wrong for the bundle whose gift is a pair of
+glass-grey slippers. Four more fragments had the same assumption, and a fifth
+assumed it without a placeholder to hang it on.
+
+`BindForms` now carries a `plural` flag, and a fragment asks for the inflected
+form it needs: `{{gift:it}}`, `{{gift:them}}`, `{{gift:was}}`, `{{gift:is}}`.
+The set is deliberately closed and tiny; forms that do not inflect ("had",
+"did", "caught") are written literally. Asking the bake for a plural variant of
+every fragment that pronominalises a bound value would double the corpus for
+nothing and is a rule the bake would sometimes forget.
+
+Two smaller decisions came with it. An unknown form is now an error rather than
+a silent fall back to the introduction form, so `{{gift:teh}}` can no longer
+ship the gift's full name mid-sentence. And the audit validates forms
+statically as well as by running, because a typo in a rarely-selected fragment
+would otherwise wait for the telling that happens to pick it.
+
+The gate did not catch this one: it checks placeholders, not agreement. Reading
+the output did. That is the division of labour the two tools are for.
 
 ### What the numbers say, and what they do not
 
