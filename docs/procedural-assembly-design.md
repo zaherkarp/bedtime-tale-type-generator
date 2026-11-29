@@ -203,119 +203,97 @@ Deleted along the way: `app/api/tale/route.ts`, `app/api/unlock/route.ts`,
 there is nothing to protect, and the rate-limiting gap in the README closes by
 subtraction.
 
+## Resolved: the parent's free-text fields
+
+This was open question 1, and the way it was posed was wrong. It asked whether
+`companions`, `setting` and `lesson` become slot substitutions or tag selectors,
+as though it were one decision. It is three, because the fields are three
+different kinds of thing.
+
+### `companions` — substitution, plus a tag
+
+A companion is a referentially opaque noun phrase. "a grey cat", "my sister
+Mira": any of them drops into `{{companion}}` and the prose stays correct,
+because nothing else has to agree with it. Free text survives here intact.
+
+Substitution alone, though, buys a name mentioned once and then forgotten. For a
+companion to be worth a form field, fragments have to exist that give it
+something to do, and that is what the tag `["carries", "companion"]` selects. So
+both: substitution for the name, a tag for the variants that use it. The
+precondition filter in `lib/assemble.ts` already drops companion-bearing
+fragments when no companion was given.
+
+### `setting` — classified, and spent on one additive paragraph
+
+A setting conditions imagery across a whole telling, so substitution alone is
+the one option worse than doing nothing. Drop "the seaside" into one sentence
+and the other eight paragraphs still say hearth, lane and cindery grate. That is
+a contradiction rather than an omission, and a contradiction is the one failure a
+parent reading aloud cannot smooth over.
+
+So a setting is classified into a baked vocabulary by `lib/settings.ts` and
+selects a **place paragraph** that then quotes the parent's own words. Three
+decisions inside that:
+
+- **A keyword map, not a model.** Classification has to run in a browser,
+  offline, and give the same answer every time so a telling still replays from
+  its seed. The cost is honest: anything outside the map falls to `"other"`, and
+  the vocabulary's reach is exactly that list.
+- **One additive slot, not a tag on every slot.** Conditioning every slot on
+  the setting multiplies the corpus by the size of the vocabulary for every tale
+  type, age band and length — roughly 66 fragments per combination becoming 330.
+  One extra slot costs a single pool, about 14 fragments, and makes
+  contradiction structurally impossible because no other paragraph commits to a
+  place at all. The trade is that a setting colours a telling rather than
+  shaping it.
+- **`"other"` is a pool, not a rejection.** Words that match nothing still get a
+  paragraph, one that quotes them while committing to no imagery, so a typed
+  "a spaceship" is visibly honoured rather than silently dropped.
+
+### `lesson` — dropped from the assembly path
+
+Not on cost grounds. The product's own stance is that a tale carries themes
+rather than a stated moral: `lib/fable-prompt.ts` says the last words belong to
+the wind-down, not to a lesson, and PLAN.md records the decision that fables
+carry themes instead of morals. A user-supplied lesson was already in tension
+with that, and engineering a theme-tag dimension to serve it would have been the
+expensive way to honour a mistake.
+
+`lesson` stays in `lib/schema.ts` and keeps working on the live route. It simply
+never becomes a tag or a slot. A test asserts it is not a known placeholder, and
+the audit's unknown-placeholder check fails the build if a bake reintroduces it.
+
+Worth recording what it is *not*: the fable registry's `themes` cannot serve as
+a ready-made vocabulary here. They are free-form phrases written for human
+reading, like "small does not mean useless", and turning them into a controlled
+vocabulary is its own curation job.
+
+### Two constraints found by building it
+
+**No preposition before `{{setting}}`.** The parent's words land there verbatim
+and their shape is unknown: "Granny's attic" takes "in", "the seaside" takes
+"at", and a fragment cannot know which it will get. So every place fragment lets
+the words stand alone or follow a comma, a colon or a copula. The bake prompt
+now says so explicitly.
+
+**Earliest match wins, not first in the id order.** The first classifier took
+the first setting in `SETTING_IDS` order, and that was wrong rather than merely
+arbitrary: "the long field behind the house" classified as indoor, because
+"house" is an indoor word and indoor sorts first, so a meadow story would have
+got a cosy-room paragraph. Reading position is the better rule, because in these
+phrases the place comes first and trailing material is landmarks. It also fixes
+"a snowy hillside", which the old rule read as meadow.
+
 ## Open questions
 
-1. **Free-text fields.** `companions`, `setting` and `lesson` currently reach
-   the model as prose. Under assembly they become either slot substitutions
-   (safe, limited) or tag selectors over pre-baked variants (richer, bounded by
-   what was baked). Motif selection has the same question. This is the one real
-   product decision and it is not a technical one.
+1. **Motif selection.** `motifCodes` in `lib/schema.ts` lets an ATU request ask
+   for up to three Thompson motifs. It has the same shape as the signature
+   elements — a bounded, validated vocabulary — so it most likely becomes a tag
+   dimension rather than a slot. Not decided, and not urgent: no corpus is baked
+   for it either way.
 2. **Variant count per slot.** Six is a guess. The audit gate measures whether
    it is enough; nothing else will.
 3. **Fragment budget.** 208 ATU types plus 11 fables, times 3 age bands, times
-   3 lengths, times slots, times variants. The incremental nightly bake makes
-   this affordable over time but the total is worth costing before starting.
-
-## What building it changed
-
-Layers 1 and 3 are now in `lib/`, with 42 unit tests, a corpus for one tale type,
-and the audit gate running clean. Four things the design above got wrong only
-became visible once the code ran, which is the argument for having built the
-prototype before the rest.
-
-### 1. ATU expansion slots cannot be topical
-
-The plan originally drew expansion material from `TaleType.signatureElements` and
-gave each chosen element its own slot. The first run produced a Cinderella telling
-that lingered on "a small token that leads to a warm recognition" immediately
-after the cindery-chores beat — four paragraphs before any token existed. Signature
-elements are plot motifs, and a motif cannot be dwelt on before the beat that
-introduces it.
-
-An ATU expansion is now **positional and atmospheric**: "linger on the world
-around the beat you just heard", which is safe anywhere. Signature elements enter
-as model tags instead, which is what this document said in the first place; the
-implementation had quietly promoted them to slots.
-
-Fables are unaffected, because `expansionBeats` is authored world-building rather
-than plot. They keep named slots, distributed in their authored order, since that
-order is meaningful: a walk home belongs after the encounter.
-
-### 2. Binds must be correlated bundles, not per-key candidates
-
-The obvious shape for `bind` is per-key candidate lists, and it is wrong. Drawing
-`gift` and `token` independently produced a telling that handed over a stitched
-cloak and then left a glass slipper on the step. The keys describe one object
-between them, so a whole bundle is chosen at once.
-
-### 3. One string per bound value is not enough
-
-Reading the first assembled tellings turned up two defects in one line:
-`a cloak stitched out of dusk did what it had come to do`. A bound value needs an
-introduction form and a later-mention form (`{{gift}}` and `{{gift:the}}`), and
-the substituter has to supply a capital when a value opens a sentence. Asking the
-bake for capitalised variants of every value would multiply the corpus for nothing
-and is a rule the bake would sometimes forget.
-
-### 4. The plan and the assembler needed separate streams
-
-The audit gate earned its place on its first run by reporting that one expansion
-fragment filled 64% of its slot where three interchangeable fragments should each
-get a third. The cause was not bias in the generator: the narration plan and the
-assembler were both seeded with the telling seed directly, so both drew from the
-same sequence from the same state, and their decisions were coupled. `deriveSeed`
-now gives each consumer a labelled stream. Any new consumer of the seed must take
-a label too.
-
-This is also the clearest evidence for the gate itself. The skew was invisible in
-the prose, would never have been caught by reading, and was a real defect.
-
-### 5. A bound value needs grammatical number too
-
-Found by reading the preview output after the merge, and the same shape as
-correction 3. A fragment wrote `come with {{gift}} ... offering it plainly`,
-which is correct for a cloak and wrong for the bundle whose gift is a pair of
-glass-grey slippers. Four more fragments had the same assumption, and a fifth
-assumed it without a placeholder to hang it on.
-
-`BindForms` now carries a `plural` flag, and a fragment asks for the inflected
-form it needs: `{{gift:it}}`, `{{gift:them}}`, `{{gift:was}}`, `{{gift:is}}`.
-The set is deliberately closed and tiny; forms that do not inflect ("had",
-"did", "caught") are written literally. Asking the bake for a plural variant of
-every fragment that pronominalises a bound value would double the corpus for
-nothing and is a rule the bake would sometimes forget.
-
-Two smaller decisions came with it. An unknown form is now an error rather than
-a silent fall back to the introduction form, so `{{gift:teh}}` can no longer
-ship the gift's full name mid-sentence. And the audit validates forms
-statically as well as by running, because a typo in a rarely-selected fragment
-would otherwise wait for the telling that happens to pick it.
-
-The gate did not catch this one: it checks placeholders, not agreement. Reading
-the output did. That is the division of labour the two tools are for.
-
-### What the numbers say, and what they do not
-
-Over 120 tellings of the committed corpus (37 fragments across 11 slots): no dead
-fragments, no fragment above the 60% dominance limit, mean pairwise trigram
-similarity 0.143 with a maximum of 0.544. Those are regression baselines, not
-evidence of quality. Whether the prose reads as one story is a reading judgement,
-and `npm run tellings:preview` exists to make it cheap to make.
-
-### Still unproven
-
-The corpus committed here was written by a model (Claude Opus 5) directly in a
-working session, to the tag contract, because the environment had no API key. Its
-provenance records `via: "session"` rather than `via: "bake-script"`, and the
-difference is deliberate: it is the same authorship but not the same
-reproducibility. So the architecture's central unknown is **narrower** than it
-was — a model can write interchangeable paragraph variants, and the three rules
-in `scripts/bake-fragments.ts` are what it needed to be told — but it is not
-closed. Whether the bake script elicits the same quality unsupervised, at 208 tale
-types times three age bands times three lengths, is the next thing to find out,
-and it needs a key.
-
-### Still deliberately not built
-
-Title variants (the H1 is a template, as in `lib/mock.ts`), the fable path through
-the audit, per-pronoun-set corpora, and the three open questions below.
+   3 lengths, times slots, times variants, plus the place pool's seven settings.
+   The incremental nightly bake makes this affordable over time but the total is
+   worth costing before starting.

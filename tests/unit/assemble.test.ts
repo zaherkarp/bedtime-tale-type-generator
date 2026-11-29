@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assemble } from "@/lib/assemble";
+import { KNOWN_UNIVERSAL_SLOTS, assemble } from "@/lib/assemble";
 import type { FragmentStore } from "@/lib/fragments";
 import type { NarrationPlan } from "@/lib/narration-plan";
 import { deriveSeed, makeRng, tellingSeed } from "@/lib/seed";
@@ -484,5 +484,107 @@ describe("the committed corpus agrees in number", () => {
 
     expect(sawPlural).toBe(true);
     expect(sawSingular).toBe(true);
+  });
+});
+
+describe("the parent's free-text fields", () => {
+  it("skips an optional slot the corpus has no fragments for", () => {
+    // A corpus baked before the place slot existed has no place pool, and a
+    // typed setting must not be able to break bedtime over it.
+    const s = store([
+      {
+        slotId: "opener",
+        groups: [
+          { tags: [["slot", "opener"]], fragments: [{ id: "o#0", text: "Once." }] },
+        ],
+      },
+    ]);
+    const withPlace = plan(["opener"]);
+    withPlace.slots = [
+      ...withPlace.slots,
+      {
+        id: "place",
+        kind: "place",
+        intent: "the place",
+        tags: [["slot", "place"]],
+        targetWords: 60,
+        optional: true,
+      },
+    ];
+
+    const out = assemble({
+      plan: withPlace,
+      store: s,
+      seed: 1,
+      details: { heroName: "Ada", setting: "the seaside" },
+    });
+    expect(out.text).toContain("Once.");
+    expect(out.choices.map((c) => c.slotId)).toEqual(["opener"]);
+  });
+
+  it("still fails loudly for a mandatory slot with no fragments", () => {
+    // The optional escape hatch must not have widened into tolerating a missing
+    // spine beat, which is a hole in the tale.
+    const s = store([{ slotId: "opener", groups: [] }]);
+    expect(() =>
+      assemble({ plan: plan(["opener"]), store: s, seed: 1, details: { heroName: "Ada" } }),
+    ).toThrow(/No fragments baked/);
+  });
+
+  it("quotes the parent's own words and excludes the wrong place", () => {
+    // Classification picks the pool; the pool quotes the words. A fragment
+    // written for the forest is excluded outright in a sea telling rather than
+    // merely ranked lower, which is what stops a contradiction.
+    const s = store([
+      {
+        slotId: "place",
+        groups: [
+          {
+            tags: [["slot", "place"], ["setting", "sea"]],
+            fragments: [{ id: "place#sea", text: "{{setting}}, and the salt air." }],
+          },
+          {
+            tags: [["slot", "place"], ["setting", "forest"]],
+            fragments: [{ id: "place#forest", text: "{{setting}}, and the pines." }],
+          },
+        ],
+      },
+    ]);
+    const p = plan(["place"]);
+    p.slots = [{ ...p.slots[0], kind: "place", tags: [["slot", "place"]] }];
+    p.modelTags = [["setting", "sea"]];
+
+    const out = assemble({
+      plan: p,
+      store: s,
+      seed: 1,
+      details: { heroName: "Ada", setting: "Brighton beach" },
+    });
+    expect(out.text).toContain("Brighton beach, and the salt air.");
+    expect(out.choices[0].fragmentId).toBe("place#sea");
+  });
+
+  it("does not resolve a lesson placeholder, because lesson is not an assembly input", () => {
+    // Open question 1 resolved: `lesson` is dropped from the assembly path.
+    // The product's own stance is that a tale carries themes rather than a
+    // stated moral — lib/fable-prompt.ts says the last words belong to the
+    // wind-down, not to a lesson — so there is nothing here to tag or
+    // substitute. This test is what stops a future bake quietly reintroducing
+    // it; the audit's unknown-placeholder check fails the build as well.
+    expect(KNOWN_UNIVERSAL_SLOTS).not.toContain("lesson");
+
+    const s = store([
+      {
+        slotId: "opener",
+        groups: [
+          {
+            tags: [["slot", "opener"]],
+            fragments: [{ id: "o#0", text: "A tale about {{lesson}}." }],
+          },
+        ],
+      },
+    ]);
+    const out = assemble({ plan: plan(["opener"]), store: s, seed: 1, details: { heroName: "Ada" } });
+    expect(out.unresolved).toEqual(["lesson"]);
   });
 });

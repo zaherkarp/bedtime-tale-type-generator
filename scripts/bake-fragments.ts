@@ -51,6 +51,7 @@ import { getAgeBand } from "../lib/age-bands.ts";
 import type { BindBundle, FragmentGroup, FragmentStore, SlotFragments } from "../lib/fragments.ts";
 import { getLength } from "../lib/length.ts";
 import { planAtu, slotSpace } from "../lib/narration-plan.ts";
+import { SETTING_IDS, type SettingId } from "../lib/settings.ts";
 import { makeRng } from "../lib/seed.ts";
 import {
   ORIGINAL_TALE_TYPES,
@@ -161,7 +162,14 @@ This is a different job from writing prose, and these constraints are the job:
    were", never "{{they}} was". Use {{name}} for a first mention of a bound
    object and {{name:the}} for every later mention in the same paragraph.
 
-5. EVERY TALE ENDS IN SLEEP. The whole product is a wind-down arc. Nothing
+5. NEVER PUT A PREPOSITION BEFORE {{setting}}. The parent's own words land
+   there verbatim and their shape is unknown: "Granny's attic" takes "in",
+   "the seaside" takes "at", and you cannot tell which you will get. So let the
+   words stand alone, or follow a comma, a colon or a copula. Write
+   "{{setting}}, then." or "The place for tonight was {{setting}}." Never
+   "in {{setting}}".
+
+6. EVERY TALE ENDS IN SLEEP. The whole product is a wind-down arc. Nothing
    frightening, nothing unresolved, no peril. Sentences get shorter and softer as
    the tale goes on, and the final slot lands on a goodnight.
 
@@ -174,11 +182,21 @@ const client = dryRun ? null : new Anthropic();
 const slots: SlotFragments[] = [];
 
 for (const slotId of slotIds) {
-  const prompt = promptFor(slotId);
-  if (dryRun) {
-    console.log(`\n${"=".repeat(72)}\n${slotId}\n${"=".repeat(72)}\n${prompt}`);
-    continue;
-  }
+  // The place slot is the one slot with a tag dimension: a telling's classified
+  // setting selects among its groups, so it needs one group per setting rather
+  // than one group in total. Every other slot is setting-neutral by design —
+  // see the additive-place argument in docs/procedural-assembly-design.md.
+  const settings: (SettingId | null)[] =
+    slotId === "place" ? [...SETTING_IDS] : [null];
+  const groups: FragmentGroup[] = [];
+
+  for (const setting of settings) {
+    const prompt = promptFor(slotId, setting);
+    if (dryRun) {
+      const header = setting ? `${slotId} [setting: ${setting}]` : slotId;
+      console.log(`\n${"=".repeat(72)}\n${header}\n${"=".repeat(72)}\n${prompt}`);
+      continue;
+    }
 
   // `parse()` with `zodOutputFormat` validates the response against the schema,
   // so a malformed batch fails here rather than at assembly time.
@@ -205,17 +223,20 @@ for (const slotId of slotIds) {
   const batch = message.parsed_output;
   if (!batch) throw new Error(`No parsed output for slot ${slotId}`);
 
-  const group: FragmentGroup = {
-    tags: [tagsFor(slotId)],
-    fragments: batch.variants.map((variant, i) => ({
-      id: `${slotId}#g${i}`,
-      text: variant.text.trim(),
-      ...(slotId === binds.introducedAt ? { binds: binds.bundles } : {}),
-    })),
-  };
+    groups.push({
+      tags: setting ? [tagsFor(slotId), ["setting", setting]] : [tagsFor(slotId)],
+      fragments: batch.variants.map((variant, i) => ({
+        id: setting ? `${slotId}#${setting}${i}` : `${slotId}#g${i}`,
+        text: variant.text.trim(),
+        ...(slotId === binds.introducedAt ? { binds: binds.bundles } : {}),
+      })),
+    });
+  }
 
-  slots.push({ slotId, groups: [group] });
-  console.log(`${slotId}: ${group.fragments.length} variants`);
+  if (dryRun) continue;
+  slots.push({ slotId, groups });
+  const total = groups.reduce((n, g) => n + g.fragments.length, 0);
+  console.log(`${slotId}: ${total} variants across ${groups.length} group(s)`);
 }
 
 if (dryRun) {
@@ -251,7 +272,7 @@ function tagsFor(slotId: string): string[] {
   return ["slot", kind, rest];
 }
 
-function promptFor(slotId: string): string {
+function promptFor(slotId: string, setting: SettingId | null): string {
   const slot = referencePlan.slots.find((s) => s.id === slotId);
   const intent =
     slot?.intent ??
@@ -277,6 +298,16 @@ function promptFor(slotId: string): string {
           .join(", ")}`
       : "This tale declares no bound cast, so refer to no named objects at all.",
     "",
+    ...(setting
+      ? [
+          `THIS IS A PLACE PARAGRAPH, for the setting "${setting}".`,
+          setting === "other"
+            ? "The parent typed a place this app has no imagery for, so commit to NO imagery at all: no trees, no sea, no room. Write what is true of anywhere at dusk, and quote their words with {{setting}}."
+            : `Write the ${setting} at dusk: its light, air, sounds and small comforts. Quote the parent's own words with {{setting}} exactly once.`,
+          "Add no plot and no characters. Nothing that happens here may matter later, because this paragraph is optional and most tellings will not have it.",
+          "",
+        ]
+      : []),
     `Write ${variants} interchangeable variants of this one paragraph.`,
   ].join("\n");
 }

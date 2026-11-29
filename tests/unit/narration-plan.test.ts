@@ -132,3 +132,53 @@ describe("slugify", () => {
     );
   });
 });
+
+describe("the place slot", () => {
+  it("appears only when a setting classified, and only once", () => {
+    const without = planAtu(cinderella, "6-8", "medium", makeRng(1), null);
+    expect(without.slots.filter((s) => s.kind === "place")).toEqual([]);
+
+    const withPlace = planAtu(cinderella, "6-8", "medium", makeRng(1), "sea");
+    expect(withPlace.slots.filter((s) => s.kind === "place")).toHaveLength(1);
+  });
+
+  it("sits immediately after the opener, before anything happens in it", () => {
+    // Establishing the place before the spine begins is what keeps it additive:
+    // nothing later has to be revisited, and no other paragraph commits to a
+    // place, so a contradiction is structurally impossible.
+    for (const seed of SEEDS.slice(0, 30)) {
+      const plan = planAtu(cinderella, "6-8", "long", makeRng(seed), "forest");
+      expect(plan.slots[0].kind).toBe("opener");
+      expect(plan.slots[1].kind).toBe("place");
+    }
+  });
+
+  it("is optional, so a corpus with no place pool still tells a story", () => {
+    const plan = planAtu(cinderella, "6-8", "medium", makeRng(1), "snow");
+    const place = plan.slots.find((s) => s.kind === "place")!;
+    expect(place.optional).toBe(true);
+    // Everything else must stay mandatory: a missing spine beat is a hole in
+    // the tale and should stop the build, not be skipped at bedtime.
+    for (const slot of plan.slots.filter((s) => s.kind !== "place")) {
+      expect(slot.optional).toBeUndefined();
+    }
+  });
+
+  it("puts the classified setting in the model, so wrong-place fragments are excluded", () => {
+    const plan = planAtu(cinderella, "6-8", "medium", makeRng(1), "sea");
+    expect(plan.modelTags).toEqual(
+      expect.arrayContaining([["setting", "sea"]]),
+    );
+  });
+
+  it("does not add a setting tag when nothing was typed", () => {
+    const plan = planAtu(cinderella, "6-8", "medium", makeRng(1), null);
+    expect(plan.modelTags.some((t) => t[0] === "setting")).toBe(false);
+  });
+
+  it("is in slotSpace, marked optional, so the bake writes it and the audit forgives it", () => {
+    const space = slotSpace({ spine: cinderella.beats, expansions: "positional" });
+    expect(space.slotIds).toContain("place");
+    expect(space.optionalSlotIds).toEqual(["place"]);
+  });
+});

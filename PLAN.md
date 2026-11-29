@@ -29,6 +29,9 @@ story, regardless of type, decelerate into a soft goodnight.
 | Assembly design     | Short's narration plan over Dias's Improv selection engine | They solve different halves; Improv has no layer that varies *what* is narrated |
 | Assembly granularity| Whole paragraphs, selected never composed        | Short's rule. Seams and agreement bugs live below the paragraph |
 | Oatmeal check       | Improv's `audit` promoted to a CI gate           | Their fragments were hand-written and read; ours are generated in bulk and read by nobody |
+| Companions, assembled | Substituted by name, plus a `carries:companion` tag | A noun phrase is referentially opaque, so free text survives; the tag is what gives it something to do |
+| Setting, assembled  | Classified to a baked vocabulary, spent on one additive paragraph | Substituting raw words into one paragraph contradicts the other eight; conditioning every slot multiplies the corpus fivefold |
+| Lesson, assembled   | Dropped from the assembly path                   | The product's own stance is themes, not a stated moral; the live route keeps the field |
 
 ## Core design
 

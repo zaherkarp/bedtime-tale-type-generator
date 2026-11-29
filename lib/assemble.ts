@@ -20,6 +20,17 @@
  * | `reincorporate` | chosen tags merged into the model between slots           |
  * | `audit`         | `Telling.choices`, consumed by `scripts/audit-fragments.ts`|
  *
+ * Two tag dimensions carry the parent's own form fields, and they work in
+ * opposite ways. A companion is a noun phrase, so any text a parent types drops
+ * into `{{companion}}` and the prose stays correct; what the tag
+ * `["carries", "companion"]` selects is the variants that give the companion
+ * something to do, since a name mentioned once and then forgotten is not worth
+ * a form field. A setting is the opposite: it cannot be substituted safely at
+ * all, because one paragraph naming the seaside while eight others name a
+ * hearth is a contradiction rather than an omission. It is classified into a
+ * baked vocabulary by `lib/settings.ts` and selects a place paragraph that then
+ * quotes the parent's words. See `docs/procedural-assembly-design.md`.
+ *
  * The two additions are the seeded generator (above) and the deck draw, which
  * is Ink's distinction between a shuffle and a cycle. A shuffle picks
  * independently each time; a cycle exhausts its options before repeating. For a
@@ -158,7 +169,13 @@ export function assemble(input: AssembleInput): Telling {
   for (const slot of plan.slots) {
     const groups = slotIndex.get(slot.id);
     if (!groups || groups.length === 0) {
-      // A missing slot is a hole in the bake, not something to paper over with
+      // An optional slot simply does not run. Only the place slot is optional,
+      // and it exists because a parent typed a setting: a corpus baked before
+      // that feature has no place pool, and a typed setting must not be able to
+      // break bedtime. The telling then just does not mention the place.
+      if (slot.optional) continue;
+
+      // Everything else is a hole in the bake, not something to paper over with
       // invented prose. Fail loudly here; the audit runs this path in CI.
       throw new Error(
         `No fragments baked for slot "${slot.id}" of ${store.sourceId} (${store.ageBand}/${store.length})`,

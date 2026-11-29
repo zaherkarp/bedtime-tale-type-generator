@@ -44,8 +44,9 @@ import { getLength, type StoryFamily } from "./length.ts";
 import type { AgeBand, TaleLength, TaleType } from "./tale-types.ts";
 import type { Fable } from "./fables.ts";
 import { shuffled, type Rng } from "./seed.ts";
+import type { SettingId } from "./settings.ts";
 
-export type SlotKind = "opener" | "spine" | "expansion" | "coda";
+export type SlotKind = "opener" | "place" | "spine" | "expansion" | "coda";
 
 export interface Slot {
   /** Stable across tellings and across rebakes: the key a fragment file uses. */
@@ -64,6 +65,18 @@ export interface Slot {
   tags: readonly Tag[];
   /** Roughly how long this paragraph should be. Guidance for the bake. */
   targetWords: number;
+  /**
+   * When true, a telling skips this slot if the corpus has no fragments for it
+   * rather than failing.
+   *
+   * Only the place slot is optional, and it needs to be: it exists because a
+   * parent typed a setting, and a corpus baked before this feature has no place
+   * pool. A hard failure there would mean a typed setting breaks bedtime, which
+   * is a far worse outcome than a telling that quietly does not mention the
+   * place. Every other slot stays mandatory, because a missing spine beat is a
+   * hole in the tale and should stop the build.
+   */
+  optional?: boolean;
 }
 
 export interface NarrationPlan {
@@ -146,6 +159,7 @@ export function planAtu(
   ageBand: AgeBand,
   length: TaleLength,
   rng: Rng,
+  settingId: SettingId | null = null,
 ): NarrationPlan {
   // Drawn before the spine so the element choice is part of what varies between
   // two tellings of the same pick.
@@ -163,6 +177,7 @@ export function planAtu(
     expansions: "positional",
     extraModelTags: foregrounded.map((e) => ["element", slugify(e)] as Tag),
     toneTag: slugify(taleType.tone.split(/[,;]/)[0] ?? ""),
+    settingId,
     ageBand,
     length,
     rng,
@@ -188,6 +203,7 @@ export function planFable(
   ageBand: AgeBand,
   length: TaleLength,
   rng: Rng,
+  settingId: SettingId | null = null,
 ): NarrationPlan {
   return buildPlan({
     sourceKind: "fable",
@@ -201,6 +217,7 @@ export function planFable(
     // telling is *about*, and tagging them lets a fragment written for patience
     // outrank a generic one in a telling that chose patience.
     toneTag: slugify(fable.themes[0] ?? ""),
+    settingId,
     ageBand,
     length,
     rng,
@@ -217,6 +234,8 @@ function buildPlan(input: {
   expansions: "positional" | readonly string[];
   extraModelTags: readonly Tag[];
   toneTag: string;
+  /** The classified setting, or null when the parent typed no place. */
+  settingId: SettingId | null;
   ageBand: AgeBand;
   length: TaleLength;
   rng: Rng;
@@ -277,6 +296,29 @@ function buildPlan(input: {
     },
   ];
 
+  // One additive paragraph for the place, immediately after the opener.
+  //
+  // Additive rather than conditioning: the alternative was to tag every slot
+  // with the setting, which multiplies the corpus by the size of the setting
+  // vocabulary for every tale type, age band and length. One extra slot costs a
+  // single pool and makes contradiction structurally impossible, because no
+  // other paragraph commits to a place at all. The honest trade is that the
+  // setting colours a telling rather than shaping it.
+  //
+  // It sits here, before the spine, so the place is established before anything
+  // happens in it, and so nothing later has to be revisited.
+  if (input.settingId) {
+    slots.push({
+      id: "place",
+      kind: "place",
+      intent:
+        "Settle the listener into the place the parent named, quoting it as {{setting}}. Its light, air, sounds and small comforts. Add no plot and no characters.",
+      tags: [["slot", "place"]],
+      targetWords,
+      optional: true,
+    });
+  }
+
   spine.forEach((beat, index) => {
     slots.push({
       id: `spine:${index}`,
@@ -325,6 +367,11 @@ function buildPlan(input: {
     ...input.extraModelTags.map((t) => t.slice()),
   ];
   if (input.toneTag) modelTags.push(["tone", input.toneTag]);
+  // The classified setting is a model tag, so a place fragment written for the
+  // sea is selected and one written for the forest is excluded outright. It is
+  // added whether or not the place slot ran, because a later slot could be
+  // written for a setting too.
+  if (input.settingId) modelTags.push(["setting", input.settingId]);
 
   return {
     sourceKind: input.sourceKind,
@@ -355,12 +402,17 @@ export function slotSpace(input: {
   spine: readonly string[];
   /** ATU signature elements, or a fable's authored expansion beats. */
   expansions: "positional" | readonly string[];
-}): { slotIds: string[]; } {
+}): { slotIds: string[]; optionalSlotIds: string[] } {
   const spineIds = input.spine.map((_, i) => `spine:${i}`);
   const expansionIds =
     input.expansions === "positional"
       ? input.spine.slice(0, -1).map((_, i) => `expansion:after-${i}`)
       : input.expansions.map((m) => `expansion:${slugify(m)}`);
 
-  return { slotIds: ["opener", ...spineIds, ...expansionIds, "coda"] };
+  return {
+    slotIds: ["opener", "place", ...spineIds, ...expansionIds, "coda"],
+    // The audit reports a missing place pool rather than failing on it: a
+    // corpus baked before the place slot existed is incomplete, not broken.
+    optionalSlotIds: ["place"],
+  };
 }
