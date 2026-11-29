@@ -82,15 +82,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The runner image already ships PostgreSQL 16 with contrib, so we use it
-      # rather than a service container. A service container would pull
-      # postgres:16 from Docker Hub on every run, which buys nothing here and
-      # fails the job outright when the registry is briefly unreachable — as it
-      # was on this workflow's first run.
+      # The runner image ships PostgreSQL 16 with contrib, so we use it rather
+      # than a service container. A service container would pull postgres:16
+      # from Docker Hub on every run, which buys nothing here and fails the job
+      # outright when the registry is briefly unreachable — as it was on this
+      # workflow's first run.
+      #
+      # What it no longer ships is a preconfigured "16 main" cluster. Both
+      # `systemctl start postgresql@16-main.service` and `pg_ctlcluster 16 main
+      # start` need a cluster that already exists, so from some runner image
+      # update onwards this step died on `specified cluster '16 main' does not
+      # exist` and every later step was skipped. So create the cluster when it
+      # is absent, and leave an image that does ship one alone.
+      #
+      # The port is pinned because ATUKB_DSN above names 5432: left to itself,
+      # pg_createcluster takes the next free port, and the job would then fail
+      # further down in a way that says nothing about the real cause.
       - name: Start PostgreSQL
         run: |
-          sudo systemctl start postgresql@16-main.service \
-            || sudo pg_ctlcluster 16 main start
+          if ! pg_lsclusters -h | awk '{print $1, $2}' | grep -qx "16 main"; then
+            sudo pg_createcluster 16 main --port 5432
+          fi
+          sudo pg_ctlcluster 16 main start \
+            || sudo systemctl start postgresql@16-main.service || true
           for _ in $(seq 1 30); do pg_isready -q && break; sleep 1; done
           pg_isready
           sudo -u postgres psql -v ON_ERROR_STOP=1 \
