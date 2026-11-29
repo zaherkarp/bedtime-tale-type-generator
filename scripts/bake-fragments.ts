@@ -50,7 +50,7 @@ import { z } from "zod";
 import { getAgeBand } from "../lib/age-bands.ts";
 import type { BindBundle, FragmentGroup, FragmentStore, SlotFragments } from "../lib/fragments.ts";
 import { getLength } from "../lib/length.ts";
-import { planAtu, slotSpace } from "../lib/narration-plan.ts";
+import { planAtu, slotSpace, slotTag } from "../lib/narration-plan.ts";
 import { SETTING_IDS, type SettingId } from "../lib/settings.ts";
 import { makeRng } from "../lib/seed.ts";
 import {
@@ -224,7 +224,7 @@ for (const slotId of slotIds) {
   if (!batch) throw new Error(`No parsed output for slot ${slotId}`);
 
     groups.push({
-      tags: setting ? [tagsFor(slotId), ["setting", setting]] : [tagsFor(slotId)],
+      tags: setting ? [slotTag(slotId), ["setting", setting]] : [slotTag(slotId)],
       fragments: batch.variants.map((variant, i) => ({
         id: setting ? `${slotId}#${setting}${i}` : `${slotId}#g${i}`,
         text: variant.text.trim(),
@@ -264,13 +264,6 @@ console.log(`\nWrote ${outPath}. Now run: npm run fragments:audit`);
 
 // ---------------------------------------------------------------------------
 
-
-function tagsFor(slotId: string): string[] {
-  if (slotId === "opener") return ["slot", "opener"];
-  if (slotId === "coda") return ["slot", "coda"];
-  const [kind, rest] = slotId.split(":");
-  return ["slot", kind, rest];
-}
 
 function promptFor(slotId: string, setting: SettingId | null): string {
   const slot = referencePlan.slots.find((s) => s.id === slotId);

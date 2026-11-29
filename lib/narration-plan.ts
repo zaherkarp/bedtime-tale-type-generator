@@ -118,6 +118,28 @@ const FOREGROUND_ELEMENTS: Record<TaleLength, number> = {
 const MIN_WORDS_PER_SLOT = 40;
 const MAX_WORDS_PER_SLOT = 150;
 
+/**
+ * The tag that identifies a slot, derived from its id.
+ *
+ * This exists because the bake script had its own copy of this logic and it
+ * drifted. Its version special-cased `opener` and `coda`, then split the rest on
+ * ":" — so `place`, which has no colon, produced `["slot", "place", undefined]`,
+ * which `JSON.stringify` writes as `["slot", "place", null]`. Reloaded, that tag
+ * no longer matches the plan's `["slot", "place"]`, `scoreGroup` excludes every
+ * place group, and a telling with a setting throws instead of telling a story.
+ * Nothing caught it because the committed corpus was written by hand with the
+ * right tags, so only a real bake would have produced the broken ones.
+ *
+ * So both sides call this, and `tests/unit/narration-plan.test.ts` asserts that
+ * every slot id in `slotSpace` round-trips to exactly the tag the plan emits.
+ * No special cases: an id without a colon gets a two-element tag, an id with one
+ * gets three.
+ */
+export function slotTag(slotId: string): Tag {
+  const [kind, rest] = slotId.split(":");
+  return rest === undefined ? ["slot", kind] : ["slot", kind, rest];
+}
+
 /** A stable, filename- and tag-safe key for a piece of expansion material. */
 export function slugify(text: string): string {
   return text
@@ -291,7 +313,7 @@ function buildPlan(input: {
       id: "opener",
       kind: "opener",
       intent: `Open the tale: establish ${input.title} as a gentle night-time world and bring the listener in.`,
-      tags: [["slot", "opener"]],
+      tags: [slotTag("opener")],
       targetWords,
     },
   ];
@@ -313,7 +335,7 @@ function buildPlan(input: {
       kind: "place",
       intent:
         "Settle the listener into the place the parent named, quoting it as {{setting}}. Its light, air, sounds and small comforts. Add no plot and no characters.",
-      tags: [["slot", "place"]],
+      tags: [slotTag("place")],
       targetWords,
       optional: true,
     });
@@ -324,7 +346,7 @@ function buildPlan(input: {
       id: `spine:${index}`,
       kind: "spine",
       intent: beat,
-      tags: [["slot", "spine", String(index)]],
+      tags: [slotTag(`spine:${index}`)],
       targetWords,
     });
 
@@ -338,14 +360,14 @@ function buildPlan(input: {
               id: `expansion:after-${index}`,
               kind: "expansion",
               intent: `Linger on the world around the previous beat (${beat}): its sounds, textures, warmth and small kindnesses. Add no new plot.`,
-              tags: [["slot", "expansion", `after-${index}`]],
+              tags: [slotTag(`expansion:after-${index}`)],
               targetWords,
             }
           : {
               id: `expansion:${slugify(chosenAuthored[nth])}`,
               kind: "expansion",
               intent: chosenAuthored[nth],
-              tags: [["slot", "expansion", slugify(chosenAuthored[nth])]],
+              tags: [slotTag(`expansion:${slugify(chosenAuthored[nth])}`)],
               targetWords,
             },
       );
@@ -357,7 +379,7 @@ function buildPlan(input: {
     kind: "coda",
     intent:
       "Wind down: dim the story, slow the sentences, and land on a soft goodnight.",
-    tags: [["slot", "coda"]],
+    tags: [slotTag("coda")],
     targetWords,
   });
 

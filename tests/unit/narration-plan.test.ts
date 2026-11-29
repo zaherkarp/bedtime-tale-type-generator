@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planAtu, planFable, slotSpace, slugify } from "@/lib/narration-plan";
+import { planAtu, planFable, slotSpace, slotTag, slugify } from "@/lib/narration-plan";
 import { makeRng } from "@/lib/seed";
 import { ORIGINAL_TALE_TYPES } from "@/lib/tale-types";
 import { FABLES } from "@/lib/fables";
@@ -180,5 +180,46 @@ describe("the place slot", () => {
     const space = slotSpace({ spine: cinderella.beats, expansions: "positional" });
     expect(space.slotIds).toContain("place");
     expect(space.optionalSlotIds).toEqual(["place"]);
+  });
+});
+
+describe("slotTag", () => {
+  it("never produces an undefined element, for any slot in the space", () => {
+    // The bug this guards: the bake had its own copy of this logic, which split
+    // on ":" after special-casing opener and coda. "place" has no colon, so it
+    // produced ["slot", "place", undefined], which JSON.stringify writes as
+    // ["slot", "place", null]. Reloaded, that excludes every place group and a
+    // telling with a setting throws instead of telling a story.
+    const space = slotSpace({ spine: cinderella.beats, expansions: "positional" });
+    for (const id of space.slotIds) {
+      const tag = slotTag(id);
+      expect(tag.every((part) => typeof part === "string" && part.length > 0)).toBe(true);
+      // Survives the round-trip a corpus file makes.
+      expect(JSON.parse(JSON.stringify(tag))).toEqual(tag);
+    }
+  });
+
+  it("agrees with the tag the plan actually emits for every slot", () => {
+    // This is the assertion that makes the shared function worth having: the
+    // bake tags fragments by slot id, the plan tags the slot it is resolving,
+    // and if the two ever disagree the fragments become unreachable.
+    for (const seed of SEEDS.slice(0, 40)) {
+      for (const setting of [null, "sea"] as const) {
+        for (const length of ["short", "medium", "long"] as const) {
+          const plan = planAtu(cinderella, "6-8", length, makeRng(seed), setting);
+          for (const slot of plan.slots) {
+            expect(slot.tags).toEqual([slotTag(slot.id)]);
+          }
+        }
+      }
+    }
+  });
+
+  it("gives a two-element tag to an id with no colon and three to one with", () => {
+    expect(slotTag("opener")).toEqual(["slot", "opener"]);
+    expect(slotTag("place")).toEqual(["slot", "place"]);
+    expect(slotTag("coda")).toEqual(["slot", "coda"]);
+    expect(slotTag("spine:3")).toEqual(["slot", "spine", "3"]);
+    expect(slotTag("expansion:after-1")).toEqual(["slot", "expansion", "after-1"]);
   });
 });
