@@ -11,7 +11,8 @@ import ReadingControls, {
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/ui";
 import { loadLibrary, deleteTale, type SavedTale } from "@/lib/library";
 import { parseStory } from "@/lib/story";
-import { speak, cancelSpeech, isSpeechSupported } from "@/lib/speech";
+import { isSpeechSupported } from "@/lib/speech";
+import { useNarration } from "@/components/useNarration";
 
 export default function LibraryPage() {
   const [mounted, setMounted] = useState(false);
@@ -104,26 +105,12 @@ function SavedTaleReader({
   onBack: () => void;
   onDelete: () => void;
 }) {
-  const [speaking, setSpeaking] = useState(false);
+  const { speaking, toggleNarration } = useNarration();
   const { title, body } = parseStory(tale.text);
   const speechOK = isSpeechSupported();
   const { prefs, update } = useReadingPrefs();
 
   useWakeLock(speaking);
-  useEffect(() => () => cancelSpeech(), []);
-
-  function toggleReadAloud() {
-    if (speaking) {
-      cancelSpeech();
-      setSpeaking(false);
-      return;
-    }
-    speak([title, body].filter(Boolean).join(". "), {
-      rate: 0.9,
-      onEnd: () => setSpeaking(false),
-    });
-    setSpeaking(true);
-  }
 
   return (
     <div className="page-shell mx-auto flex min-h-dvh max-w-2xl flex-col">
@@ -144,7 +131,7 @@ function SavedTaleReader({
         {speechOK && (
           <button
             type="button"
-            onClick={toggleReadAloud}
+            onClick={() => toggleNarration([title, body].filter(Boolean).join(". "))}
             aria-pressed={speaking}
             className={`${BTN_SECONDARY} col-span-2 sm:col-span-1`}
           >
