@@ -47,6 +47,7 @@ import { BIND_FORM_NAMES, UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fra
 import { planAtu, slotSpace } from "../lib/narration-plan.ts";
 import { assemble, placeholderRefsIn } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
+import { classifySetting } from "../lib/settings.ts";
 import { getTaleType, ORIGINAL_TALE_TYPES, type AgeBand, type TaleLength } from "../lib/tale-types.ts";
 
 function numArg(name: string, fallback: number): number {
@@ -57,6 +58,27 @@ function numArg(name: string, fallback: number): number {
 const TELLINGS = numArg("tellings", 120);
 const MAX_SHARE = numArg("max-share", 0.6);
 const MAX_SIMILARITY = numArg("max-similarity", 0.55);
+
+/**
+ * Settings the audit cycles through, one per telling.
+ *
+ * The audit has to cover the *input* space, not just the default one. Without
+ * these, the plan never emits a place slot, every place fragment reads as dead,
+ * and a corpus with a broken place pool would pass. They double as a check on
+ * `classifySetting`: each string below is here because it classifies to a
+ * different setting, and `undefined` is here because a telling with no place at
+ * all is the common case.
+ */
+const SETTING_SAMPLES: readonly (string | undefined)[] = [
+  undefined,
+  "Granny's attic",
+  "our garden in the rain",
+  "the deep woods",
+  "the long field behind the house",
+  "the seaside",
+  "the frosty lane",
+  "a spaceship",
+];
 
 const DIR = "data/fragments";
 
@@ -89,12 +111,23 @@ for (const file of readdirSync(DIR).filter((f) => CORPUS_FILE.test(f)).sort()) {
     continue;
   }
 
-  // 1. Coverage.
-  const expected = slotSpace({ spine: taleType.beats, expansions: "positional" }).slotIds;
+  // 1. Coverage. Optional slots are reported rather than failed: a corpus baked
+  // before the place slot existed is incomplete, not broken, and assembly skips
+  // an optional slot it has no pool for.
+  const space = slotSpace({ spine: taleType.beats, expansions: "positional" });
+  const optional = new Set(space.optionalSlotIds);
   const present = new Set(store.slots.map((s) => s.slotId));
-  const missing = expected.filter((id) => !present.has(id));
-  if (missing.length) failures.push(`${file}: no fragments for slots ${missing.join(", ")}`);
-  console.log(`  coverage: ${present.size}/${expected.length} slots`);
+  const missing = space.slotIds.filter((id) => !present.has(id));
+  const missingRequired = missing.filter((id) => !optional.has(id));
+  const missingOptional = missing.filter((id) => optional.has(id));
+
+  if (missingRequired.length) {
+    failures.push(`${file}: no fragments for slots ${missingRequired.join(", ")}`);
+  }
+  console.log(
+    `  coverage: ${present.size}/${space.slotIds.length} slots` +
+      (missingOptional.length ? `  (optional, not baked: ${missingOptional.join(", ")})` : ""),
+  );
 
   // 2. Unknown placeholders, from the data alone.
   const boundKeys = new Set<string>();
@@ -139,6 +172,8 @@ for (const file of readdirSync(DIR).filter((f) => CORPUS_FILE.test(f)).sort()) {
 
   for (let i = 0; i < TELLINGS; i++) {
     const heroName = `Hero${i}`;
+    const settingText = SETTING_SAMPLES[i % SETTING_SAMPLES.length];
+    const settingId = classifySetting(settingText);
     const seed = tellingSeed({
       heroName,
       sourceId: store.sourceId,
@@ -151,12 +186,18 @@ for (const file of readdirSync(DIR).filter((f) => CORPUS_FILE.test(f)).sort()) {
       store.ageBand as AgeBand,
       store.length as TaleLength,
       makeRng(deriveSeed(seed, "plan")),
+      settingId,
     );
 
     // No `used` set: each telling is an independent reader, which is the case
     // the distinctness measure is about. The deck draw is exercised by the unit
     // tests instead, where its behaviour can be asserted rather than averaged.
-    const telling = assemble({ plan, store, seed, details: { heroName } });
+    const telling = assemble({
+      plan,
+      store,
+      seed,
+      details: { heroName, setting: settingText },
+    });
 
     if (telling.unresolved.length) {
       failures.push(

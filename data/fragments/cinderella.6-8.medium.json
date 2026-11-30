@@ -39,6 +39,165 @@
       ]
     },
     {
+      "slotId": "place",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "indoor"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#indoor0",
+              "text": "The place for tonight was {{setting}}. Warm air that smelled faintly of toast. A lamp doing its small gold work in one corner. Somewhere a pipe ticking as it cooled. The kind of place that holds the night outside the window and lets none of it in."
+            },
+            {
+              "id": "place#indoor1",
+              "text": "{{setting}}, then. Soft corners and low light, a floor that knew exactly where it creaked and chose not to, and that particular indoor quiet which is not silence at all but the sound of a building settling down to sleep alongside you."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "garden"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#garden0",
+              "text": "{{setting}}, which at that hour had gone blue and generous. Leaves doing almost nothing. A watering can holding the last of the light. Something small moving carefully under the hedge about its own business, and nothing in the whole green place in any hurry whatsoever."
+            },
+            {
+              "id": "place#garden1",
+              "text": "The place was {{setting}}: damp earth, cooling stone, and the smell that comes up out of growing things once the sun has finally let go of them. Every flower had folded itself up for the night already, which flowers are very good at and worth copying."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "forest"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#forest0",
+              "text": "{{setting}}, where the trees stand close enough together to keep their own weather. Moss on the north side of everything. That pine smell which arrives in the back of your nose. Far off, one bird saying goodnight twice over, to be sure it had been heard."
+            },
+            {
+              "id": "place#forest1",
+              "text": "The place for tonight: {{setting}}. At dusk it is not dark so much as green going slowly to grey. Needles underfoot taking the sound out of every step. Branches holding the last of the sky in small bright pieces. A good place to be small in."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "meadow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#meadow0",
+              "text": "{{setting}}, where the grass went all the way out to the edge of the evening. Seed heads nodding at nothing in particular. A warm patch where the day had been lying down. Air moving slowly and smelling of hay and cut green things."
+            },
+            {
+              "id": "place#meadow1",
+              "text": "The place was {{setting}}, wide and gentle and almost level. Grass that leaned whenever the air asked it to. One tree in the middle distance keeping its own counsel. Room to breathe all the way out, which is the first half of falling asleep."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "sea"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#sea0",
+              "text": "{{setting}}, where the water did the same soft thing over and over and never once got bored of it. Salt on the air. Pebbles rolling back with every pull. A gull somewhere settling its feathers, and the long slow breathing of something very large and very kind."
+            },
+            {
+              "id": "place#sea1",
+              "text": "The place for tonight was {{setting}}. Cool sand going cooler. A horizon gone the colour of the inside of a shell. And that sound, in and out, in and out, which is the oldest lullaby there is and has never needed any words."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "snow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#snow0",
+              "text": "{{setting}}, where everything had been tucked in under white and the cold kept politely outside the coat. Snow taking the edges off the world. Breath going up in small clouds. The particular squeak of one footstep, and then a quiet only snow can make."
+            },
+            {
+              "id": "place#snow1",
+              "text": "The place was {{setting}}, and the whole of it hushed. Ice fringing the window in ferns that nobody planted. Blue shadows where the light had been. Inside a coat it was warm and outside it was beautiful, which is the best arrangement winter offers."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "other"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#other0",
+              "text": "{{setting}}, which is exactly where it ought to have happened. Wherever a story is set the evening gets there in the end: the light goes long and low, the sounds grow smaller and further apart, and the place settles in around whoever is standing in it."
+            },
+            {
+              "id": "place#other1",
+              "text": "The place for tonight was {{setting}}, and that was the whole of what the night needed to know. Every place has a dusk of its own, and this one had arrived: unhurried, dimming at the corners, making room first for a story and then for sleep."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slotId": "spine:0",
       "groups": [
         {
