@@ -59,7 +59,7 @@ export default defineConfig({
     },
     ...[320, 390].map((width) => ({
       name: `ios-${width}`,
-      testMatch: /(ios-journey|mobile)\.spec\.ts/,
+      testMatch: /(ios-journey|mobile|narration)\.spec\.ts/,
       use: {
         ...devices["iPhone 13"],
         viewport: { width, height: 844 },

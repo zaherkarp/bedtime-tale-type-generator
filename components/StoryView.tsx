@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { parseStory, toBlocks } from "@/lib/story";
-import { speak, cancelSpeech, isSpeechSupported } from "@/lib/speech";
+import { isSpeechSupported } from "@/lib/speech";
+import { useNarration } from "./useNarration";
 import StoryArticle from "./StoryArticle";
 import BehindTheStory from "./BehindTheStory";
 import ReadingControls, { useReadingPrefs, useWakeLock } from "./ReadingControls";
@@ -33,16 +34,13 @@ export default function StoryView({
   /** The curated fable this story was grown from, when there is one. */
   behindTheStory?: Fable;
 }) {
-  const [speaking, setSpeaking] = useState(false);
+  const { speaking, toggleNarration, stopNarration } = useNarration();
   const { title, body } = parseStory(raw);
   const speechOK = isSpeechSupported();
   const { prefs, update } = useReadingPrefs();
 
   // Keep the screen on while the story is being written or read aloud.
   useWakeLock(status === "streaming" || speaking);
-
-  // Always stop any narration when this view goes away.
-  useEffect(() => () => cancelSpeech(), []);
 
   const endRef = useRef<HTMLDivElement | null>(null);
   const followRef = useRef(true);
@@ -66,22 +64,6 @@ export default function StoryView({
     if (status !== "streaming" || !followRef.current) return;
     endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
   }, [raw, status]);
-
-  function stopNarration() {
-    cancelSpeech();
-    setSpeaking(false);
-  }
-
-  function toggleReadAloud() {
-    if (speaking) {
-      cancelSpeech();
-      setSpeaking(false);
-      return;
-    }
-    const spoken = [title, body].filter(Boolean).join(". ");
-    speak(spoken, { rate: 0.9, onEnd: () => setSpeaking(false) });
-    setSpeaking(true);
-  }
 
   // Error with nothing rendered yet: show a gentle error card.
   if (status === "error" && toBlocks(body).length === 0 && !title) {
@@ -157,7 +139,7 @@ export default function StoryView({
                 type="button"
                 data-testid="read-aloud-button"
                 aria-pressed={speaking}
-                onClick={toggleReadAloud}
+                onClick={() => toggleNarration([title, body].filter(Boolean).join(". "))}
                 className={`${BTN_SECONDARY} col-span-2 sm:col-span-1`}
               >
                 {speaking ? "Stop reading" : "Read aloud"}
