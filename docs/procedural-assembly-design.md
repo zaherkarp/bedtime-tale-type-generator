@@ -319,7 +319,7 @@ Two details worth keeping:
   When the beats have moved further than the prose can absorb, the honest move
   is a rebake.
 
-## The two families, measured side by side
+## Three structures, measured side by side
 
 The fable family had never been exercised: the audit skipped it outright, and
 the bake and the preview were ATU-only. All three now dispatch through one
@@ -327,16 +327,17 @@ the bake and the preview were ATU-only. All three now dispatch through one
 is the first fable corpus. What the contrast actually looks like, measured
 rather than asserted:
 
-| | Cinderella (ATU 510A) | The Lion and the Mouse (Aesopic) |
-| --- | --- | --- |
-| Spine | 5 `beats` | 5 `coreBeats` |
-| Expansions | positional, atmospheric | named and ordered, from `expansionBeats` |
-| Flavour tag | `tone` | first of `themes` |
-| Fragments | 51 | 47 |
-| Words per telling | 487-573 (target 600, no band) | 1,011-1,112 (target 1,050, band 900-1,200) |
-| **Distinct plan shapes** | **48** | **2** |
-| Distinct tellings | 1,574,640 | 708,588 |
-| Mean pairwise similarity | 0.133 | 0.207 |
+| | Cinderella<br>ATU 510A, Tales of Magic | The Gingerbread Man<br>ATU 2025, Formula Tales | The Lion and the Mouse<br>Aesopic fable |
+| --- | --- | --- | --- |
+| Spine | 5 `beats` | 5 `beats` | 5 `coreBeats` |
+| Expansions | positional | positional | named and ordered |
+| Flavour tag | `tone` | `tone` | first of `themes` |
+| Cast carried by binds | gift, token, helper | **refrain**, runaway, chasers | the tangle |
+| Fragments | 51 | 51 | 47 |
+| Words per telling | 487-573 (target 600) | 579-661 (target 600) | 1,011-1,112 (band 900-1,200) |
+| Distinct plan shapes | 48 | 48 | **2** |
+| Distinct tellings | 1,574,640 | 1,574,640 | 708,588 |
+| Mean pairwise similarity | 0.133 | **0.145** | 0.207 |
 
 The plan-shape column is the finding. From a corpus of almost the same size, the
 ATU family produces 24 times more running orders, because two of its four
@@ -346,6 +347,33 @@ in their authored order, and has no elements at all — so the only thing that
 varies is which variant fills each slot. Its authored expansions buy narrative
 coherence and spend plan variety to get it, and the similarity figures show the
 price.
+
+### A Formula Tale's form is a bind, and raises similarity on purpose
+
+ATU 2025 is structurally identical to ATU 510A by every count above except one.
+Same spine length, same positional expansions, same 48 plan shapes, the same
+1,574,640 tellings from the same 51 fragments. Its similarity is nonetheless
+higher, and that is the form working rather than the corpus failing.
+
+A Formula Tale *is* its repetition. The registry says so: spine:1 goes off "with
+a merry little rhyme", spine:3 is "the refrain repeats and slows", and two of
+its four signature elements are "a repeating, sing-song refrain" and "a growing
+parade of gentle chasers". Variants are written independently, so three variants
+of spine:1 and three of spine:3 would each invent their own rhyme and the form
+would collapse.
+
+`binds` turns out to be exactly the mechanism, with no engine change at all. A
+refrain is a bind whose value is a sentence rather than a noun phrase, and a
+plain string needs no inflection. The parade is the same problem in the other
+grammar — introduced once, referred back to twice — which is what the
+introduction and later-mention forms already do. The mechanism built for a
+glass slipper carries a cumulative tale unmodified.
+
+**Which means the distinctness floor cannot be read naively.** The refrain is
+shared text by design, appearing at least twice in every telling, so it pushes
+measured similarity up. Tighten the floor far enough and the gate would reject a
+Formula Tale for having the form the registry asks for. The gate measures
+repetition; it cannot tell oatmeal from a refrain.
 
 ### Two things only reading caught
 
@@ -373,7 +401,57 @@ need ~95.
 
 ## Open questions
 
-1. **Fable expansion beats encode a spine position the plan cannot see.**
+1. **The additive-place design is weaker than PR #18 claimed.** That PR argued
+   one additive place paragraph makes contradiction "structurally impossible
+   because no other paragraph commits to a place". That is false, and reading a
+   Formula Tale telling is what exposed it: the place paragraph put the house by
+   the seaside and routed the chase onto sand, and two paragraphs later an
+   expansion described the dust of the lane and the noise coming back off the
+   hedges. Cinderella's corpus has the same shape of problem — its expansions
+   name a kitchen, a garden and a gate.
+
+   Contradiction is not impossible, only avoidable, and avoiding it is a
+   constraint on how every *other* paragraph is written: place-neutral
+   everywhere except the place slot. The gingerbread place pool is rewritten to
+   locate the house and the evening without directing the chase, which removes
+   the direct contradiction, but the expansions still carry the tale's own
+   furniture.
+
+   Snow made it sharper still. With `--setting snow` the place paragraph put
+   everything outside under white, and an expansion two paragraphs later
+   described cow parsley at the sides of the lane and warm dust in the ruts.
+   That is not a nearby-landscape mismatch, it is incompatible weather. Those
+   pools are now weather-neutral — the lane, the hedges and the gate stay,
+   because a lane under snow is still a lane; the cow parsley, the warm dust,
+   the midges and the swifts are gone.
+
+   **And the obvious better fix is blocked by the engine, which is the thing
+   worth knowing.** Adding a snow-tagged variant alongside a generic one does
+   not work, because `scoreGroup` treats an absent category as neutral:
+
+   | Telling's model | snow-tagged group | generic group |
+   | --- | --- | --- |
+   | `setting=snow` | score 5 | score 3 |
+   | `setting=garden` | **excluded** | score 3 |
+   | no setting at all | score 3 | score 3 |
+
+   The first two rows are right. The third is the trap: with no setting typed,
+   a paragraph written for snow ties with the generic one and can be selected
+   for a telling that never mentioned snow. Neutrality is documented above as a
+   feature, and it is one — it is what lets an element-tagged fragment sit in
+   the pool for a telling that decided nothing about elements. But it means a
+   tag can express a preference and cannot express a requirement.
+
+   So the real options are: write every non-place paragraph place- and
+   weather-neutral, losing a good deal of concrete imagery, which is what both
+   ATU corpora now do and what five separate pools have been rewritten to
+   achieve; or give the engine a way to mark a tag *required*, after which
+   setting-conditioned variants become possible and cost four fragments per
+   conflicting pool rather than the ~66-to-~330 blowup #18 priced. The second
+   is a small engine change and probably the right one. Nothing detects the
+   problem automatically either way, because it is semantic.
+
+2. **Fable expansion beats encode a spine position the plan cannot see.**
    `expansionBeats` are ordered relative to each other, but their anchor in the
    spine is not declared, and the plan assigns them to insertion points
    mechanically. For The Lion and the Mouse that put "the long warm walk across
@@ -386,14 +464,14 @@ need ~95.
    expansion beat in `lib/fables.ts`, which the plan would honour instead of
    distributing them evenly. That is a schema change to a shipped registry
    across 11 fables, so it wants its own decision.
-2. **Motif selection.** `motifCodes` in `lib/schema.ts` lets an ATU request ask
+3. **Motif selection.** `motifCodes` in `lib/schema.ts` lets an ATU request ask
    for up to three Thompson motifs. It has the same shape as the signature
    elements — a bounded, validated vocabulary — so it most likely becomes a tag
    dimension rather than a slot. Not decided, and not urgent: no corpus is baked
    for it either way.
-3. **Variant count per slot.** Six is a guess. The audit gate measures whether
+4. **Variant count per slot.** Six is a guess. The audit gate measures whether
    it is enough; nothing else will.
-4. **Fragment budget.** 208 ATU types plus 11 fables, times 3 age bands, times
+5. **Fragment budget.** 208 ATU types plus 11 fables, times 3 age bands, times
    3 lengths, times slots, times variants, plus the place pool's seven settings.
    The incremental nightly bake makes this affordable over time but the total is
    worth costing before starting.

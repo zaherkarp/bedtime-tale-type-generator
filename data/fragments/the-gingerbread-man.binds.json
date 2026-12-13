@@ -1,0 +1,53 @@
+{
+  "introducedAt": "spine:0",
+  "bundles": [
+    {
+      "refrain": "Run, run, as fast as you can!",
+      "runaway": {
+        "a": "a warm little gingerbread man",
+        "the": "the gingerbread man"
+      },
+      "chasers": {
+        "a": "a cat, a cow and one very sleepy dog",
+        "the": "the cat, the cow and the dog",
+        "plural": true
+      }
+    },
+    {
+      "refrain": "Catch me, catch me, if you're able!",
+      "runaway": {
+        "a": "a small round honey-cake",
+        "the": "the honey-cake"
+      },
+      "chasers": {
+        "a": "a goose, a goat and one slow old donkey",
+        "the": "the goose, the goat and the donkey",
+        "plural": true
+      }
+    },
+    {
+      "refrain": "Too quick, too quick, you'll never stick!",
+      "runaway": {
+        "a": "a little currant bun with raisin eyes",
+        "the": "the currant bun"
+      },
+      "chasers": {
+        "a": "a hen, a sheep and one puzzled pig",
+        "the": "the hen, the sheep and the pig",
+        "plural": true
+      }
+    },
+    {
+      "refrain": "Round and round and off I go!",
+      "runaway": {
+        "a": "a plump sugar biscuit",
+        "the": "the sugar biscuit"
+      },
+      "chasers": {
+        "a": "a duck, a pony and one very old cat",
+        "the": "the duck, the pony and the cat",
+        "plural": true
+      }
+    }
+  ]
+}
