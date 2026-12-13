@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { planAtu, planFable, slotSpace, slotTag, slugify } from "@/lib/narration-plan";
+import {
+  planAtu,
+  planFable,
+  slotIntent,
+  slotSpace,
+  slotTag,
+  slugify,
+} from "@/lib/narration-plan";
 import { makeRng } from "@/lib/seed";
 import { ORIGINAL_TALE_TYPES } from "@/lib/tale-types";
 import { FABLES } from "@/lib/fables";
@@ -221,5 +228,73 @@ describe("slotTag", () => {
     expect(slotTag("coda")).toEqual(["slot", "coda"]);
     expect(slotTag("spine:3")).toEqual(["slot", "spine", "3"]);
     expect(slotTag("expansion:after-1")).toEqual(["slot", "expansion", "after-1"]);
+  });
+});
+
+describe("slotIntent", () => {
+  const fableSpace = slotSpace({
+    spine: lionAndMouse.coreBeats,
+    expansions: lionAndMouse.expansionBeats!,
+  });
+  const atuSpace = slotSpace({ spine: cinderella.beats, expansions: "positional" });
+
+  it("answers for every slot in the space, not just the ones a plan chose", () => {
+    // The bug this exists for: the bake looked intents up in one sampled plan.
+    // That plan holds only the slots it chose — no place slot unless a setting
+    // was passed, and two of four expansions at short length — so everything
+    // missing fell through to a fallback that pulled a beat number out of the
+    // slug. A real bake would have sent "Linger on the world around beat
+    // sounds" for expansion:the-sounds-of-the, and the single word "place" for
+    // all seven place pools.
+    for (const [space, input] of [
+      [fableSpace, { title: lionAndMouse.title, spine: lionAndMouse.coreBeats, expansions: lionAndMouse.expansionBeats! }],
+      [atuSpace, { title: cinderella.label, spine: cinderella.beats, expansions: "positional" as const }],
+    ] as const) {
+      for (const id of space.slotIds) {
+        const intent = slotIntent(id, input);
+        expect(intent.length).toBeGreaterThan(20);
+        expect(intent).not.toBe(id);
+        // The old fallback's signature: a non-numeric word where a beat goes.
+        expect(intent).not.toMatch(/around beat \D/);
+      }
+    }
+  });
+
+  it("gives a fable's named expansion its authored text verbatim", () => {
+    for (const beat of lionAndMouse.expansionBeats!) {
+      expect(
+        slotIntent(`expansion:${slugify(beat)}`, {
+          title: lionAndMouse.title,
+          spine: lionAndMouse.coreBeats,
+          expansions: lionAndMouse.expansionBeats!,
+        }),
+      ).toBe(beat);
+    }
+  });
+
+  it("agrees with the intent the plan puts on the slot", () => {
+    // Same guarantee slotTag has: one convention, one implementation. Three
+    // separate bugs in this architecture have come from two copies drifting.
+    for (const seed of SEEDS.slice(0, 20)) {
+      for (const setting of [null, "sea"] as const) {
+        const plan = planAtu(cinderella, "6-8", "long", makeRng(seed), setting);
+        for (const slot of plan.slots) {
+          expect(slot.intent).toBe(
+            slotIntent(slot.id, {
+              title: cinderella.label,
+              spine: cinderella.beats,
+              expansions: "positional",
+            }),
+          );
+        }
+      }
+    }
+  });
+
+  it("refuses a slot it cannot describe rather than inventing one", () => {
+    const input = { title: "T", spine: cinderella.beats, expansions: "positional" as const };
+    expect(() => slotIntent("nonsense", input)).toThrow(/unrecognised slot/);
+    expect(() => slotIntent("spine:99", input)).toThrow(/No spine beat/);
+    expect(() => slotIntent("expansion:sideways", input)).toThrow(/Malformed positional/);
   });
 });

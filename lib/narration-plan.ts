@@ -140,6 +140,70 @@ export function slotTag(slotId: string): Tag {
   return rest === undefined ? ["slot", kind] : ["slot", kind, rest];
 }
 
+/**
+ * What a slot narrates, derived from its id and the registry.
+ *
+ * Exported because the bake needs it for every slot in `slotSpace`, and its own
+ * version was wrong. It looked the intent up in one sampled plan, which only
+ * ever contains the slots that plan happened to choose: the place slot is absent
+ * whenever no setting is passed, and a fable at short length carries two of its
+ * four expansions. Everything missing fell through to an ATU-shaped fallback
+ * that pulled a beat number out of the slug, so a real bake would have sent
+ * "Linger on the world around beat sounds" for
+ * `expansion:the-sounds-of-the` and the single word "place" for all seven
+ * place pools — prompts with no usable instruction, for slots other seeds
+ * select.
+ *
+ * So the plan and the bake now read intents from the same function, which is
+ * the third time in this architecture that two copies of one convention have
+ * drifted. See `slotTag` above for the second.
+ */
+export function slotIntent(
+  slotId: string,
+  input: {
+    title: string;
+    spine: readonly string[];
+    expansions: "positional" | readonly string[];
+  },
+): string {
+  if (slotId === "opener") {
+    return `Open the tale: establish ${input.title} as a gentle night-time world and bring the listener in.`;
+  }
+  if (slotId === "place") {
+    return "Settle the listener into the place the parent named, quoting it as {{setting}}. Its light, air, sounds and small comforts. Add no plot and no characters.";
+  }
+  if (slotId === "coda") {
+    return "Wind down: dim the story, slow the sentences, and land on a soft goodnight.";
+  }
+
+  if (slotId.startsWith("spine:")) {
+    const beat = input.spine[Number(slotId.slice("spine:".length))];
+    if (beat === undefined) throw new Error(`No spine beat for slot "${slotId}"`);
+    return beat;
+  }
+
+  if (slotId.startsWith("expansion:")) {
+    const key = slotId.slice("expansion:".length);
+
+    // A fable's expansions are authored text, matched by their own slug.
+    if (input.expansions !== "positional") {
+      const beat = input.expansions.find((b) => slugify(b) === key);
+      if (beat === undefined) throw new Error(`No authored expansion for slot "${slotId}"`);
+      return beat;
+    }
+
+    // An ATU expansion is positional and atmospheric: `after-3` follows beat 3.
+    const index = Number(key.slice("after-".length));
+    const beat = input.spine[index];
+    if (!key.startsWith("after-") || Number.isNaN(index) || beat === undefined) {
+      throw new Error(`Malformed positional expansion slot "${slotId}"`);
+    }
+    return `Linger on the world around the previous beat (${beat}): its sounds, textures, warmth and small kindnesses. Add no new plot.`;
+  }
+
+  throw new Error(`No intent for unrecognised slot "${slotId}"`);
+}
+
 /** A stable, filename- and tag-safe key for a piece of expansion material. */
 export function slugify(text: string): string {
   return text
@@ -308,11 +372,19 @@ function buildPlan(input: {
     Math.round(getLength(input.length, input.family).targetWords / slotCount),
   );
 
+  // One description of this tale for every intent, so the plan and the bake
+  // cannot disagree about what a slot narrates.
+  const intentInput = {
+    title: input.title,
+    spine,
+    expansions: input.expansions,
+  };
+
   const slots: Slot[] = [
     {
       id: "opener",
       kind: "opener",
-      intent: `Open the tale: establish ${input.title} as a gentle night-time world and bring the listener in.`,
+      intent: slotIntent("opener", intentInput),
       tags: [slotTag("opener")],
       targetWords,
     },
@@ -333,8 +405,7 @@ function buildPlan(input: {
     slots.push({
       id: "place",
       kind: "place",
-      intent:
-        "Settle the listener into the place the parent named, quoting it as {{setting}}. Its light, air, sounds and small comforts. Add no plot and no characters.",
+      intent: slotIntent("place", intentInput),
       tags: [slotTag("place")],
       targetWords,
       optional: true,
@@ -345,7 +416,7 @@ function buildPlan(input: {
     slots.push({
       id: `spine:${index}`,
       kind: "spine",
-      intent: beat,
+      intent: slotIntent(`spine:${index}`, intentInput),
       tags: [slotTag(`spine:${index}`)],
       targetWords,
     });
@@ -359,14 +430,17 @@ function buildPlan(input: {
           ? {
               id: `expansion:after-${index}`,
               kind: "expansion",
-              intent: `Linger on the world around the previous beat (${beat}): its sounds, textures, warmth and small kindnesses. Add no new plot.`,
+              intent: slotIntent(`expansion:after-${index}`, intentInput),
               tags: [slotTag(`expansion:after-${index}`)],
               targetWords,
             }
           : {
               id: `expansion:${slugify(chosenAuthored[nth])}`,
               kind: "expansion",
-              intent: chosenAuthored[nth],
+              intent: slotIntent(
+                `expansion:${slugify(chosenAuthored[nth])}`,
+                intentInput,
+              ),
               tags: [slotTag(`expansion:${slugify(chosenAuthored[nth])}`)],
               targetWords,
             },
@@ -377,8 +451,7 @@ function buildPlan(input: {
   slots.push({
     id: "coda",
     kind: "coda",
-    intent:
-      "Wind down: dim the story, slow the sentences, and land on a soft goodnight.",
+    intent: slotIntent("coda", intentInput),
     tags: [slotTag("coda")],
     targetWords,
   });

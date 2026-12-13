@@ -54,6 +54,7 @@ import { slotSpace, slotTag } from "../lib/narration-plan.ts";
 import { SETTING_IDS, type SettingId } from "../lib/settings.ts";
 import {
   fingerprintForSource,
+  intentForSlot,
   planForSource,
   sourceBriefing,
   sourceExpansions,
@@ -259,13 +260,6 @@ console.log(`\nWrote ${outPath}. Now run: npm run fragments:audit && npm run fra
 
 
 function promptFor(slotId: string, setting: SettingId | null): string {
-  const slot = referencePlan.slots.find((s) => s.id === slotId);
-  const intent =
-    slot?.intent ??
-    (slotId.startsWith("expansion:")
-      ? `Linger on the world around beat ${slotId.split("-")[1]}: its sounds, textures, warmth and small kindnesses. Add no new plot.`
-      : slotId);
-
   return [
     ...sourceBriefing(source),
     `LISTENER: ${ageBand}. ${getAgeBand(ageBand).guidance}`,
@@ -275,7 +269,7 @@ function promptFor(slotId: string, setting: SettingId | null): string {
     ...sourceSpine(source).map((beat, i) => `  spine:${i}  ${beat}`),
     "",
     `YOUR SLOT: ${slotId}`,
-    `WHAT IT NARRATES: ${intent}`,
+    `WHAT IT NARRATES: ${intentForSlot(source, slotId)}`,
     "",
     bindKeys.length
       ? `PLACEHOLDERS FOR THIS TALE'S CAST (use these, invent nothing): ${bindKeys

@@ -24,7 +24,12 @@
 import type { CorpusFingerprint } from "../lib/fingerprint.ts";
 import { fingerprintAtu, fingerprintFable } from "../lib/fingerprint.ts";
 import type { StoryFamily } from "../lib/length.ts";
-import { planAtu, planFable, type NarrationPlan } from "../lib/narration-plan.ts";
+import {
+  planAtu,
+  planFable,
+  slotIntent,
+  type NarrationPlan,
+} from "../lib/narration-plan.ts";
 import type { Rng } from "../lib/seed.ts";
 import type { SettingId } from "../lib/settings.ts";
 import { getFable, type Fable } from "../lib/fables.ts";
@@ -103,6 +108,22 @@ export function planForSource(
   return source.kind === "atu"
     ? planAtu(source.taleType, ageBand, length, rng, settingId)
     : planFable(source.fable, ageBand, length, rng, settingId);
+}
+
+/**
+ * What a slot narrates, for any slot in this source's `slotSpace`.
+ *
+ * The bake must use this rather than looking the slot up in a sampled plan: one
+ * plan holds only the slots it chose, so the place slot and any unselected
+ * expansion would fall through to a fallback and produce a prompt with no usable
+ * instruction.
+ */
+export function intentForSlot(source: CorpusSource, slotId: string): string {
+  return slotIntent(slotId, {
+    title: sourceTitle(source),
+    spine: sourceSpine(source),
+    expansions: sourceExpansions(source),
+  });
 }
 
 export function fingerprintForSource(
