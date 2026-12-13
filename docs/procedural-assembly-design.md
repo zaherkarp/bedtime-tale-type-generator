@@ -284,6 +284,41 @@ got a cosy-room paragraph. Reading position is the better rule, because in these
 phrases the place comes first and trailing material is landmarks. It also fixes
 "a snowy hillside", which the old rule read as meadow.
 
+## Why no CI secret is needed
+
+The bake runs off CI — on a maintainer's machine, with their own key, committed
+as data — which is the arrangement `catalogue:build`, `motifs:build` and
+`sync:atu` already use. CI runs the `--check` twins and holds no secrets. A
+Claude API key could not be a network secret even if we wanted one there: none is
+ever attached to a request to `api.anthropic.com`.
+
+That arrangement is only trustworthy if CI can notice a corpus that has gone
+stale against the registry, and for a while it could not. Rewriting Cinderella's
+second beat to "A talking fox arrives with a riddle and three brass keys" left
+everything green: 12/12 slots, 51 fragments, none dead, distinctness unchanged,
+281 tests passing. Slot ids are positional (`spine:0`..`spine:4`), so coverage
+still lined up while every `spine:1` paragraph described a beat that no longer
+existed.
+
+`lib/fingerprint.ts` closes it. Each corpus carries a digest per registry input
+it was baked from — beats, tone, signature elements, identity, the age
+guidance, the length target, the setting vocabulary, the reviewed cast's keys —
+and `npm run fragments:fingerprint` recomputes them in CI. Per-part digests
+rather than one hash, so a failure says *what* moved: "beats changed in the
+registry since this corpus was baked (2026-10-08)".
+
+Two details worth keeping:
+
+- **Order matters where it is load-bearing and not elsewhere.** Beats are
+  ordered, because swapping two attaches every spine fragment to the wrong one
+  even though the set is identical. Signature elements are unordered, because
+  they become tags and only membership decides what is reachable.
+- **`--write` is a claim, not a mute button.** It records that a person has read
+  the corpus against the current registry and it still fits, exactly as
+  `catalogue:build` is run deliberately rather than to quiet `catalogue:check`.
+  When the beats have moved further than the prose can absorb, the honest move
+  is a rebake.
+
 ## Open questions
 
 1. **Motif selection.** `motifCodes` in `lib/schema.ts` lets an ATU request ask

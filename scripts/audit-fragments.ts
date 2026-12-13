@@ -42,7 +42,7 @@
  *   npm run fragments:audit -- --tellings 200 --max-share 0.6 --max-similarity 0.55
  */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { corpusFiles, readCorpus } from "./corpus-files.ts";
 import { BIND_FORM_NAMES, UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fragments.ts";
 import { planAtu, slotSpace } from "../lib/narration-plan.ts";
 import { assemble, placeholderRefsIn } from "../lib/assemble.ts";
@@ -80,21 +80,10 @@ const SETTING_SAMPLES: readonly (string | undefined)[] = [
   "a spaceship",
 ];
 
-const DIR = "data/fragments";
-
-/**
- * Corpus files only: `<sourceId>.<ageBand>.<length>.json`.
- *
- * The directory also holds reviewed cast files (`<sourceId>.binds.json`), which
- * are authoring input rather than corpora and carry no slots to audit. Matching
- * the corpus shape is better than excluding the known exception, because the next
- * kind of companion file will be skipped without anyone having to remember.
- */
-const CORPUS_FILE = /^[a-z0-9-]+\.\d+-\d+\.(short|medium|long)\.json$/;
 const failures: string[] = [];
 
-for (const file of readdirSync(DIR).filter((f) => CORPUS_FILE.test(f)).sort()) {
-  const store: FragmentStore = JSON.parse(readFileSync(`${DIR}/${file}`, "utf8"));
+for (const file of corpusFiles()) {
+  const store: FragmentStore = readCorpus(file);
   console.log(`\n${file}  (${store.provenance.kind})`);
 
   if (store.sourceKind !== "atu") {

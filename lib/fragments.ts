@@ -30,6 +30,8 @@
  * table, which is machine-checked. See `SLOT_PATTERN` below.
  */
 
+import type { CorpusFingerprint } from "./fingerprint.ts";
+
 /** A tag: category first, then increasingly specific values. */
 export type Tag = readonly string[];
 
@@ -168,6 +170,15 @@ export interface FragmentStore {
   ageBand: string;
   length: string;
   provenance: FragmentProvenance;
+  /**
+   * A digest of the registry fields the bake consumed, so CI can tell when the
+   * corpus and the registry have drifted apart.
+   *
+   * Optional in the type only so an older file parses; `fragments:fingerprint`
+   * treats an absent one as a failure, because a corpus nobody can date against
+   * its source is a corpus nobody can trust. See `lib/fingerprint.ts`.
+   */
+  fingerprint?: CorpusFingerprint;
   slots: readonly SlotFragments[];
 }
 

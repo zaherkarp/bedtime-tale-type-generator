@@ -23,7 +23,8 @@
     "tale-catalogue:check": "node --experimental-strip-types scripts/build-tale-catalogue.ts --check",
     "tellings:preview": "node --experimental-strip-types scripts/preview-tellings.ts",
     "fragments:audit": "node --experimental-strip-types scripts/audit-fragments.ts",
-    "fragments:bake": "node --experimental-strip-types scripts/bake-fragments.ts"
+    "fragments:bake": "node --experimental-strip-types scripts/bake-fragments.ts",
+    "fragments:fingerprint": "node --experimental-strip-types scripts/fingerprint-fragments.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.113.0",

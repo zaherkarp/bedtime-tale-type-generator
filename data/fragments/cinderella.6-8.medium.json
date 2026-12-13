@@ -10,6 +10,19 @@
     "at": "2026-10-08",
     "note": "Written to the tag contract in a working session rather than by scripts/bake-fragments.ts, because this environment has no ANTHROPIC_API_KEY. Same authorship, not the same reproducibility."
   },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "1b48062a466d92c4",
+      "settings": "7712fb570139a7e5",
+      "cast": "c11f6b6ad8e0844c",
+      "identity": "61443b9227c6e308",
+      "beats": "c33c34dadb74289c",
+      "tone": "77fc14683894d732",
+      "elements": "4938cf815e9eeedf"
+    }
+  },
   "slots": [
     {
       "slotId": "opener",

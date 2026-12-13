@@ -45,13 +45,15 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { getAgeBand } from "../lib/age-bands.ts";
-import type { BindBundle, FragmentGroup, FragmentStore, SlotFragments } from "../lib/fragments.ts";
+import type { FragmentGroup, FragmentStore, SlotFragments } from "../lib/fragments.ts";
 import { getLength } from "../lib/length.ts";
 import { planAtu, slotSpace, slotTag } from "../lib/narration-plan.ts";
 import { SETTING_IDS, type SettingId } from "../lib/settings.ts";
+import { fingerprintAtu } from "../lib/fingerprint.ts";
+import { DIR, castKeys, readBinds, readCorpus } from "./corpus-files.ts";
 import { makeRng } from "../lib/seed.ts";
 import {
   ORIGINAL_TALE_TYPES,
@@ -101,8 +103,8 @@ if (!taleType) throw new Error(`Unknown tale type: ${id}`);
 
 const outPath = `data/fragments/${id}.${ageBand}.${length}.json`;
 // A dry run writes nothing, so the overwrite guard must not block it.
-if (existsSync(outPath) && !flag("force") && !dryRun) {
-  const existing: FragmentStore = JSON.parse(readFileSync(outPath, "utf8"));
+if (!dryRun && !flag("force") && existsSync(outPath)) {
+  const existing: FragmentStore = readCorpus(`${id}.${ageBand}.${length}.json`);
   // A corpus written by hand, or written in a session rather than by this
   // script, is not this script's to silently replace.
   if (existing.provenance.kind === "fixture" || existing.provenance.via === "session") {
@@ -112,24 +114,8 @@ if (existsSync(outPath) && !flag("force") && !dryRun) {
   }
 }
 
-/**
- * The reviewed cast file: `{ "introducedAt": "spine:1", "bundles": [ ... ] }`.
- *
- * `introducedAt` names the slot whose paragraphs first mention the cast, and so
- * the slot the bundles attach to. It is declared rather than inferred because it
- * is a judgement about this tale: the first slot that *could* mention the helper
- * is not the one that *should*.
- */
-interface BindsFile {
-  introducedAt: string;
-  bundles: BindBundle[];
-}
-
-const bindsPath = `data/fragments/${id}.binds.json`;
-const binds: BindsFile = existsSync(bindsPath)
-  ? JSON.parse(readFileSync(bindsPath, "utf8"))
-  : { introducedAt: "", bundles: [] };
-const bindKeys = [...new Set(binds.bundles.flatMap((b) => Object.keys(b)))];
+const binds = readBinds(id);
+const bindKeys = castKeys(binds);
 
 // One plan, only to learn the per-slot word target: it is a function of slot
 // count, which is a function of length, so any seed gives the same answer.
@@ -255,12 +241,15 @@ const store: FragmentStore = {
     via: "bake-script",
     at: new Date().toISOString().slice(0, 10),
   },
+  // Stamped here rather than by a separate pass, so a bake can never produce a
+  // corpus whose fingerprint is absent or already stale.
+  fingerprint: fingerprintAtu({ taleType, ageBand, length, castKeys: bindKeys }),
   slots,
 };
 
-mkdirSync("data/fragments", { recursive: true });
+mkdirSync(DIR, { recursive: true });
 writeFileSync(outPath, JSON.stringify(store, null, 2) + "\n");
-console.log(`\nWrote ${outPath}. Now run: npm run fragments:audit`);
+console.log(`\nWrote ${outPath}. Now run: npm run fragments:audit && npm run fragments:fingerprint`);
 
 // ---------------------------------------------------------------------------
 
