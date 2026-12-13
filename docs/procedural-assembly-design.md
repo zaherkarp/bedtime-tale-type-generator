@@ -319,16 +319,81 @@ Two details worth keeping:
   When the beats have moved further than the prose can absorb, the honest move
   is a rebake.
 
+## The two families, measured side by side
+
+The fable family had never been exercised: the audit skipped it outright, and
+the bake and the preview were ATU-only. All three now dispatch through one
+`scripts/corpus-source.ts`, and `data/fragments/lion-and-the-mouse.6-8.medium.json`
+is the first fable corpus. What the contrast actually looks like, measured
+rather than asserted:
+
+| | Cinderella (ATU 510A) | The Lion and the Mouse (Aesopic) |
+| --- | --- | --- |
+| Spine | 5 `beats` | 5 `coreBeats` |
+| Expansions | positional, atmospheric | named and ordered, from `expansionBeats` |
+| Flavour tag | `tone` | first of `themes` |
+| Fragments | 51 | 47 |
+| Words per telling | 487-573 (target 600, no band) | 1,011-1,112 (target 1,050, band 900-1,200) |
+| **Distinct plan shapes** | **48** | **2** |
+| Distinct tellings | 1,574,640 | 708,588 |
+| Mean pairwise similarity | 0.133 | 0.207 |
+
+The plan-shape column is the finding. From a corpus of almost the same size, the
+ATU family produces 24 times more running orders, because two of its four
+expansion slots are chosen per telling and one of four signature elements is
+foregrounded. A fable at medium length always runs all four of its expansions,
+in their authored order, and has no elements at all — so the only thing that
+varies is which variant fills each slot. Its authored expansions buy narrative
+coherence and spend plan variety to get it, and the similarity figures show the
+price.
+
+### Two things only reading caught
+
+**In a fable the child cannot be the protagonist.** An ATU type's `{{hero}}` is
+the hero; the registry fixes a fable's cast as a lion and a mouse. So in this
+corpus `{{hero}}` appears only in the opener and the coda, as the listener, and
+no spine paragraph uses the child's pronouns. Nothing in the engine enforces
+that — it is a property of the family that a corpus author has to know.
+
+**A typed setting cannot relocate a fable.** ATU beats are abstract ("a warm,
+twinkling gathering"), so a setting can move the whole tale. A fable's
+expansion beats name concrete terrain, so moving the story to the seaside would
+contradict the registry. This corpus resolves it by making the place paragraph
+say where the *listener* is rather than where the story happens.
+
+### And one the length check caught
+
+`lib/length.ts` gives the fable family explicit bands where the folktale family
+has only a target, because its whole length argument is architectural. Nothing
+verified that until now; PLAN.md had "measuring generated fable length against
+its target band" in its backlog since the family shipped. The audit now checks
+it, and caught this corpus at 758-872 words against a 900-word floor on its
+first run. The paragraphs were ~70 words where 11 slots at a 1,050-word target
+need ~95.
+
 ## Open questions
 
-1. **Motif selection.** `motifCodes` in `lib/schema.ts` lets an ATU request ask
+1. **Fable expansion beats encode a spine position the plan cannot see.**
+   `expansionBeats` are ordered relative to each other, but their anchor in the
+   spine is not declared, and the plan assigns them to insertion points
+   mechanically. For The Lion and the Mouse that put "the long warm walk across
+   the grassland at dusk to reach the lion's hill" immediately after the mouse
+   is released — when she is already at the hill — and "...while the ropes are
+   gnawed" two beats before any rope exists. This corpus works around it by
+   writing those pools position-safe, keeping the terrain and the hour and
+   dropping the errand, which is the same discipline ATU expansions already
+   follow. The proper fix is to declare the anchor: an `after` index per
+   expansion beat in `lib/fables.ts`, which the plan would honour instead of
+   distributing them evenly. That is a schema change to a shipped registry
+   across 11 fables, so it wants its own decision.
+2. **Motif selection.** `motifCodes` in `lib/schema.ts` lets an ATU request ask
    for up to three Thompson motifs. It has the same shape as the signature
    elements — a bounded, validated vocabulary — so it most likely becomes a tag
    dimension rather than a slot. Not decided, and not urgent: no corpus is baked
    for it either way.
-2. **Variant count per slot.** Six is a guess. The audit gate measures whether
+3. **Variant count per slot.** Six is a guess. The audit gate measures whether
    it is enough; nothing else will.
-3. **Fragment budget.** 208 ATU types plus 11 fables, times 3 age bands, times
+4. **Fragment budget.** 208 ATU types plus 11 fables, times 3 age bands, times
    3 lengths, times slots, times variants, plus the place pool's seven settings.
    The incremental nightly bake makes this affordable over time but the total is
    worth costing before starting.

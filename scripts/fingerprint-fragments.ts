@@ -22,15 +22,10 @@
  */
 
 import { writeFileSync } from "node:fs";
-import { compareFingerprint, fingerprintAtu, fingerprintFable } from "../lib/fingerprint.ts";
+import { compareFingerprint } from "../lib/fingerprint.ts";
+import { findSource, fingerprintForSource } from "./corpus-source.ts";
 import { DIR, castKeys, corpusFiles, readBinds, readCorpus } from "./corpus-files.ts";
-import { getFable } from "../lib/fables.ts";
-import {
-  ORIGINAL_TALE_TYPES,
-  getTaleType,
-  type AgeBand,
-  type TaleLength,
-} from "../lib/tale-types.ts";
+import type { AgeBand, TaleLength } from "../lib/tale-types.ts";
 
 const write = process.argv.includes("--write");
 const failures: string[] = [];
@@ -42,24 +37,12 @@ for (const file of corpusFiles()) {
   const ageBand = store.ageBand as AgeBand;
   const length = store.length as TaleLength;
 
-  let expected;
-  if (store.sourceKind === "atu") {
-    const taleType =
-      getTaleType(store.sourceId) ??
-      ORIGINAL_TALE_TYPES.find((t) => t.id === store.sourceId);
-    if (!taleType) {
-      failures.push(`${file}: unknown tale type ${store.sourceId}`);
-      continue;
-    }
-    expected = fingerprintAtu({ taleType, ageBand, length, castKeys: keys });
-  } else {
-    const fable = getFable(store.sourceId);
-    if (!fable) {
-      failures.push(`${file}: unknown fable ${store.sourceId}`);
-      continue;
-    }
-    expected = fingerprintFable({ fable, ageBand, length, castKeys: keys });
+  const source = findSource(store.sourceId);
+  if (!source) {
+    failures.push(`${file}: unknown source ${store.sourceId} in either registry`);
+    continue;
   }
+  const expected = fingerprintForSource(source, ageBand, length, keys);
 
   if (write) {
     // Key order matters only for the diff a reviewer reads, so the fingerprint

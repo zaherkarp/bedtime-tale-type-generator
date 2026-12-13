@@ -1,0 +1,571 @@
+{
+  "sourceKind": "fable",
+  "sourceId": "lion-and-the-mouse",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5",
+    "via": "session",
+    "at": "2026-12-13",
+    "note": "Written to the tag contract in a working session rather than by scripts/bake-fragments.ts, which has still never run against the live API. The first corpus for the fable family, so the audit's fable path is exercised for the first time."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "80ef8cfe3046e918",
+      "settings": "7712fb570139a7e5",
+      "cast": "8f89cb429699e4f0",
+      "identity": "18ab34a50eb5eda7",
+      "beats": "b13b4e5c6c63b5ee",
+      "expansions": "c054276f19f9080d",
+      "themes": "5117f52d0f94dcb3"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "opener",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "opener"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "opener#g0",
+              "text": "Some stories are about you, {{hero}}, and some are about somebody else entirely, told to you while you get warm. This is the second kind. It happened a long way from here, out where the grass grows taller than a person and the evening arrives slowly, one degree at a time, and it is about two creatures who could not possibly have been less alike. Nobody in it is in a hurry. Nothing frightening happens anywhere in it. You can let your eyes close whenever they want to and the story will keep going without you."
+            },
+            {
+              "id": "opener#g1",
+              "text": "Settle down, {{hero}}. This one is not about a child at all. It is about a very large animal and a very small one, and about something the large one did one afternoon without thinking much of it, which turned out a great many seasons later to matter more than anything else he did that year. It is an old story. People have been telling it for about two and a half thousand years, which means it has had plenty of time to get gentle."
+            },
+            {
+              "id": "opener#g2",
+              "text": "Here is an old story, {{hero}}, worn smooth by being told so often. There is a lion in it and there is a mouse in it, and almost nothing happens quickly. The grass takes a whole evening to cool. The walking takes nights. Even the rescue, when it finally arrives, arrives slowly and in very small bites. That is the best sort of story for this time of night, so let it take as long as it likes, and do not wait up for the end."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "place",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "indoor"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#indoor0",
+              "text": "You are hearing this in {{setting}}, which is as good a place as any and better than most. The lion's grassland is a long way off and always has been. That is part of the arrangement: the story stays out there in the dark where it belongs, and you stay in here where it is warm, and the two of you meet in the middle for about ten minutes before you fall asleep."
+            },
+            {
+              "id": "place#indoor1",
+              "text": "{{setting}}, and the night pressed up against the glass somewhere nearby. Stories travel well into places like this. They like a low ceiling and a bit of lamplight and somebody lying still. Out where this one happens there is no roof at all, only grass and sky, which is why it is pleasant to hear about it from somewhere that has both a roof and a blanket."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "garden"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#garden0",
+              "text": "{{setting}}, where the dark comes up out of the ground before it comes down out of the sky. That is a good place to be told about a grassland, because a garden is a grassland that somebody keeps tidy. The same beetles, more or less. The same cooling earth. Listen from here and the story will not have far to travel."
+            },
+            {
+              "id": "place#garden1",
+              "text": "You are out in {{setting}} for this one, and the plants have all stopped working for the day. Something small is going about its business under the hedge, exactly like the mouse in the story, and with exactly as little idea that anyone is watching. Everything the lion's grassland has, a garden has too, only smaller and closer and already half asleep."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "forest"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#forest0",
+              "text": "{{setting}}, which is not where this happens but is near enough in spirit. Trees instead of grass, and more of a ceiling, and the same business of everything settling down at once as the light goes. The lion's hill is bare and open and a long way from here. Still, if you can hear the dark doing its slow work outside, you have most of what the story needs."
+            },
+            {
+              "id": "place#forest1",
+              "text": "Hearing this from {{setting}} is a slight cheat, because the story happens out in the open where nothing blocks the sky. But the sounds are cousins. Something moving and then not moving. The particular hush that arrives when the day's insects clock off. Close your eyes here and the grassland will stand in for the trees without complaining."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "meadow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#meadow0",
+              "text": "{{setting}}, which is as close as anyone in this house is going to get to the actual place. The story's grassland is wider and hotter and has a lion on it, but the important parts are the same: seed heads over your head, warmth coming up out of the ground, and the whole enormous evening doing nothing in particular for hours on end."
+            },
+            {
+              "id": "place#meadow1",
+              "text": "This is nearly the right place to hear it, {{setting}}, with the grass going grey and the air going cool. Out where the lion is, it goes on like this for days in every direction. Lie still and the difference stops mattering. The same wind has probably been over both, at different times, on its way to somewhere else entirely."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "sea"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#sea0",
+              "text": "{{setting}}, which is about as far from a dry grassland as you can get, and that is fine. The story will not mind. It happens inland, where the only water is a river a long way off that the mouse hears at night. You can borrow that sound from the one outside your window, which is doing almost the same job at almost the same speed."
+            },
+            {
+              "id": "place#sea1",
+              "text": "You are hearing this by {{setting}}, with the water going in and out and in and out behind every sentence. The lion has never seen it. His grassland is all dust and hay and standing heat. But the two places have the same habit of being very large and very patient, which is the only quality this story actually requires."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "snow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#snow0",
+              "text": "{{setting}}, which the lion would not understand at all. His grassland is warm even at night, and the dust holds the day's heat until nearly morning. Still, cold outside and warm inside is the oldest arrangement for hearing a story there is. Let the frost get on with it out there. Nothing in here is going anywhere."
+            },
+            {
+              "id": "place#snow1",
+              "text": "Hearing this from {{setting}} makes the warm parts warmer. Out where the mouse lives the ground gives heat back all night long and nobody has ever needed a blanket. You do. That is the deal. The story will supply the warm grass and the long dusk, and you supply the staying still, and between you it will work out."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "other"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#other0",
+              "text": "{{setting}}, then, wherever that turns out to be. It does not matter much. Stories are old and well travelled and they fit into almost anywhere that has somebody willing to lie still and listen. This one happens a long way off, out in the open, where the evening takes hours to finish. From here it is only a matter of closing your eyes."
+            },
+            {
+              "id": "place#other1",
+              "text": "You are hearing it from {{setting}}, and the story has no opinion about that at all. It has been told in every sort of place by now. All it asks is that wherever you are is quiet enough, and getting dark, and that nobody has anywhere else to be. That seems to be the case. So here it is."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:0#g0",
+              "text": "The lion was asleep on his hill the way lions sleep, which is thoroughly and at length and with no intention of stopping. And the mouse, who was busy and small and not paying proper attention to the ground, ran straight across one enormous outstretched paw. The paw closed. Not hard, and not quickly — the way a hand closes around a moth it means to carry outside. But it closed all the same, and the mouse was inside it, and the mouse stopped being busy rather suddenly."
+            },
+            {
+              "id": "spine:0#g1",
+              "text": "It was the mouse's own fault, and she knew it the instant it happened. She had been running the fast way home, over a warm rise in the hill, and the warm rise in the hill turned out to be a lion. One great paw came down over her like a roof being put on a house. She fitted underneath it with a good deal of room to spare, which tells you most of what you need to know about the size of the two of them, and about how little trouble she was to him."
+            },
+            {
+              "id": "spine:0#g2",
+              "text": "Nobody meant any harm by any of it. The lion had been deeply and properly asleep, and the mouse had been in a hurry about something that seemed important at the time, and the two things met in the middle of the afternoon. There was a scuffle so small that the grass barely moved. Then the mouse was held, quite gently, under a paw as wide across as a dinner plate. The lion opened one eye. He grumbled: a long, low, put-upon grumble, the sound of somebody woken out of a very good nap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:1#g0",
+              "text": "\"If you let me go,\" said the mouse, from underneath the paw, \"I will do you a kindness one day. I promise I will.\" It was an absurd thing to say and she knew it perfectly well as she said it. The lion thought so too. He laughed, which from that distance is less of a sound than a kind of weather. And then, still laughing, he lifted his paw and let her walk out, because he had been going to anyway and had simply been enjoying the conversation too much to stop it early."
+            },
+            {
+              "id": "spine:1#g1",
+              "text": "The mouse made her case from under the paw. She was small, she admitted, but a promise is the same size whoever happens to be making it, and one day she would repay him properly. The lion found this the funniest thing he had heard in several months. What on earth could a mouse ever do for a lion? But he raised the paw all the same, before she had done a single thing to earn it, and watched her shake the dust out of her fur and go off through the grass without once looking back."
+            },
+            {
+              "id": "spine:1#g2",
+              "text": "\"Let me go,\" said the mouse, \"and I shall return the favour.\" The lion did not believe her for one moment. He did not need to believe her. He lifted the paw, and the mouse stepped out into the warm afternoon air entirely unharmed, and the lion lay back down thinking what a strange small thing had just happened to him. He had given it away for nothing at all, before any favour was owed in either direction. That part turned out to matter later, though neither of them could have known it then."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#g0",
+              "text": "Seasons went by, as seasons do, and the whole business was forgotten by everybody. Then one evening the lion, walking where he had walked a hundred times before, put his shoulder straight into {{tangle}} and could not get it out again. He pulled. Pulling made it tighter. He was the strongest creature on that entire wide grassland, and his strength was of no use to him whatsoever, because {{tangle:the}} did not care in the slightest how strong he was. It only cared about knots, and knots were the one thing he had never learned.",
+              "binds": [
+                {
+                  "tangle": {
+                    "a": "an old snarl of ropes and creepers that nobody had set",
+                    "the": "the snarl"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a knot of fallen vines, grown tight over many seasons",
+                    "the": "the knot"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a heap of old frayed netting that the river had left behind",
+                    "the": "the netting"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a tangle of bramble and rope, long forgotten by everyone",
+                    "the": "the tangle"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "spine:2#g1",
+              "text": "Much later — long enough that the mouse had become a story he sometimes told badly — the lion found himself held fast by {{tangle}}. Nobody had set it there. Nobody was waiting anywhere nearby for him. It had simply grown and fallen and settled over the course of years, the way such things do when no one is watching, and now it had him by the mane and by one foreleg. He heaved against it. It tightened. That is the thing about knots that no amount of muscle has ever once solved.",
+              "binds": [
+                {
+                  "tangle": {
+                    "a": "an old snarl of ropes and creepers that nobody had set",
+                    "the": "the snarl"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a knot of fallen vines, grown tight over many seasons",
+                    "the": "the knot"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a heap of old frayed netting that the river had left behind",
+                    "the": "the netting"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a tangle of bramble and rope, long forgotten by everyone",
+                    "the": "the tangle"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "spine:2#g2",
+              "text": "And then one quiet evening there was {{tangle}}, and the lion was in the middle of it. It had taken him gradually, a loop at a time, the way these things always happen. He was enormous. He was also completely and comprehensively stuck. Everything that had ever worked for him — his weight, his shoulders, that terrible voice of his that could empty a hillside — did precisely nothing against {{tangle:the}}. After a long while he stopped trying altogether and lay still and simply breathed, and listened to the evening coming on.",
+              "binds": [
+                {
+                  "tangle": {
+                    "a": "an old snarl of ropes and creepers that nobody had set",
+                    "the": "the snarl"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a knot of fallen vines, grown tight over many seasons",
+                    "the": "the knot"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a heap of old frayed netting that the river had left behind",
+                    "the": "the netting"
+                  }
+                },
+                {
+                  "tangle": {
+                    "a": "a tangle of bramble and rope, long forgotten by everyone",
+                    "the": "the tangle"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#g0",
+              "text": "The mouse heard him. She was a very long way off and she heard him anyway, and she came, over ground that took her the better part of a night to cross. Then she set to work with the only tool she had ever owned, which was a pair of very small and very sharp teeth. She gnawed. One strand, then the next one, then the one after that. It took hours and hours. Not one single moment of it required being big, which was lucky, because being big was the one thing she had never been."
+            },
+            {
+              "id": "spine:3#g1",
+              "text": "It was the mouse who came. Nobody had sent her and nobody was expecting her, least of all the lion, who had long since stopped expecting anything at all. She looked at {{tangle:the}} for a while, and she understood it the way you understand a thing that happens to be your own size, and then she began to bite through it strand by strand by strand. The lion held absolutely still and let her get on with it. For once in his entire life the only useful thing he could do was nothing."
+            },
+            {
+              "id": "spine:3#g2",
+              "text": "She arrived small and unannounced in the middle of the night and started chewing. That was all it took, in the end: teeth about the size of grass seeds, applied very patiently to one rope at a time, for most of the hours of darkness. The strands went one after another with a sound like somebody carefully unpicking a seam. And the lion, who could have pushed a tree over without noticing, lay perfectly and completely still so as not to get in her way."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:4",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "4"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:4#g0",
+              "text": "When the last strand finally went, the lion stood up and shook himself all over and looked down at her for a long moment without saying anything. He had always thought he knew what help looked like. He had pictured something roughly his own size, with teeth and a voice. Instead it had come from underneath his own paw, a great many seasons ago, in the shape of the very smallest thing on the hill. \"I did not understand,\" he said at last. \"No,\" said the mouse, kindly enough. \"Not many do. There is no great shame in it.\""
+            },
+            {
+              "id": "spine:4#g1",
+              "text": "And then he was loose, and standing, and enormous all over again, and the mouse was sitting in the grass being exactly as small as she had always been and always would be. The lion had no idea at all what to say to her. What he had learned was not that mice are strong, because they are not, and she would have been the first to tell him so. It was that he had spent his whole life watching entirely the wrong direction for the help that finally turned up."
+            },
+            {
+              "id": "spine:4#g2",
+              "text": "The lion came free. He stretched out every separate part of himself, slowly, the way you do after a long and uncomfortable night. Then he sat down, which lions very rarely do in front of anybody, and he thanked her properly and at some length. The favour had come back exactly as promised, from the one creature on the whole grassland he had been completely certain could never give him anything whatsoever. He thought about that a good deal afterwards, usually at dusk, usually on that same hill."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:the-mouse-s-burrow",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "the-mouse-s-burrow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:the-mouse-s-burrow#g0",
+              "text": "The mouse's burrow was under a flat grey stone, and it was a great deal better organised than you would expect. A sleeping chamber lined with the soft part of seed heads. A larder with four separate kinds of grain in it, kept apart on principle. Children, somewhere further back, being loud about something. Every single morning she went out along the same safe runs for the same small sensible reasons, and every evening she came back along them, and that was a whole life, and a thoroughly good one, and it belonged entirely to her."
+            },
+            {
+              "id": "expansion:the-mouse-s-burrow#g1",
+              "text": "She had a family and a doorway and a standing set of errands, which is what most lives turn out to be made of. The doorway was a gap under a stone, exactly her width and not a whisker wider. The errands were seeds, mostly, and a particular kind of dry grass that made far and away the best bedding. None of it was of the slightest importance to anybody else in the world, and all of it was important to her, and she did every bit of it without once being noticed by anything large."
+            },
+            {
+              "id": "expansion:the-mouse-s-burrow#g2",
+              "text": "Down under the grass roots there was a tunnel, and then a turn, and then a round warm room that smelled of dust and husks and sleeping mice. That was home. There were three separate ways out of it, because she was a sensible creature who had thought about the question. There was a shelf cut into one wall where she kept the good seeds apart from the ordinary ones. And there was an honest day's worth of small work waiting for her every single morning, which she got up and got on with."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:the-long-warm-walk",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "the-long-warm-walk"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:the-long-warm-walk#g0",
+              "text": "There is a particular pleasure in crossing open grassland at dusk, and it is worth describing because so much of this story happens in it. The ground gives back all the heat it has been storing up since noon. Insects start in the long grass, one at a time and then all together, like an orchestra that had been waiting for somebody to nod. Away to the west the sky goes the colour of apricots and then of plums and then of nothing much. Absolutely nothing is in a hurry out there, at that hour, ever."
+            },
+            {
+              "id": "expansion:the-long-warm-walk#g1",
+              "text": "Open grassland is a very long way across when you happen to be the size of a thumb. Seed heads brush together overhead like a ceiling that was never fastened down properly. Warm dust underfoot, and then cooler dust, and then dust that has gone quite cold. Distances behave strangely: a thing can be in sight for an entire evening and no nearer at the end of it. That is simply what the country is like, and everyone small who lives there has long since made peace with it."
+            },
+            {
+              "id": "expansion:the-long-warm-walk#g2",
+              "text": "At dusk a grassland is at its very kindest. Everything smells of hay and warm earth and the particular dryness of a place that has not seen rain in a fortnight. The light comes in low and sideways and turns every single stalk into a thin line of gold. Small creatures move about their business along runs worn smooth by years of the same feet. If you were standing out there you would see almost nothing happening, which is how most of the important things look from outside."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:the-sounds-of-the",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "the-sounds-of-the"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:the-sounds-of-the#g0",
+              "text": "A grassland settling for the night makes a particular set of sounds, and they are worth knowing. The insects hand over from the day shift to the night shift, with a short strange gap in between that is very nearly silence. Something large and entirely harmless moves off through the grass, thinks better of it, and lies down again. The air cools by slow degrees until it is pleasant and then until it is cold. Far off, the river says the thing that rivers say, and goes on saying it all night."
+            },
+            {
+              "id": "expansion:the-sounds-of-the#g1",
+              "text": "The evening out there carries on with its own entirely unrelated business, whatever else may be happening. A bird makes three separate remarks about something and then stops for good. The day's warmth comes up out of the ground and goes away into the sky, where it is no further use to anybody. The grass moves against other grass. Nothing out there is ever in any particular trouble, and nothing out there is ever in any particular hurry, and both of those facts take all night to demonstrate."
+            },
+            {
+              "id": "expansion:the-sounds-of-the#g2",
+              "text": "A grassland at night is not quiet, it is only soft. Small clicks and creaks as creatures settle themselves in for the dark. One long sigh of wind that arrives from somewhere, goes through everything, and does not come back again. The temperature drops so gradually that you would never catch it doing so. It is the sort of place and the sort of hour where a very large problem could be solved extremely slowly without anybody at all noticing, which is more or less what the country is for."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:the-slow-walk-home",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "the-slow-walk-home"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:the-slow-walk-home#g0",
+              "text": "Going home took her two whole nights, because there was no longer the slightest reason to hurry about any of it. She stopped wherever the ground was warm and stayed a while. She ate when she was hungry and not before. And when she finally came down her own tunnel and into her own round warm room, somebody asked her where on earth she had been all this time, and she thought for a moment about how best to put it. \"Out,\" she said in the end. \"Helping somebody. It took rather longer than I expected.\""
+            },
+            {
+              "id": "expansion:the-slow-walk-home#g1",
+              "text": "The walk back was slower than the walk there had been and a great deal more pleasant. Behind her the hill got smaller and smaller until it was just a shape. The runs through the grass began to look familiar, and then known, and then entirely hers. At the flat stone she stopped and had a proper look at the sky before going in, because it was worth looking at. Later, when they asked, she did not make very much of it. It is hard to explain a lion to people who have only ever seen grass."
+            },
+            {
+              "id": "expansion:the-slow-walk-home#g2",
+              "text": "She went home the long easy way, through grass she had known the whole of her life, and arrived some time the following morning. There was the stone, and the gap underneath it, and the particular smell of her own larder, which is one of the best smells there is. Somebody wanted to know about the mud all over her. She told them a little of it, and they did not entirely believe her, and she found she did not entirely mind. She knew what had happened. That was quite enough."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "coda",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "coda"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "coda#g0",
+              "text": "And that is all of it, {{hero}}. The lion went on being enormous, and the mouse went on being small, and neither of those two things ever changed by so much as a whisker. What changed was only what the lion thought a friend might look like. The grass is still out there somewhere, cooling in the dark. The hill is still there. Everybody in the story is fast asleep by now, down their own tunnels and up on their own hills, and so, very nearly, are you. Goodnight."
+            },
+            {
+              "id": "coda#g1",
+              "text": "The story stops there, which is exactly the right place for it to stop. No lesson at the end, no speech, nothing you have to remember in the morning. Only a hill going slowly cool, and a burrow under a flat stone with a full larder in it, and two creatures a long way apart who had each done the other an extremely unlikely kindness. Goodnight, {{hero}}. Let the grassland look after itself tonight. It has been managing for a very long time. Sleep well."
+            },
+            {
+              "id": "coda#g2",
+              "text": "So it ends gently, the way it went along the whole time. The ropes are gone, the lion is loose and asleep on his hill, the mouse is home and asleep under her stone, and the long grass has closed over the entire business as though none of it ever happened at all. Goodnight, {{hero}}. Goodnight to the hill and the burrow and the warm dust and the river a long way off. Nothing in this story needs anything more from you now. Sleep."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
