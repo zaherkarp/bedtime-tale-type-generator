@@ -38,6 +38,16 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Fragment corpora match the registry they were baked from
+        # The bake runs off CI, on a maintainer's machine with their own key,
+        # and commits its output — the same arrangement catalogue:build and
+        # motifs:build use, and why no job here needs a secret. This is what
+        # makes that trustworthy. Without it, editing a tale type's beats leaves
+        # every other check green while the committed paragraphs describe the
+        # old ones: slot ids are positional, so coverage still lines up and
+        # nothing reads as dead. See docs/procedural-assembly-design.md.
+        run: npm run fragments:fingerprint
+
       - name: Fragment corpora pass the oatmeal gate
         # Improv's `audit`, promoted from a debugging aid to a build gate. A
         # hand-written corpus is read as it is written, so a dead or dominant
