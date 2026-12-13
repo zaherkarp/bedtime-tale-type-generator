@@ -417,11 +417,39 @@ need ~95.
    the direct contradiction, but the expansions still carry the tale's own
    furniture.
 
-   The honest options are to write every non-place paragraph place-neutral,
-   losing a good deal of concrete imagery, or to revisit #18 and make setting a
-   tag dimension across slots, which is the expensive option that PR rejected on
-   corpus-size grounds (~66 fragments per combination becoming ~330). Nothing
-   detects the problem automatically, because it is semantic.
+   Snow made it sharper still. With `--setting snow` the place paragraph put
+   everything outside under white, and an expansion two paragraphs later
+   described cow parsley at the sides of the lane and warm dust in the ruts.
+   That is not a nearby-landscape mismatch, it is incompatible weather. Those
+   pools are now weather-neutral — the lane, the hedges and the gate stay,
+   because a lane under snow is still a lane; the cow parsley, the warm dust,
+   the midges and the swifts are gone.
+
+   **And the obvious better fix is blocked by the engine, which is the thing
+   worth knowing.** Adding a snow-tagged variant alongside a generic one does
+   not work, because `scoreGroup` treats an absent category as neutral:
+
+   | Telling's model | snow-tagged group | generic group |
+   | --- | --- | --- |
+   | `setting=snow` | score 5 | score 3 |
+   | `setting=garden` | **excluded** | score 3 |
+   | no setting at all | score 3 | score 3 |
+
+   The first two rows are right. The third is the trap: with no setting typed,
+   a paragraph written for snow ties with the generic one and can be selected
+   for a telling that never mentioned snow. Neutrality is documented above as a
+   feature, and it is one — it is what lets an element-tagged fragment sit in
+   the pool for a telling that decided nothing about elements. But it means a
+   tag can express a preference and cannot express a requirement.
+
+   So the real options are: write every non-place paragraph place- and
+   weather-neutral, losing a good deal of concrete imagery, which is what both
+   ATU corpora now do and what five separate pools have been rewritten to
+   achieve; or give the engine a way to mark a tag *required*, after which
+   setting-conditioned variants become possible and cost four fragments per
+   conflicting pool rather than the ~66-to-~330 blowup #18 priced. The second
+   is a small engine change and probably the right one. Nothing detects the
+   problem automatically either way, because it is semantic.
 
 2. **Fable expansion beats encode a spine position the plan cannot see.**
    `expansionBeats` are ordered relative to each other, but their anchor in the
