@@ -1,0 +1,689 @@
+{
+  "sourceKind": "atu",
+  "sourceId": "the-gingerbread-man",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5",
+    "via": "session",
+    "at": "2026-12-13",
+    "note": "Written to the tag contract in a working session rather than by scripts/bake-fragments.ts, which has still never run against the live API. The first Formula Tale corpus: its refrain and its cumulative parade are carried by binds, which is what lets independently written variants keep the form."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "1b48062a466d92c4",
+      "settings": "7712fb570139a7e5",
+      "cast": "a8c9edca4cc83160",
+      "identity": "452fcb3e32d01e7c",
+      "beats": "32237ce48513afa2",
+      "tone": "6ba89cde620e42c4",
+      "elements": "f4f30b43818f11e9"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "opener",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "opener"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "opener#g0",
+              "text": "The kitchen was warm and the window had gone dark and something in the oven was very nearly ready. You can smell this part of the story, {{hero}}, if you breathe in: ginger and butter and burnt sugar at the edges. Nothing frightening happens tonight. Somebody runs away, and then everybody runs after, and then everybody gets tired. That is the whole of it."
+            },
+            {
+              "id": "opener#g1",
+              "text": "Here is a bouncy one, {{hero}}, which starts fast and ends slow, like most good days do. It is about something that came out of an oven and did not want to be eaten yet, and about all the friends who joined in chasing it, and about how they all ended up on the same rug afterwards. Nobody is cross in it anywhere."
+            },
+            {
+              "id": "opener#g2",
+              "text": "Once, in a kitchen at the end of a long afternoon, a small thing happened that turned into a large and extremely silly parade. This is that story, {{hero}}. It has a rhyme in it that comes back around, which is the sort of thing stories do when they want you to join in. You can join in or you can lie still. Both work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "place",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "indoor"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#indoor0",
+              "text": "The house this happens in is {{setting}}, or near enough that it makes no difference. Warm, low-ceilinged, full of corners. The sort of place where an oven makes the whole building smell of itself for hours afterwards. Hold on to that warmth, because everything tonight is measured against it: how far away you have got, and how good it is to come back."
+            },
+            {
+              "id": "place#indoor1",
+              "text": "{{setting}}, and a kitchen somewhere in the middle of it with the light on. That is the shape of the place. Small rooms, a stair, a door to the outside that sticks a bit. Whatever happens tonight starts from that kitchen and finishes in it, and the lit window is the thing everybody can see from a long way off."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "garden"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#garden0",
+              "text": "The house backs onto {{setting}}, and at this hour it has gone blue and the flowers have folded up for the night. Beds, a path, a bit of lawn going shaggy at the edges. Keep the smell of warm earth somewhere in your head. It is the smell the whole evening has, from the first minute to the last."
+            },
+            {
+              "id": "place#garden1",
+              "text": "{{setting}}, just beyond the kitchen door, holding the last of the light. Rows of something. A watering can on its side. A gap in the hedge that a very small thing could get through and a cow absolutely could not. That gap is going to come up again, so it is worth noticing now."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "forest"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#forest0",
+              "text": "The house stands at the edge of {{setting}}, which is the best possible arrangement for a story like this: warm kitchen on one side, enormous dark trees on the other. Nothing in the trees is frightening tonight. They are simply very large and very quiet and they make the lit window look twice as cosy from outside."
+            },
+            {
+              "id": "place#forest1",
+              "text": "{{setting}} starts about thirty feet from the kitchen door. Pine and leaf-mould and that cool green smell woodland gives off in the evening. It is the kind of dark that is only dark, with nothing in it that minds you being there. The light from the window reaches a little way in and then gives up."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "meadow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#meadow0",
+              "text": "The house sits in the middle of {{setting}}, with nothing much around it for a good distance. Grass to the knee. A gate, a track, one tree doing its best on the skyline. That much open country makes a small warm kitchen feel like the only lit thing in the world, which, from out there, it very nearly is."
+            },
+            {
+              "id": "place#meadow1",
+              "text": "{{setting}}, flat and wide and going grey in the dusk, with one lit window in the middle of it. Grass takes the sound out of footsteps, so the loudest thing for a mile in any direction tonight is going to be laughing. That is worth knowing in advance. It carries a very long way out here."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "sea"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#sea0",
+              "text": "The house is down by {{setting}}, close enough that the window glass goes salty and nobody bothers wiping it. The water does its in-and-out behind every other sound, all evening, without once being asked. Keep the oven in mind all the same. That part is the same oven wherever the house happens to stand."
+            },
+            {
+              "id": "place#sea1",
+              "text": "{{setting}} is right there past the gate, going grey and gold in the last of the light. Shingle, then wet sand, then water, then more water. It is the sort of place where the air is always moving slightly and everything smells faintly of weather, and where a lit kitchen window is a very welcome thing indeed."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "snow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#snow0",
+              "text": "There is {{setting}} outside, which makes the kitchen the only sensible place in the world. Everything beyond the door is white and blue and almost completely silent, and everything inside it smells of baking. The contrast is most of the pleasure of this evening. Cold out there, warm in here, and a door in between."
+            },
+            {
+              "id": "place#snow1",
+              "text": "{{setting}}, banked up against the wall and glowing faintly where the window light falls across it. Cold enough that going outside at all is an event worth telling people about. Sound carries strangely over it. And in the morning anybody who went out will have left a line of prints to be puzzled over."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "other"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#other0",
+              "text": "The house is somewhere in {{setting}}, and the story does not need to know any more than that. What it needs is a warm kitchen with an oven in it, a door to the outside, and somewhere to come back to. Everywhere has those, one way or another, so this will work perfectly well."
+            },
+            {
+              "id": "place#other1",
+              "text": "{{setting}}, then. That is where the house is. The oven is the same oven wherever you put it, and the coming back in at the end for warm milk is exactly the same everywhere there has ever been a kitchen. So picture it however you like and we will get on with it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:0#g0",
+              "text": "The oven door swung open and out hopped {{runaway}}, warm from head to toe and already in a hurry. Nobody had expected that. One moment there was a tray, and the next there was a small pair of legs going at full speed across the flour on the table, down a chair leg, and out into the middle of the floor.",
+              "binds": [
+                {
+                  "refrain": "Run, run, as fast as you can!",
+                  "runaway": {
+                    "a": "a warm little gingerbread man",
+                    "the": "the gingerbread man"
+                  },
+                  "chasers": {
+                    "a": "a cat, a cow and one very sleepy dog",
+                    "the": "the cat, the cow and the dog",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Catch me, catch me, if you're able!",
+                  "runaway": {
+                    "a": "a small round honey-cake",
+                    "the": "the honey-cake"
+                  },
+                  "chasers": {
+                    "a": "a goose, a goat and one slow old donkey",
+                    "the": "the goose, the goat and the donkey",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Too quick, too quick, you'll never stick!",
+                  "runaway": {
+                    "a": "a little currant bun with raisin eyes",
+                    "the": "the currant bun"
+                  },
+                  "chasers": {
+                    "a": "a hen, a sheep and one puzzled pig",
+                    "the": "the hen, the sheep and the pig",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Round and round and off I go!",
+                  "runaway": {
+                    "a": "a plump sugar biscuit",
+                    "the": "the sugar biscuit"
+                  },
+                  "chasers": {
+                    "a": "a duck, a pony and one very old cat",
+                    "the": "the duck, the pony and the cat",
+                    "plural": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "spine:0#g1",
+              "text": "Out of the oven, quick as a wink, came {{runaway}} — still warm, slightly crisp at the edges, and absolutely not interested in sitting on a plate. It landed on the table, got its bearings in about half a second, and was off. The oven door was still swinging. Nobody in the kitchen had even put their oven gloves down.",
+              "binds": [
+                {
+                  "refrain": "Run, run, as fast as you can!",
+                  "runaway": {
+                    "a": "a warm little gingerbread man",
+                    "the": "the gingerbread man"
+                  },
+                  "chasers": {
+                    "a": "a cat, a cow and one very sleepy dog",
+                    "the": "the cat, the cow and the dog",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Catch me, catch me, if you're able!",
+                  "runaway": {
+                    "a": "a small round honey-cake",
+                    "the": "the honey-cake"
+                  },
+                  "chasers": {
+                    "a": "a goose, a goat and one slow old donkey",
+                    "the": "the goose, the goat and the donkey",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Too quick, too quick, you'll never stick!",
+                  "runaway": {
+                    "a": "a little currant bun with raisin eyes",
+                    "the": "the currant bun"
+                  },
+                  "chasers": {
+                    "a": "a hen, a sheep and one puzzled pig",
+                    "the": "the hen, the sheep and the pig",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Round and round and off I go!",
+                  "runaway": {
+                    "a": "a plump sugar biscuit",
+                    "the": "the sugar biscuit"
+                  },
+                  "chasers": {
+                    "a": "a duck, a pony and one very old cat",
+                    "the": "the duck, the pony and the cat",
+                    "plural": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "spine:0#g2",
+              "text": "They had opened the oven to check, and what came out was {{runaway}}, hopping. It was warm and new and about four inches tall and it had clearly thought about this. Across the table, round the mixing bowl, down onto the chair, onto the floor, gone. The whole thing took no time at all and made everybody laugh out loud.",
+              "binds": [
+                {
+                  "refrain": "Run, run, as fast as you can!",
+                  "runaway": {
+                    "a": "a warm little gingerbread man",
+                    "the": "the gingerbread man"
+                  },
+                  "chasers": {
+                    "a": "a cat, a cow and one very sleepy dog",
+                    "the": "the cat, the cow and the dog",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Catch me, catch me, if you're able!",
+                  "runaway": {
+                    "a": "a small round honey-cake",
+                    "the": "the honey-cake"
+                  },
+                  "chasers": {
+                    "a": "a goose, a goat and one slow old donkey",
+                    "the": "the goose, the goat and the donkey",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Too quick, too quick, you'll never stick!",
+                  "runaway": {
+                    "a": "a little currant bun with raisin eyes",
+                    "the": "the currant bun"
+                  },
+                  "chasers": {
+                    "a": "a hen, a sheep and one puzzled pig",
+                    "the": "the hen, the sheep and the pig",
+                    "plural": true
+                  }
+                },
+                {
+                  "refrain": "Round and round and off I go!",
+                  "runaway": {
+                    "a": "a plump sugar biscuit",
+                    "the": "the sugar biscuit"
+                  },
+                  "chasers": {
+                    "a": "a duck, a pony and one very old cat",
+                    "the": "the duck, the pony and the cat",
+                    "plural": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:1#g0",
+              "text": "\"{{refrain}}\" sang {{runaway:the}}, from somewhere near the door, and then it went. Not frightened, not fleeing — the way you run when running is the joke and everybody is in on it. The words bounced off the kitchen tiles. Somebody said \"oh!\" and somebody laughed, and the chase was on before anyone had decided to start one."
+            },
+            {
+              "id": "spine:1#g1",
+              "text": "Then came the rhyme, which is the part everybody remembers. \"{{refrain}}\" called {{runaway:the}}, delighted with itself, and skipped out over the doorstep into the blue evening. It was not a warning and it was not a threat. It was an invitation, sung at the top of a very small voice, and the kitchen took it as one."
+            },
+            {
+              "id": "spine:1#g2",
+              "text": "{{runaway:the}} paused in the doorway long enough to be sure of an audience. \"{{refrain}}\" it announced. Then it was off down the step and into the long grass, going at a terrific rate for something that had been batter an hour ago, and leaving behind a kitchen full of people getting to their feet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#g0",
+              "text": "After that it got crowded. First {{chasers}} — one after another, each joining in the moment they saw what was happening, none of them entirely sure why. They came out of the barn and off the wall and out from under the hedge. By the bottom of the lane there was a whole procession, running in a line, laughing too hard to run properly."
+            },
+            {
+              "id": "spine:2#g1",
+              "text": "One by one the others joined: {{chasers}}, falling in behind at the back of the line as it went past. Nobody organised it. That is simply what happens when something small goes by at speed and sings about it. The parade got longer at every gate, and nobody at the front was going quite as fast as they had been."
+            },
+            {
+              "id": "spine:2#g2",
+              "text": "And then everybody wanted to come. {{chasers}} joined the chase in that order, each one tumbling out of somewhere and attaching itself to the end of the line. It was less a chase by then than a sort of travelling party, going down the lane in the last of the light, getting noisier and considerably slower."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ],
+            [
+              "element",
+              "a-growing-parade-of"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#e0",
+              "text": "The parade grew the way parades do, which is by nobody being able to resist one. {{chasers}} came in, one at a time, each arriving at a run and settling into the line as though a place had been kept. Then a goose nobody could account for. Then two more. By the bend in the lane it stretched further back than anyone at the front could see, and it was all laughing."
+            },
+            {
+              "id": "spine:2#e1",
+              "text": "It is worth watching a thing like this get bigger. {{chasers}} joined, and then the line had a shape and a sound of its own: feet, and giggling, and somebody always slightly out of step at the back. Every gate added somebody. Every somebody added noise. Nobody could have told you any more who was chasing and who had simply come along."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#g0",
+              "text": "\"{{refrain}}\" came the rhyme again, further off now and not nearly so quick. The whole line sang it back, badly. {{chasers:the}} were well past their best by this point, puffing and giggling and stopping to lean on things. The words came round once more, slower. Then once more again, slower still, more of a yawn than a song."
+            },
+            {
+              "id": "spine:3#g1",
+              "text": "By the third time, the rhyme had changed its mind about being fast. \"{{refrain}}\" — but drawn out now, with a gap in the middle for breathing. {{chasers:the}} were down to a wobbly trot. Somebody sat down in the grass and said they would catch up. The song came round again, gentler, and then again, gentler than that."
+            },
+            {
+              "id": "spine:3#g2",
+              "text": "The rhyme kept coming back, which is what rhymes are for. \"{{refrain}}\" — and then a pause, and then it again, each time a little softer and a little further apart. {{chasers:the}} had slowed to a walk without noticing. The parade was still a parade. It had simply stopped being in any kind of hurry about anything."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ],
+            [
+              "element",
+              "a-repeating-sing-song"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#e0",
+              "text": "\"{{refrain}}\" — and everybody sang it along this time, out of time and out of breath. Then a pause. Then \"{{refrain}}\" once more, slower, with somebody coming in late at the end. It is a good rhyme for getting tired to. The more often it goes round the longer each round takes, until the gaps are bigger than the words."
+            },
+            {
+              "id": "spine:3#e1",
+              "text": "The refrain did the thing a refrain does at the end of an evening: it came round, and came round, and each time it arrived it had less bounce in it. \"{{refrain}}\" from the front. \"{{refrain}}\" from somewhere in the middle, a beat behind. And then nobody started it again, and the quiet was quite nice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:4",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "4"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:4#g0",
+              "text": "In the end everybody tumbled back into the warm kitchen together, which had been the direction they were all going anyway. {{chasers:the}} flopped down on the rug. {{runaway:the}} sat on the table, perfectly safe and rather pleased, and nobody even thought about eating it. There was warm milk, and a piece of something sweet each, and a lot of yawning."
+            },
+            {
+              "id": "spine:4#g1",
+              "text": "So they all went home, in a long untidy line, and the line ended up in the same warm kitchen it had started from. Mugs came out. {{chasers:the}} got a blanket between them and did not argue about it. {{runaway:the}} was given the place of honour on a saucer, uneaten and entirely safe, and told the whole story again to anybody still awake."
+            },
+            {
+              "id": "spine:4#g2",
+              "text": "They tumbled in through the door in a heap, all of them, and the kitchen was still warm from before. {{chasers:the}} arranged themselves on the rug in order of sleepiness. Somebody poured the milk. {{runaway:the}} got a cushion of its own, because by then it was a guest rather than a pudding, and everybody agreed that had been a very good evening."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-0#g0",
+              "text": "The kitchen at that hour was all warmth and clutter. Flour in a drift at one end of the table. A wooden spoon with batter going hard on the handle. The oven ticking as it cooled, the way ovens do, like something settling into a chair. Outside the window the garden had gone from green to grey to blue without anybody watching it happen."
+            },
+            {
+              "id": "expansion:after-0#g1",
+              "text": "It is worth saying what the kitchen smelled like, because it is most of the pleasure of this story: butter, and ginger, and the warm dusty smell of an oven that has been on for an hour. The light was the yellow kind that comes from one bulb. Everything was slightly sticky. It had been a good afternoon's work by anybody's standards."
+            },
+            {
+              "id": "expansion:after-0#g2",
+              "text": "There was a tea towel over the back of a chair and a cooling rack with gaps in it and a cat-shaped dent in the cushion by the door. The floor was warm near the oven and cold by the step. If you have ever been in a kitchen at the end of a baking afternoon, you already know exactly how this one felt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-1#g0",
+              "text": "The lane outside was the kind that goes down between two hedges and then turns, so you can never see the whole of it at once. Cow parsley at the sides, taller than a child. Dust in the ruts, still warm. A gate at the bottom that had not shut properly in years. It was a very good lane for running down and an even better one for running down slowly."
+            },
+            {
+              "id": "expansion:after-1#g1",
+              "text": "Out there, the evening was getting on with it. The swifts had finished and gone up high. A blackbird was making its last long remarks from the top of the hedge. The light came along the lane sideways and low, the way it does in the final half hour, turning everything the colour of weak tea. Nothing out there was in a rush except one small warm thing."
+            },
+            {
+              "id": "expansion:after-1#g2",
+              "text": "Beyond the doorstep the world opened out: grass, then hedge, then a gate, then more grass, going on in soft grey-green stripes until it stopped being possible to tell. The air had cooled just enough to notice. Somewhere a long way off a dog barked twice about nothing at all, and then thought better of it, and the evening went back to being quiet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-2#g0",
+              "text": "Running about in the evening is one of the great pleasures and nobody ever explains why. Something to do with the air going cool while you stay warm. Something to do with the light running out, so everything has to be done now. {{runaway:the}} had got all of that exactly right without being told, which is impressive for something an hour old."
+            },
+            {
+              "id": "expansion:after-2#g1",
+              "text": "By now the dust of the lane was up in the air and hanging there, gold where the light caught it. Feet, lots of them, at various speeds. The hedges gave back the noise so that the whole thing sounded twice as big as it was. Somewhere in the middle of it {{runaway:the}} was having, by any measure, the best evening of its short life."
+            },
+            {
+              "id": "expansion:after-2#g2",
+              "text": "The evening had reached the stage where everything is slightly magic and slightly ridiculous at the same time. Long shadows. Midges in columns over the gateposts. The cooling smell of grass that has been warm all day. And all of it at the speed of running, which makes any ordinary lane into somewhere worth telling a story about afterwards."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-3#g0",
+              "text": "Tiredness arrives suddenly out of doors, all at once rather than gradually. One moment everybody is fine and the next everybody is sitting on a wall. Legs stop being interested. The noise goes down to a mutter and then to breathing. It is one of the best feelings there is, and it generally means somebody is going to be asleep within the hour."
+            },
+            {
+              "id": "expansion:after-3#g1",
+              "text": "The light had nearly gone by then. The hedges had turned into one dark shape instead of lots of leaves. Somebody's shoe had come off some while back and nobody had mentioned it. Behind them the kitchen window was the only lit thing for a field in any direction, and it looked, from out there in the grass, extremely inviting."
+            },
+            {
+              "id": "expansion:after-3#g2",
+              "text": "There is a particular quiet that arrives when a lot of running stops. The air feels cooler than it did. You can suddenly hear small things again — a gate, a leaf, your own breath going in and out. Everything that had been loud a minute ago is now simply an evening, getting on with the business of becoming night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "coda",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "coda"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "coda#g0",
+              "text": "And that is the whole silly business, {{hero}}. Everyone ran, and then everyone stopped, and then everyone had milk. The oven is cold now. The lane is empty. The rug is covered in sleeping animals and nobody is going to move them. Goodnight, {{hero}}. Goodnight to the kitchen and the lane and the small warm runaway on its cushion. Sleep now."
+            },
+            {
+              "id": "coda#g1",
+              "text": "The rhyme has stopped coming round. The kitchen is warm and quiet and the mugs are in the sink. Outside, the lane has gone completely dark and is not expecting anybody. Everybody in this story is asleep, in a heap, exactly where they fell. Goodnight, {{hero}}. You do not have to run anywhere at all. Let your eyes close."
+            },
+            {
+              "id": "coda#g2",
+              "text": "So it ends the way it should: slower and slower, and then stopped, and then warm. No gobbling, no crossness, nobody in any trouble. Only a long untidy evening that wore everybody out and a kitchen full of yawning. Goodnight, {{hero}}. Goodnight, little runaway. Goodnight, everybody on the rug. Sleep well, and dream of running downhill."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
