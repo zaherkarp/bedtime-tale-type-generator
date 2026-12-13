@@ -31,7 +31,17 @@
  * 5. **Dominant fragments** — chosen in more than `--max-share` of the tellings
  *    that reached its slot, meaning the slot has no real variety whatever the
  *    fragment count says.
- * 6. **Distinctness** — mean pairwise trigram similarity between tellings. This
+ * 6. **Length band** — the assembled word count against the family's own band.
+ *    Only the fable family declares one (`lib/length.ts` gives 600-800 /
+ *    900-1,200 / 1,300-1,600), and it declares it because the whole length
+ *    argument there is architectural: a 200-word kernel has to support a
+ *    bedtime story, and the extra length is supposed to come from the world
+ *    around the kernel rather than from padding it. A corpus whose paragraphs
+ *    are too short silently produces tellings outside the band it was written
+ *    for. PLAN.md has had "measuring generated fable length against its target
+ *    band" in its backlog since the fable family shipped.
+ *
+ * 7. **Distinctness** — mean pairwise trigram similarity between tellings. This
  *    is the crude, honest version of the oatmeal question. It cannot tell you
  *    whether the prose reads well — `scripts/preview-tellings.ts` and a person
  *    are the only way to know that — but it does catch a corpus whose tellings
@@ -43,12 +53,14 @@
  */
 
 import { corpusFiles, readCorpus } from "./corpus-files.ts";
+import { findSource, planForSource, sourceExpansions, sourceSpine } from "./corpus-source.ts";
 import { BIND_FORM_NAMES, UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fragments.ts";
-import { planAtu, slotSpace } from "../lib/narration-plan.ts";
+import { slotSpace } from "../lib/narration-plan.ts";
+import { getLength } from "../lib/length.ts";
 import { assemble, placeholderRefsIn } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
 import { classifySetting } from "../lib/settings.ts";
-import { getTaleType, ORIGINAL_TALE_TYPES, type AgeBand, type TaleLength } from "../lib/tale-types.ts";
+import type { AgeBand, TaleLength } from "../lib/tale-types.ts";
 
 function numArg(name: string, fallback: number): number {
   const i = process.argv.indexOf(`--${name}`);
@@ -86,24 +98,28 @@ for (const file of corpusFiles()) {
   const store: FragmentStore = readCorpus(file);
   console.log(`\n${file}  (${store.provenance.kind})`);
 
-  if (store.sourceKind !== "atu") {
-    // The fable path needs `planFable` and a fable lookup. Not yet baked, so
-    // skipping is honest; silently passing an unaudited corpus would not be.
-    console.log("  SKIP: only the ATU path is audited so far");
+  // Both families are audited. The fable path used to be skipped here, which
+  // meant a corpus for the second story family could not be checked at all —
+  // and "skipping is honest" stops being honest once a corpus exists.
+  const source = findSource(store.sourceId);
+  if (!source) {
+    failures.push(`${file}: unknown source ${store.sourceId} in either registry`);
     continue;
   }
-
-  const taleType =
-    getTaleType(store.sourceId) ?? ORIGINAL_TALE_TYPES.find((t) => t.id === store.sourceId);
-  if (!taleType) {
-    failures.push(`${file}: unknown tale type ${store.sourceId}`);
+  if (source.kind !== store.sourceKind) {
+    failures.push(
+      `${file}: declares sourceKind "${store.sourceKind}" but ${store.sourceId} is a ${source.kind} in the registry`,
+    );
     continue;
   }
 
   // 1. Coverage. Optional slots are reported rather than failed: a corpus baked
   // before the place slot existed is incomplete, not broken, and assembly skips
   // an optional slot it has no pool for.
-  const space = slotSpace({ spine: taleType.beats, expansions: "positional" });
+  const space = slotSpace({
+    spine: sourceSpine(source),
+    expansions: sourceExpansions(source),
+  });
   const optional = new Set(space.optionalSlotIds);
   const present = new Set(store.slots.map((s) => s.slotId));
   const missing = space.slotIds.filter((id) => !present.has(id));
@@ -158,6 +174,7 @@ for (const file of corpusFiles()) {
   const uses = new Map<string, number>();
   const slotReached = new Map<string, number>();
   const texts: string[] = [];
+  const wordCounts: number[] = [];
 
   for (let i = 0; i < TELLINGS; i++) {
     const heroName = `Hero${i}`;
@@ -170,8 +187,8 @@ for (const file of corpusFiles()) {
       length: store.length,
       nonce: String(i),
     });
-    const plan = planAtu(
-      taleType,
+    const plan = planForSource(
+      source,
       store.ageBand as AgeBand,
       store.length as TaleLength,
       makeRng(deriveSeed(seed, "plan")),
@@ -198,6 +215,7 @@ for (const file of corpusFiles()) {
       slotReached.set(choice.slotId, (slotReached.get(choice.slotId) ?? 0) + 1);
     }
     texts.push(telling.text);
+    wordCounts.push(countWords(telling.text));
   }
 
   // 4. Dead fragments.
@@ -223,7 +241,32 @@ for (const file of corpusFiles()) {
   }
   console.log(`  fragments: ${uses.size} used, ${dead.length} dead`);
 
-  // 6. Distinctness.
+  // 6. Length band, where the family declares one.
+  const band = getLength(store.length as TaleLength, source.family);
+  const lo = Math.min(...wordCounts);
+  const hi = Math.max(...wordCounts);
+  const meanWords = Math.round(
+    wordCounts.reduce((a, b) => a + b, 0) / wordCounts.length,
+  );
+  console.log(
+    `  words: ${lo}-${hi} (mean ${meanWords}, target ${band.targetWords}` +
+      (band.minWords ? `, band ${band.minWords}-${band.maxWords}` : ", no band") +
+      ")",
+  );
+  if (band.minWords !== undefined && band.maxWords !== undefined) {
+    if (lo < band.minWords) {
+      failures.push(
+        `${file}: shortest telling is ${lo} words, below the ${band.minWords}-word floor for a ${source.family} ${store.length}. Its paragraphs are too short for the slot count; lengthen them rather than adding slots.`,
+      );
+    }
+    if (hi > band.maxWords) {
+      failures.push(
+        `${file}: longest telling is ${hi} words, above the ${band.maxWords}-word ceiling for a ${source.family} ${store.length}.`,
+      );
+    }
+  }
+
+  // 7. Distinctness.
   const { mean, max } = pairwiseSimilarity(texts);
   console.log(`  similarity: mean ${mean.toFixed(3)}, max ${max.toFixed(3)}`);
   if (mean > MAX_SIMILARITY) {
@@ -267,6 +310,11 @@ function pairwiseSimilarity(texts: readonly string[]): { mean: number; max: numb
     }
   }
   return { mean: pairs > 0 ? total / pairs : 0, max };
+}
+
+/** Words in a telling, not counting the H1 title the engine prepends. */
+function countWords(text: string): number {
+  return text.replace(/^#.*$/m, "").trim().split(/\s+/).filter(Boolean).length;
 }
 
 function trigrams(text: string): Set<string> {

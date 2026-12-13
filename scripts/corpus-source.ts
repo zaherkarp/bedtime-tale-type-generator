@@ -1,0 +1,182 @@
+/**
+ * Which registry a corpus belongs to, and the family-specific answers every
+ * script needs from it.
+ *
+ * One dispatch, not four. The audit, the preview, the bake and the fingerprint
+ * check all have to ask the same questions — what is the spine, what are the
+ * expansions, how do I build a plan, how do I fingerprint it — and this session
+ * has twice watched a duplicated convention drift into a bug: the bake's own
+ * slot-tag logic produced a place pool the assembler silently excluded, and its
+ * own binds reader missed the cast file entirely.
+ *
+ * The two families genuinely differ, which is the point of keeping the contrast
+ * explicit here rather than smearing it across call sites:
+ *
+ * | | ATU folktale | Fable |
+ * | --- | --- | --- |
+ * | Spine | `beats` | `coreBeats` |
+ * | Expansions | positional, `after-N` | named and ordered, from `expansionBeats` |
+ * | Flavour tag | `tone` | first of `themes` |
+ * | Length band | 300/600/900 words | 700/1050/1450 |
+ * | Element tags | `signatureElements` | none |
+ */
+
+import type { CorpusFingerprint } from "../lib/fingerprint.ts";
+import { fingerprintAtu, fingerprintFable } from "../lib/fingerprint.ts";
+import type { StoryFamily } from "../lib/length.ts";
+import {
+  planAtu,
+  planFable,
+  slotIntent,
+  type NarrationPlan,
+} from "../lib/narration-plan.ts";
+import type { Rng } from "../lib/seed.ts";
+import type { SettingId } from "../lib/settings.ts";
+import { getFable, type Fable } from "../lib/fables.ts";
+import {
+  ORIGINAL_TALE_TYPES,
+  getTaleType,
+  type AgeBand,
+  type TaleLength,
+  type TaleType,
+} from "../lib/tale-types.ts";
+
+export type CorpusSource =
+  | { kind: "atu"; family: StoryFamily; taleType: TaleType }
+  | { kind: "fable"; family: StoryFamily; fable: Fable };
+
+/**
+ * Look a source up by id, across both registries.
+ *
+ * ATU first because it is the larger catalogue and the ids do not collide; a
+ * fable id is a slug of our own title and an ATU id is a slug of a type name.
+ */
+export function findSource(id: string): CorpusSource | undefined {
+  const taleType = getTaleType(id) ?? ORIGINAL_TALE_TYPES.find((t) => t.id === id);
+  if (taleType) return { kind: "atu", family: "folktale", taleType };
+
+  const fable = getFable(id);
+  if (fable) return { kind: "fable", family: "fable", fable };
+
+  return undefined;
+}
+
+/**
+ * Look a source up, or fail with a message naming both registries.
+ *
+ * Returns a non-optional type so a script's later functions keep the narrowing:
+ * a top-level `if (!source) throw` narrows only the statements after it, not the
+ * bodies of hoisted functions that close over it.
+ */
+export function requireSource(id: string): CorpusSource {
+  const source = findSource(id);
+  if (!source) {
+    throw new Error(`Unknown source: ${id} (not an ATU tale type or a curated fable)`);
+  }
+  return source;
+}
+
+/** A human-facing label, for a script's output. */
+export function sourceTitle(source: CorpusSource): string {
+  return source.kind === "atu" ? source.taleType.label : source.fable.title;
+}
+
+/** The causal spine that must play in full, in order, exactly once. */
+export function sourceSpine(source: CorpusSource): readonly string[] {
+  return source.kind === "atu" ? source.taleType.beats : source.fable.coreBeats;
+}
+
+/**
+ * What the expansion slots are made of.
+ *
+ * `"positional"` for ATU, because its signature elements are plot motifs and a
+ * motif cannot be dwelt on before the beat that introduces it — so an ATU
+ * expansion is atmosphere attached to a position. A fable's `expansionBeats`
+ * are authored world-building in a meaningful order, so they stay named.
+ */
+export function sourceExpansions(source: CorpusSource): "positional" | readonly string[] {
+  return source.kind === "atu" ? "positional" : (source.fable.expansionBeats ?? []);
+}
+
+export function planForSource(
+  source: CorpusSource,
+  ageBand: AgeBand,
+  length: TaleLength,
+  rng: Rng,
+  settingId: SettingId | null = null,
+): NarrationPlan {
+  return source.kind === "atu"
+    ? planAtu(source.taleType, ageBand, length, rng, settingId)
+    : planFable(source.fable, ageBand, length, rng, settingId);
+}
+
+/**
+ * What a slot narrates, for any slot in this source's `slotSpace`.
+ *
+ * The bake must use this rather than looking the slot up in a sampled plan: one
+ * plan holds only the slots it chose, so the place slot and any unselected
+ * expansion would fall through to a fallback and produce a prompt with no usable
+ * instruction.
+ */
+export function intentForSlot(source: CorpusSource, slotId: string): string {
+  return slotIntent(slotId, {
+    title: sourceTitle(source),
+    spine: sourceSpine(source),
+    expansions: sourceExpansions(source),
+  });
+}
+
+export function fingerprintForSource(
+  source: CorpusSource,
+  ageBand: AgeBand,
+  length: TaleLength,
+  castKeys: readonly string[],
+): CorpusFingerprint {
+  return source.kind === "atu"
+    ? fingerprintAtu({ taleType: source.taleType, ageBand, length, castKeys })
+    : fingerprintFable({ fable: source.fable, ageBand, length, castKeys });
+}
+
+/**
+ * What the bake prompt needs to say about this tale beyond its spine.
+ *
+ * A fable carries adaptation metadata that an ATU type has no equivalent of:
+ * `lib/fables.ts` records per fable which traditional elements must be
+ * preserved, softened, substituted or removed, precisely so the judgement is
+ * reviewable in a pull request rather than delegated to the model on every
+ * request. A bake that ignored it would be throwing away the thing that makes
+ * the fable corpus defensible.
+ */
+export function sourceBriefing(source: CorpusSource): string[] {
+  if (source.kind === "atu") {
+    const t = source.taleType;
+    return [
+      `TALE TYPE: ${t.label} (${t.atuNumber}, ${t.category})`,
+      `TONE: ${t.tone}`,
+    ];
+  }
+
+  const f = source.fable;
+  const a = f.adaptation;
+  const lines = [
+    `FABLE: ${f.title} (${f.tradition}${f.region ? `, ${f.region}` : ""})`,
+    `WHAT IT IS ABOUT: ${f.themes.join("; ")}`,
+    `THE SETUP, FOR A PARENT: ${f.setup}`,
+  ];
+  if (f.characters?.length) lines.push(`THE TRADITIONAL CAST, BY ROLE: ${f.characters.join("; ")}`);
+  lines.push(
+    "",
+    "ADAPTATION, which is not optional and not yours to re-decide:",
+    `  concerns in the traditional telling: ${a.concerns.join(", ")}`,
+    `  preserve: ${a.preserve.join(" / ")}`,
+  );
+  if (a.soften?.length) lines.push(`  soften: ${a.soften.join(" / ")}`);
+  if (a.substitute?.length) lines.push(`  substitute: ${a.substitute.join(" / ")}`);
+  if (a.remove?.length) lines.push(`  remove entirely: ${a.remove.join(" / ")}`);
+  lines.push(
+    "",
+    "Write no traditional or modern prose from any edition. The structured notes",
+    "above and our own summaries are all you have, and all you need.",
+  );
+  return lines;
+}

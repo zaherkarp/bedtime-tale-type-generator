@@ -50,17 +50,20 @@ import { z } from "zod";
 import { getAgeBand } from "../lib/age-bands.ts";
 import type { FragmentGroup, FragmentStore, SlotFragments } from "../lib/fragments.ts";
 import { getLength } from "../lib/length.ts";
-import { planAtu, slotSpace, slotTag } from "../lib/narration-plan.ts";
+import { slotSpace, slotTag } from "../lib/narration-plan.ts";
 import { SETTING_IDS, type SettingId } from "../lib/settings.ts";
-import { fingerprintAtu } from "../lib/fingerprint.ts";
+import {
+  fingerprintForSource,
+  intentForSlot,
+  planForSource,
+  sourceBriefing,
+  sourceExpansions,
+  requireSource,
+  sourceSpine,
+} from "./corpus-source.ts";
 import { DIR, castKeys, readBinds, readCorpus } from "./corpus-files.ts";
 import { makeRng } from "../lib/seed.ts";
-import {
-  ORIGINAL_TALE_TYPES,
-  getTaleType,
-  type AgeBand,
-  type TaleLength,
-} from "../lib/tale-types.ts";
+import type { AgeBand, TaleLength } from "../lib/tale-types.ts";
 
 /**
  * The model that writes the fragments.
@@ -98,8 +101,7 @@ const length = arg("length", "medium") as TaleLength;
 const variants = Number(arg("variants", "6"));
 const dryRun = flag("dry-run");
 
-const taleType = getTaleType(id) ?? ORIGINAL_TALE_TYPES.find((t) => t.id === id);
-if (!taleType) throw new Error(`Unknown tale type: ${id}`);
+const source = requireSource(id);
 
 const outPath = `data/fragments/${id}.${ageBand}.${length}.json`;
 // A dry run writes nothing, so the overwrite guard must not block it.
@@ -119,9 +121,12 @@ const bindKeys = castKeys(binds);
 
 // One plan, only to learn the per-slot word target: it is a function of slot
 // count, which is a function of length, so any seed gives the same answer.
-const referencePlan = planAtu(taleType, ageBand, length, makeRng(1));
+const referencePlan = planForSource(source, ageBand, length, makeRng(1));
 const targetWords = referencePlan.slots[0].targetWords;
-const slotIds = slotSpace({ spine: taleType.beats, expansions: "positional" }).slotIds;
+const slotIds = slotSpace({
+  spine: sourceSpine(source),
+  expansions: sourceExpansions(source),
+}).slotIds;
 
 const SYSTEM = `You write paragraphs for a bedtime story generator that assembles
 finished tales from interchangeable pieces. You are not writing a story. You are
@@ -231,7 +236,7 @@ if (dryRun) {
 }
 
 const store: FragmentStore = {
-  sourceKind: "atu",
+  sourceKind: source.kind,
   sourceId: id,
   ageBand,
   length,
@@ -243,7 +248,7 @@ const store: FragmentStore = {
   },
   // Stamped here rather than by a separate pass, so a bake can never produce a
   // corpus whose fingerprint is absent or already stale.
-  fingerprint: fingerprintAtu({ taleType, ageBand, length, castKeys: bindKeys }),
+  fingerprint: fingerprintForSource(source, ageBand, length, bindKeys),
   slots,
 };
 
@@ -255,24 +260,16 @@ console.log(`\nWrote ${outPath}. Now run: npm run fragments:audit && npm run fra
 
 
 function promptFor(slotId: string, setting: SettingId | null): string {
-  const slot = referencePlan.slots.find((s) => s.id === slotId);
-  const intent =
-    slot?.intent ??
-    (slotId.startsWith("expansion:")
-      ? `Linger on the world around beat ${slotId.split("-")[1]}: its sounds, textures, warmth and small kindnesses. Add no new plot.`
-      : slotId);
-
   return [
-    `TALE TYPE: ${taleType!.label} (${taleType!.atuNumber}, ${taleType!.category})`,
-    `TONE: ${taleType!.tone}`,
+    ...sourceBriefing(source),
     `LISTENER: ${ageBand}. ${getAgeBand(ageBand).guidance}`,
-    `TARGET LENGTH: about ${targetWords} words for this paragraph. The whole tale is about ${getLength(length).targetWords} words across ${referencePlan.slots.length} paragraphs.`,
+    `TARGET LENGTH: about ${targetWords} words for this paragraph. The whole tale is about ${getLength(length, source.family).targetWords} words across ${referencePlan.slots.length} paragraphs.`,
     "",
     "THE FIXED SPINE OF THIS TALE, in order, so you know where your paragraph sits:",
-    ...taleType!.beats.map((beat, i) => `  spine:${i}  ${beat}`),
+    ...sourceSpine(source).map((beat, i) => `  spine:${i}  ${beat}`),
     "",
     `YOUR SLOT: ${slotId}`,
-    `WHAT IT NARRATES: ${intent}`,
+    `WHAT IT NARRATES: ${intentForSlot(source, slotId)}`,
     "",
     bindKeys.length
       ? `PLACEHOLDERS FOR THIS TALE'S CAST (use these, invent nothing): ${bindKeys
