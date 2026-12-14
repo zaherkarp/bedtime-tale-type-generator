@@ -31,6 +31,14 @@ import type { FragmentStore } from "./fragments.ts";
 /** Which corpus answered, and whether it is the one that was asked for. */
 export interface CorpusMatch {
   store: FragmentStore;
+  /**
+   * The registry key this corpus is stored under, `<sourceId>.<ageBand>.<length>`.
+   *
+   * Callers need it to key anything per corpus — notably the read history in
+   * `lib/seen-fragments.ts`, because fragment ids are only unique *within* a
+   * corpus and the shipped three share 35 of them.
+   */
+  key: string;
   /** True when the age band and length are the ones requested. */
   exact: boolean;
 }
@@ -104,5 +112,5 @@ export async function loadCorpus(
     pending.catch(() => cache.delete(choice.key));
   }
 
-  return { store: await pending, exact: choice.exact };
+  return { store: await pending, key: choice.key, exact: choice.exact };
 }

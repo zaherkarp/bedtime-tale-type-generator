@@ -39,6 +39,8 @@ export type TellResult =
       telling: Telling;
       /** The corpus that answered, so a caller can name its age band and length. */
       served: FragmentStore;
+      /** That corpus's registry key, for anything stored per corpus. */
+      corpusKey: string;
       /**
        * False when the corpus served is not the requested age band and length.
        * The UI should say so: a "short" story told from the medium corpus is
@@ -49,8 +51,14 @@ export type TellResult =
   | { ok: false; failure: TellFailure };
 
 export interface TellOptions {
-  /** Fragment ids to avoid repeating; see `lib/seen-fragments.ts`. */
-  used?: ReadonlySet<string>;
+  /**
+   * Fragment ids to avoid repeating; see `lib/seen-fragments.ts`.
+   *
+   * A function of the corpus key rather than a plain set, because which corpus
+   * answers is not known until the fallback has run, and the history is kept
+   * per corpus. Fragment ids are only unique within a corpus.
+   */
+  used?: ReadonlySet<string> | ((corpusKey: string) => ReadonlySet<string>);
   /**
    * Distinguishes one telling from the next for an otherwise identical request.
    * The regenerate button passes an incrementing value.
@@ -112,9 +120,10 @@ export async function tell(
         companion: request.companions,
         setting: request.setting,
       },
-      used: options.used,
+      used:
+        typeof options.used === "function" ? options.used(match.key) : options.used,
     });
-    return { ok: true, telling, served, exact: match.exact };
+    return { ok: true, telling, served, corpusKey: match.key, exact: match.exact };
   } catch {
     // `assemble` throws when a required slot has no fragments — a hole in the
     // bake. CI runs the same path over every corpus (`npm run fragments:audit`),

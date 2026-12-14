@@ -92,8 +92,11 @@ export async function streamTale(
 
   let result;
   try {
+    // The corpus key is not known until the corpus is chosen (an unbaked age
+    // band falls back to another variant), so the history is read against the
+    // key the request would resolve to and re-keyed by what actually answered.
     result = await tell(request, {
-      used: loadSeenFragments(),
+      used: (key) => loadSeenFragments(key),
       nonce: options.nonce,
     });
   } catch {
@@ -117,8 +120,11 @@ export async function streamTale(
   }
 
   // Remember the paragraphs now rather than at the end, so a parent who stops
-  // halfway still does not see those same paragraphs first next time.
-  recordSeenFragments(result.telling.choices.map((c) => c.fragmentId));
+  // halfway still does not see those same paragraphs first next time. Keyed by
+  // the corpus that answered: fragment ids are only unique within a corpus
+  // (the three shipped ones share 35 of them), so a flat history would make
+  // reading one tale mark another tale's paragraphs as already seen.
+  recordSeenFragments(result.corpusKey, result.telling.choices);
 
   const blocks = splitForReveal(result.telling.text);
 

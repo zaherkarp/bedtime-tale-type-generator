@@ -447,6 +447,26 @@ could never be. A generated story needed the network by definition; an
 assembled one needs a corpus the service worker has already cached, so the
 e2e suite now proves a tale can be told on a phone with no signal.
 
+### Fragment ids are not unique across corpora
+
+Worth recording because the first version of the device's read history assumed
+they were. They are `<slot>#<group><n>`, and the slot vocabulary is shared, so
+the three shipped corpora hold 149 fragments between them and only **65
+distinct ids** — Cinderella and The Gingerbread Man share 49 of 51. A flat
+history therefore made reading one tale mark most of another as already seen.
+
+The same code had a second fault behind the first: it de-duplicated before
+applying its cap, so the list converged on those 65 ids, never reached the cap,
+and never expired anything. After a few readings every candidate in a slot was
+"used", `assemble` fell back to an unrestricted draw, and the cycle silently
+stopped being a cycle.
+
+`lib/seen-fragments.ts` now keys history per corpus and per slot, and bounds
+each slot at `poolSize - 1` using the `poolSize` that `assemble` already
+reports in `Choice`. That bound is what makes it a cycle rather than an
+approximation of one: at least one option in every slot is always unseen, so
+the deck can never degrade to a shuffle.
+
 ### What the fallback admits
 
 Corpora are baked per (tale, age band, length), and only `6-8`/`medium`

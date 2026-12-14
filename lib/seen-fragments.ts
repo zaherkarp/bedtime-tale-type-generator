@@ -1,5 +1,5 @@
 /**
- * Which paragraphs this device has read recently.
+ * Which paragraphs this device has read recently, per tale and per slot.
  *
  * `assemble` takes a `used` set and prefers anything outside it — Ink's cycle
  * rather than a shuffle, as `lib/assemble.ts` explains. That mechanism is the
@@ -7,71 +7,157 @@
  * three, and it needs somewhere to remember what it has already shown. On a
  * static site there is no account and no server, so the memory is the device's.
  *
- * Deliberately a flat list of fragment ids with a cap, not a per-tale history:
- * the set is passed to one assembly at a time and the ids are already unique
- * across corpora (`<slot>#<group><n>` within a corpus, and a corpus is only ever
- * assembled against its own ids). Capping by count keeps the deck from becoming
- * so large that every fragment is "used" and the preference stops meaning
- * anything.
+ * ## Why the shape is per tale, per slot
+ *
+ * The first version of this file kept one flat list of fragment ids capped at a
+ * count, and justified it by claiming the ids were unique across corpora. They
+ * are not, and not by a small margin: the three shipped corpora hold 149
+ * fragments between them but only **65 distinct ids**, because the ids are
+ * `<slot>#<group><n>` and the slots are shared vocabulary. Cinderella and The
+ * Gingerbread Man share 49 of 51. Reading one therefore marked most of the
+ * other as already seen. Hence the per-corpus key.
+ *
+ * The cap had a second bug behind the first. Deduplicating before trimming
+ * meant the list converged on those 65 ids and never reached a cap of 250, so
+ * nothing ever expired. After a few readings every candidate in a slot was
+ * "used", `assemble` fell back to an unrestricted draw over the whole pool, and
+ * the cycle never restarted — the exact repetition this file exists to prevent,
+ * arriving later and silently.
+ *
+ * So the unit of memory is the slot, which is what a cycle is actually over.
+ * Each slot remembers at most `poolSize - 1` of its own recent choices, where
+ * `poolSize` is how many fragments were eligible for it — reported by
+ * `assemble` in `Choice`, so it costs nothing to know. That bound is the point:
+ * it guarantees at least one unseen option remains in every slot on every
+ * telling, so the deck always cycles and never silently degrades to a shuffle.
  */
 
-const KEY = "btg:seen-fragments:v1";
+const KEY = "btg:seen-fragments:v2";
 
 /**
- * How many ids to remember.
+ * How many tales to remember at once.
  *
- * A telling is 11-13 paragraphs, so this is roughly the last twenty readings.
- * Large enough that a parent reading nightly works through the pool; small
- * enough that it eventually forgets, which matters because a corpus with three
- * variants per slot would otherwise mark every paragraph used and leave the
- * deck draw with nothing to prefer.
+ * The catalogue is large and the corpus set is meant to grow, so this is a
+ * bound on storage rather than on behaviour: a family reading more than this
+ * many different tales in rotation loses the oldest tale's history, not any
+ * tale's correctness.
  */
-const MAX_IDS = 250;
+const MAX_CORPORA = 25;
 
-function canUseStorage(): boolean {
-  return typeof window !== "undefined" && !!window.localStorage;
+/** Per slot, the fragment ids most recently shown, newest last. */
+type SlotHistory = Record<string, string[]>;
+
+interface Stored {
+  /** Keyed by corpus key (`<sourceId>.<ageBand>.<length>`). */
+  corpora: Record<string, SlotHistory>;
+  /** Corpus keys by recency, newest last, so the oldest can be dropped. */
+  order: string[];
 }
 
-/** The fragment ids seen recently, newest last. Never throws. */
-export function loadSeenFragments(): Set<string> {
-  if (!canUseStorage()) return new Set();
+/** One slot's outcome in a telling. Matches `Choice` in `lib/assemble.ts`. */
+export interface SeenChoice {
+  slotId: string;
+  fragmentId: string;
+  /** How many fragments were eligible for this slot. Bounds what is kept. */
+  poolSize: number;
+}
+
+const EMPTY: Stored = { corpora: {}, order: [] };
+
+/**
+ * Read storage, or give back an empty history.
+ *
+ * Every access to `window.localStorage` is inside the `try`, including the
+ * existence check. Reading the getter itself throws `SecurityError` in a
+ * browser configured to block site data, and this function is called on the
+ * path that tells a story — so letting that escape would make bedtime depend on
+ * a storage permission. A reader with storage off simply gets no history.
+ */
+function read(): Stored {
   try {
+    if (typeof window === "undefined") return EMPTY;
     const raw = window.localStorage.getItem(KEY);
-    if (!raw) return new Set();
+    if (!raw) return EMPTY;
     const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return new Set();
-    return new Set(parsed.filter((id): id is string => typeof id === "string"));
+    if (typeof parsed !== "object" || parsed === null) return EMPTY;
+    const { corpora, order } = parsed as Partial<Stored>;
+    if (typeof corpora !== "object" || corpora === null) return EMPTY;
+    return {
+      corpora: corpora as Record<string, SlotHistory>,
+      order: Array.isArray(order)
+        ? order.filter((k): k is string => typeof k === "string")
+        : Object.keys(corpora),
+    };
   } catch {
-    return new Set();
+    return EMPTY;
   }
 }
 
-/** Record the fragments a telling used, dropping the oldest past the cap. */
-export function recordSeenFragments(ids: readonly string[]): void {
-  if (!canUseStorage() || ids.length === 0) return;
+function write(next: Stored): void {
   try {
-    const raw = window.localStorage.getItem(KEY);
-    const previous: unknown = raw ? JSON.parse(raw) : [];
-    const before = Array.isArray(previous)
-      ? previous.filter((id): id is string => typeof id === "string")
-      : [];
-    // New ids last, de-duplicated with the newest occurrence winning, then
-    // trimmed from the front so the oldest are the ones forgotten.
-    const merged = [...before.filter((id) => !ids.includes(id)), ...ids];
-    const trimmed = merged.slice(Math.max(0, merged.length - MAX_IDS));
-    window.localStorage.setItem(KEY, JSON.stringify(trimmed));
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
     // Storage full, disabled, or a private window. The deck draw degrades to a
     // shuffle, which is the behaviour before this file existed.
   }
 }
 
+/** The fragment ids seen recently for one corpus. Never throws. */
+export function loadSeenFragments(corpusKey: string): Set<string> {
+  const slots = read().corpora[corpusKey];
+  if (!slots) return new Set();
+  const seen = new Set<string>();
+  for (const ids of Object.values(slots)) {
+    if (Array.isArray(ids)) for (const id of ids) seen.add(id);
+  }
+  return seen;
+}
+
+/**
+ * Record what a telling used, keeping each slot's history short enough that the
+ * slot always has an unseen option left.
+ */
+export function recordSeenFragments(
+  corpusKey: string,
+  choices: readonly SeenChoice[],
+): void {
+  if (choices.length === 0) return;
+
+  const stored = read();
+  const slots: SlotHistory = { ...(stored.corpora[corpusKey] ?? {}) };
+
+  for (const { slotId, fragmentId, poolSize } of choices) {
+    const previous = Array.isArray(slots[slotId]) ? slots[slotId] : [];
+    // Newest last, and a repeat moves to the back rather than being counted
+    // twice, so "recently shown" stays ordered by when it was last shown.
+    const merged = [...previous.filter((id) => id !== fragmentId), fragmentId];
+    // The bound that makes this a cycle: never remember every option, or the
+    // next telling has nothing unseen to prefer and falls back to a shuffle.
+    const keep = Math.max(0, (poolSize || merged.length) - 1);
+    slots[slotId] = merged.slice(Math.max(0, merged.length - keep));
+  }
+
+  const order = [...stored.order.filter((k) => k !== corpusKey), corpusKey];
+  const corpora = { ...stored.corpora, [corpusKey]: slots };
+
+  // Drop the least recently read tales past the cap.
+  for (const stale of order.slice(0, Math.max(0, order.length - MAX_CORPORA))) {
+    delete corpora[stale];
+  }
+
+  write({
+    corpora,
+    order: order.slice(Math.max(0, order.length - MAX_CORPORA)),
+  });
+}
+
 /** Forget everything, so the next telling draws from the full pool. */
 export function clearSeenFragments(): void {
-  if (!canUseStorage()) return;
   try {
+    if (typeof window === "undefined") return;
     window.localStorage.removeItem(KEY);
   } catch {
-    // Nothing to do; the cap will expire the ids anyway.
+    // Nothing to do.
   }
 }
