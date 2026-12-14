@@ -399,6 +399,68 @@ it, and caught this corpus at 758-872 words against a 900-word floor on its
 first run. The paragraphs were ~70 words where 11 slots at a 1,050-word target
 need ~95.
 
+## The static deployment, and what it cost
+
+The whole architecture exists to make a GitHub Pages deployment possible, so
+it is worth recording what the last step actually took once the three layers
+were in place. The answer is: very little, which is the evidence that the
+layering was right.
+
+`lib/tell.ts` is the entire generator — resolve the source, load the corpus,
+plan, assemble — and it is about forty lines, because the work was moved
+rather than removed. `lib/tale-stream.ts` keeps the callback interface the
+page already listened on, so the reveal, the stop button and the error copy
+all kept working with no change to either. What went away:
+
+| Removed | Why it cannot exist in an export |
+| --- | --- |
+| `app/api/tale/route.ts` | A route handler that reads `Request` |
+| `app/api/unlock/route.ts` | Same, plus `cookies()` |
+| `lib/passcode.ts`, `components/PasscodePrompt.tsx` | The gate existed to stop strangers spending the API budget. There is no budget and no server secret to gate. |
+
+Three things were not obvious in advance and each cost a build or a test run:
+
+1. **`app/manifest.ts` is a route handler.** It compiles to one, so an export
+   refuses it until it declares `export const dynamic = "force-static"`. The
+   build fails outright, which is the good case.
+
+2. **`trailingSlash` is required, and it broke the service worker.** Pages
+   serves `/browse/` from `/browse/index.html` and has no rewrite layer, so
+   without it every route but the index 404s *once deployed* while working
+   perfectly under `next dev`. Turning it on then made the worker cache a 308
+   redirect for `/library`, and WebKit rejects a cached redirect served for a
+   navigation — so the offline reopen on an iPhone, the one case the worker
+   exists for, failed. The shell routes now carry trailing slashes and the
+   worker version is bumped so installed copies rebuild their cache.
+
+3. **The corpora must be code-split, and that forces a generated registry.**
+   A static `import` of every corpus puts all of them in the first-load
+   bundle: a parent downloading every story to read one. A bundler can only
+   split a chunk whose specifier is literal, so `lib/corpus-registry.ts` is
+   generated from the directory by `scripts/build-corpus-registry.ts` and
+   checked in CI. Each corpus is its own ~24KB chunk, fetched when its tale is
+   picked. Verified in a browser against the built export: pressing Generate
+   fetches the corpus chunk and nothing else.
+
+The deployment is also, incidentally, offline-capable in a way the API version
+could never be. A generated story needed the network by definition; an
+assembled one needs a corpus the service worker has already cached, so the
+e2e suite now proves a tale can be told on a phone with no signal.
+
+### What the fallback admits
+
+Corpora are baked per (tale, age band, length), and only `6-8`/`medium`
+exists. `lib/corpus-store.ts` falls back to another variant *of the same tale*
+and reports that it did, so the UI can say so. The fallback deliberately never
+crosses tales: serving Cinderella to a request for Hansel and Gretel is not a
+degraded answer, it is the wrong story.
+
+The honest numbers as this lands: **208 tale types in the catalogue, 3 with a
+corpus.** Every other pick reaches a "not written yet" message. That is the
+real state of the project, and the picker shows the full catalogue rather than
+hiding it, because the gap is the next piece of work and not something to
+disguise.
+
 ## Open questions
 
 1. **The additive-place design is weaker than PR #18 claimed.** That PR argued

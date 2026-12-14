@@ -4,20 +4,14 @@ const PORT = 3100;
 const baseURL = `http://127.0.0.1:${PORT}`;
 
 /**
- * A second server, identical but with a passcode set.
+ * The suite runs against the static export in `out/`, served by
+ * `scripts/serve-export.ts` — the deployed artifact, not a Next server. There
+ * is no API and no key: every story is assembled in the browser from the
+ * corpora in `data/fragments`, so the suite is fully deterministic by
+ * construction rather than by a mock.
  *
- * The lock is a security boundary, so it is worth exercising end to end rather
- * than only in unit tests — but it cannot share the main server, because a
- * locked one would fail every other spec. Two servers is the cheap way to test
- * both states of a global setting.
- */
-const LOCKED_PORT = 3101;
-const lockedBaseURL = `http://127.0.0.1:${LOCKED_PORT}`;
-const PASSCODE = "open-sesame";
-
-/**
- * The e2e suite runs entirely against the offline mock storyteller
- * (MOCK_TALE=1), so it needs no ANTHROPIC_API_KEY and is fully deterministic.
+ * The passcode project that used to live here is gone with the passcode: a
+ * static site has no server-side secret to gate.
  *
  * PW_CHROMIUM_PATH lets an environment with a preinstalled browser point
  * Playwright at it (e.g. `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium`). When
@@ -41,7 +35,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: /(mobile|passcode|ios-journey)\.spec\.ts/,
+      testIgnore: /(mobile|ios-journey)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], launchOptions: chromiumLaunch },
     },
     // The phone is the point of this app now, so it gets its own run rather
@@ -52,11 +46,6 @@ export default defineConfig({
       testMatch: /mobile\.spec\.ts/,
       use: { ...devices["Pixel 5"], launchOptions: chromiumLaunch },
     },
-    {
-      name: "locked",
-      testMatch: /passcode\.spec\.ts/,
-      use: { ...devices["Pixel 5"], launchOptions: chromiumLaunch, baseURL: lockedBaseURL },
-    },
     ...[320, 390].map((width) => ({
       name: `ios-${width}`,
       testMatch: /(ios-journey|mobile)\.spec\.ts/,
@@ -65,29 +54,13 @@ export default defineConfig({
         viewport: { width, height: 844 },
       },
     })),
-    {
-      name: "ios-locked",
-      testMatch: /passcode\.spec\.ts/,
-      use: { ...devices["iPhone 13"], baseURL: lockedBaseURL },
-    },
   ],
-  webServer: [
-    {
-      // Both servers only serve — `npm run test:e2e` builds first. Playwright
-      // starts every entry in a webServer array in parallel, so building inside
-      // one of them races the other into `next start` on a clean checkout.
-      command: `npm run start -- -p ${PORT} -H 127.0.0.1`,
-      url: baseURL,
-      reuseExistingServer: !process.env.CI,
-      timeout: 180_000,
-      env: { MOCK_TALE: "1" },
-    },
-    {
-      command: `npm run start -- -p ${LOCKED_PORT} -H 127.0.0.1`,
-      url: lockedBaseURL,
-      reuseExistingServer: !process.env.CI,
-      timeout: 180_000,
-      env: { MOCK_TALE: "1", PARENT_PASSCODE: PASSCODE },
-    },
-  ],
+  // Serves only — `npm run test:e2e` builds first. `next start` cannot serve an
+  // `output: "export"` build, so this is a plain static server over `out/`.
+  webServer: {
+    command: `npm run serve:export -- ${PORT}`,
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
+  },
 });

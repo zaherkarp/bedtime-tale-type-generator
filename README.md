@@ -6,8 +6,14 @@ end in sleep_. Whatever happens earlier — magic, mischief, a quest, a giggle �
 every tale decelerates into a soft "goodnight" cadence, so the last line lands
 like a held breath before sleep.
 
-Built with **Next.js (App Router) + TypeScript + Tailwind**, streaming stories
-live from the **Claude API** (`claude-opus-4-8`).
+Built with **Next.js (App Router) + TypeScript + Tailwind**. Stories are
+**assembled in the browser** from a corpus of author-written paragraphs — there
+is no API, no key and no server. The whole app is a static export, which is why
+it can live on GitHub Pages and keep telling stories on a phone with no signal.
+
+See [`docs/procedural-assembly-design.md`](docs/procedural-assembly-design.md)
+for how the assembly works and what it borrows from Emily Short's narration
+plans and Bruno Dias's Improv.
 
 ![The tale-type picker](docs/screenshots/picker.png)
 
@@ -30,13 +36,20 @@ live from the **Claude API** (`claude-opus-4-8`).
   Hitopadesha, Kalīla wa Dimna, Akan, and Chinese, Japanese and Korean
   tradition), each grown from a 200-word kernel into a 600–1,600-word bedtime
   story, with parent-facing provenance and per-fable child-adaptation metadata.
-- **The wind-down arc** — a global rule in the storyteller's prompt guarantees
-  every story softens toward sleep.
+- **The wind-down arc** — every tale type's beats end in a wind-down, and the
+  final paragraph pool is written to land on sleep, so every story softens
+  toward "goodnight" by construction rather than by instruction.
 - **Age-aware** — 3–5, 6–8, and 9–12 bands tune vocabulary and gentleness.
-- **Live streaming** — the story appears token-by-token as it's written.
+- **A paced reveal** — the story arrives a paragraph at a time, at reading
+  pace. It is assembled instantly; the pacing is presentational, and it is what
+  the stop control and the reading view were built around.
 - **Read aloud** — a slow, soothing text-to-speech voice (Web Speech API).
 - **Local Library** — save favourites to your browser (nothing leaves the
-  device); re-read, print, or delete them later.
+  device, because there is nowhere for it to go); re-read, print, or delete
+  them later.
+- **Never the same twice** — the device remembers which paragraphs it has shown
+  and prefers ones it has not, so a nightly reader works through the corpus
+  instead of hearing the same telling on night three.
 - **Print-friendly** — a clean stylesheet for a bedside printout.
 - **Offline mock mode** — run and test the whole app with no API key.
 
@@ -44,23 +57,27 @@ live from the **Claude API** (`claude-opus-4-8`).
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your ANTHROPIC_API_KEY
-npm run dev                  # http://localhost:3000
+npm run dev     # http://localhost:3000
 ```
 
-Get an API key from the [Anthropic Console](https://console.anthropic.com/).
+That is the whole setup. No key, no environment file, no mock mode: the stories
+live in `data/fragments/` and are assembled in the browser.
 
-### No key? Run in mock mode
-
-The app runs fully offline with a canned storyteller — perfect for a demo or
-for development:
+To see exactly what gets deployed:
 
 ```bash
-MOCK_TALE=1 npm run dev
+npm run build        # emits out/
+npm run serve:export # http://127.0.0.1:3100
 ```
 
-Without a key **and** without mock mode, the app still works but shows a gentle
-"the storyteller is getting ready" message instead of a story.
+### Reading the seams
+
+The only real test of the prose is reading it, so there is a script for that:
+
+```bash
+npm run tellings:preview -- --id cinderella --count 3
+npm run tellings:preview -- --id the-gingerbread-man --setting snow --count 6
+```
 
 ## Scripts
 
@@ -72,35 +89,54 @@ Without a key **and** without mock mode, the app still works but shows a gentle
 | `npm run lint`      | ESLint                                        |
 | `npm run typecheck` | `tsc --noEmit`                                |
 | `npm test`          | Unit tests (Vitest)                           |
-| `npm run test:e2e`  | End-to-end tests (Playwright, runs mock mode) |
+| `npm run test:e2e`  | End-to-end tests (Playwright, against `out/`) |
+| `npm run serve:export` | Serve `out/` the way a static host would   |
+| `npm run tellings:preview` | Assemble a few tellings and print them |
+| `npm run fragments:audit` | The oatmeal gate over every corpus      |
+| `npm run corpus-registry:build` | Regenerate `lib/corpus-registry.ts` |
 
 ## How it works
 
 ```
 app/
-  page.tsx            pick → form → streaming story (client state machine)
+  page.tsx            pick → form → story (client state machine)
   browse/page.tsx     searchable ATU catalogue → hands off to the generator
   library/page.tsx    saved tales (localStorage)
-  api/tale/route.ts   validate → Claude stream → newline-delimited JSON
 components/           TaleTypePicker, StoryForm, StoryView, Starfield, LibraryCard
+data/fragments/       the corpora: author-written paragraphs, tagged
 lib/
   atu-index.ts        the bedtime-safe ATU catalogue (all browsable tale types)
   tale-types.ts       the featured registry (the 12 originals + both promoted tiers)
   fables.ts           the curated fable corpus (the second story family)
-  prompt.ts           system persona (wind-down + safety) + brief assembly
-  fable-prompt.ts     the kernel / adaptation / expansion blocks for a fable
   schema.ts           zod validation for the request (tagged by story family)
-  stream-client.ts    browser-side NDJSON consumer
+  narration-plan.ts   layer 1 — which beats are told, in what order
+  fragments.ts        layer 2 — the tagged store and its scoring
+  assemble.ts         layer 3 — seeded selection (Improv, made deterministic)
+  tell.ts             the generator: source → corpus → plan → assemble
+  corpus-registry.ts  GENERATED — one dynamic import per corpus
+  corpus-store.ts     lookup, age/length fallback, cache
+  tale-stream.ts      paces the reveal into the page's callbacks
+  seen-fragments.ts   which paragraphs this device has read recently
   library.ts          localStorage read/write
   speech.ts           read-aloud helpers
-  mock.ts             offline stand-in storyteller
 ```
 
-The API route validates the request, builds a system prompt (persona, the
-wind-down arc, age-appropriate safety rules, and the output contract) plus a
-per-request brief, then streams the story from Claude as newline-delimited JSON
-events (`{"t":"delta","text":"…"}` … `{"t":"done"}`). User-supplied details are
-sanitized and clearly framed as story _data_, never instructions.
+Telling a story is: look the tale up in both registries, fetch its corpus chunk,
+build a narration plan from the tale's beats, then resolve each slot by scoring
+the tagged paragraph pools against the telling's own facts. It is deterministic
+in a single seed, so a telling replays exactly. A parent's free-text details are
+never interpolated into prose that could contradict them — a companion is
+substituted, a setting is classified into a baked vocabulary and quoted in one
+additive paragraph.
+
+Each corpus is a separate code-split chunk (~24KB), so the browser downloads
+only the story it is telling. `lib/corpus-registry.ts` is generated from
+`data/fragments/` by `npm run corpus-registry:build` and checked in CI.
+
+> **Coverage, stated plainly: 208 tale types in the catalogue, 3 with a corpus**
+> (Cinderella, The Lion and the Mouse, The Gingerbread Man — all 6-8/medium).
+> Every other pick reaches a "not written yet" message. The picker shows the
+> full catalogue rather than hiding the gap.
 
 ### Two story families
 
@@ -370,11 +406,12 @@ summaries.
 The app is an installable PWA. Open it on a phone, use "Add to Home Screen", and
 it launches standalone with its own icon and no browser chrome.
 
-- **Offline reading.** A service worker (`public/sw.js`) caches the app shell,
-  and saved tales already live in `localStorage`, so the library is readable
-  with no signal. `/api/tale` is deliberately never intercepted — a service
-  worker in front of an NDJSON stream would buffer a story that is supposed to
-  arrive word by word.
+- **Offline, including new stories.** A service worker (`public/sw.js`) caches
+  the app shell and the corpus chunks, and saved tales live in `localStorage`,
+  so a phone with no signal can both reopen a saved tale and tell a fresh one.
+  The e2e suite proves it. Shell routes are cached with trailing slashes on
+  purpose: a static host answers the slashless form with a redirect, and WebKit
+  refuses a cached redirect served for a navigation.
 - **Reading controls.** A−/A+ text sizing and a "deep night" mode that dims the
   whole palette a further notch, both remembered per device and applied on every
   page.
@@ -388,37 +425,37 @@ page of prose read in the dark is exactly the wrong trade.
 
 ## Privacy
 
-Stories and any details you enter (like a child's name) are sent to the Claude
-API to generate the tale, and saved tales live only in your browser's
-`localStorage`. Nothing is stored on a server by this app.
+Nothing leaves your device. There is no server and no API: the story is
+assembled in your browser from files the site already downloaded, and a child's
+name, companion or setting never travels anywhere. Saved tales live only in
+`localStorage`.
 
 ## Deployment
 
-Deploy anywhere that runs a Node.js Next.js server (e.g. Vercel). Set
-`ANTHROPIC_API_KEY` in the environment. The `/api/tale` route streams, so it
-must run on the Node.js runtime (it already declares this).
-
-### Set a passcode before you put it on the internet
-
-`/api/tale` spends your Anthropic key on every request and there is still no
-rate limiting, so an open deployment is an open tab at your expense. Set
-`PARENT_PASSCODE` and the app asks for it once:
+A static export (`output: "export"`), deployed to GitHub Pages at
+**[tales.zaherkarp.com](https://tales.zaherkarp.com)** by
+`.github/workflows/deploy.yml` on every push to `main`.
 
 ```bash
-PARENT_PASSCODE="something only you know"
+npm run build        # emits out/ — plain HTML, CSS and JS
+npm run serve:export # serve it the way a static host would
 ```
 
-One shared code, no accounts. Entering it sets an httpOnly cookie that lasts 30
-days, so a phone is unlocked once and then forgets about it; changing the value
-signs every device out, because the token signing key is derived from the
-passcode itself. Comparison is timing-safe and the passcode never reaches the
-client bundle.
+It will run on any static host. Three things the export requires, each of which
+failed loudly once before being fixed:
 
-Leave it unset and the app is open, which is what you want locally — that is
-also what keeps the Playwright suite running with no setup.
+- **`trailingSlash: true`.** A static host serves `/browse/` from
+  `/browse/index.html` and has no rewrite layer, so without this every route but
+  the index 404s *after deploying* while working under `next dev`.
+- **`export const dynamic = "force-static"` in `app/manifest.ts`**, which
+  compiles to a route handler and is otherwise rejected by the build.
+- **A `CNAME`.** `public/CNAME` carries the custom domain into `out/`, and the
+  deploy workflow checks it survived — losing it drops the site to the
+  `github.io` URL, where every absolute path breaks.
 
-> **Still missing:** per-IP rate limiting. The passcode stops strangers, not a
-> shared code that leaks.
+No keys, no secrets, no rate limiting to worry about: there is no cost per story
+and nothing to protect. The passcode gate this app used to need is gone with the
+API that made it necessary.
 
 ## The ATU knowledge base
 

@@ -84,8 +84,8 @@ for (const family of ["folktale", "fable"] as const) {
     // Do not let the HTTP cache hide a worker that cached HTML but omitted
     // the JavaScript/CSS needed to hydrate the saved-library screen.
     const shellAssets = await page.evaluate(async () => {
-      const shell = await caches.match("/library");
-      if (!shell) return { count: 0, missing: ["/library"] };
+      const shell = await caches.match("/library/");
+      if (!shell) return { count: 0, missing: ["/library/"] };
       const html = new DOMParser().parseFromString(await shell.text(), "text/html");
       const urls = Array.from(html.querySelectorAll('script[src], link[rel="stylesheet"][href]'))
         .map((el) => new URL(el.getAttribute("src") ?? el.getAttribute("href")!, location.origin))
@@ -105,60 +105,53 @@ for (const family of ["folktale", "fable"] as const) {
     await noOverflow(page);
   });
 
-  test.describe(`${family} intercepted response`, () => {
-    // Playwright cannot intercept requests handled by a service worker in
-    // WebKit. Only fixture-driven cases block it; offline cases above do not.
-    test.use({ serviceWorkers: "block" });
-  test(`${family}: incomplete response offers a working retry with the same choices`, async ({ page }) => {
-    let attempt = 0;
-    const requests: unknown[] = [];
-    await page.route("**/api/tale", async (route) => {
-      requests.push(route.request().postDataJSON());
-      attempt++;
-      if (attempt === 1) {
-        await route.fulfill({ contentType: "application/x-ndjson", body: JSON.stringify({ t: "delta", text: "# Interrupted tale\n\nNot finished." }) + "\n" });
-      } else {
-        await route.continue();
-      }
-    });
-    await choose(page, family);
-    await page.getByTestId("generate-button").click();
-    await expect(page.getByText(/check your connection/i)).toBeVisible();
-    await expect(page.getByTestId("streaming-indicator")).toHaveCount(0);
-    await page.getByTestId("regenerate-button").click();
-    await expect(page.getByTestId("story-body")).toContainText(/goodnight/i, { timeout: 20_000 });
-    await expect(page.getByText(/check your connection/i)).toHaveCount(0);
-    await expect(page.getByTestId("save-button")).toBeVisible();
-    expect(requests).toHaveLength(2);
-    expect(requests[0]).toMatchObject({
-      heroName: "Amara", ageBand: "6-8", length: "long",
-      ...(family === "fable"
-        ? { kind: "fable", fableId: "lion-and-the-mouse" }
-        : { kind: "atu", taleTypeId: "cinderella" }),
-    });
-    expect(requests[1]).toEqual(requests[0]);
-    await noOverflow(page);
-  });
-  });
 }
 
-// A separate deliberately long fixture tests reading geometry, not model quality.
-test.describe("long response fixture", () => {
-  test.use({ serviceWorkers: "block" });
-test("a long story stays readable without horizontal overflow", async ({ page }) => {
-  const paragraph = "Amara walked softly beneath the stars, listening to the quiet trees and feeling safe beside a kind friend. ";
-  const text = "# A Long Gentle Evening\n\n" + Array(80).fill(paragraph).join("\n\n") + "\n\nGoodnight, Amara.";
-  await page.route("**/api/tale", (route) => route.fulfill({
-    contentType: "application/x-ndjson",
-    body: JSON.stringify({ t: "delta", text }) + "\n" + JSON.stringify({ t: "done" }) + "\n",
-  }));
-  await choose(page, "folktale");
-  await page.getByTestId("generate-button").click();
-  await expect(page.getByTestId("story-body")).toContainText("Goodnight, Amara.");
-  expect((await page.getByTestId("story-body").innerText()).split(/\s+/).length).toBeGreaterThan(1300);
-  await page.getByTestId("save-button").scrollIntoViewIfNeeded();
-  await expect(page.getByTestId("save-button")).toBeInViewport();
-  await noOverflow(page);
-});
+/**
+ * Reading geometry for a long story.
+ *
+ * This used to inject an 80-paragraph fixture by intercepting `/api/tale`.
+ * There is no request to intercept now, so the long text arrives the way a
+ * parent's longest saved tale would: written into the library's own storage
+ * and opened from there. It tests the same thing — that a long story stays
+ * readable and does not scroll sideways — against the real reading view.
+ */
+test.describe("long story geometry", () => {
+  test("a long story stays readable without horizontal overflow", async ({ page }) => {
+    const paragraph =
+      "Amara walked softly beneath the stars, listening to the quiet trees and feeling safe beside a kind friend. ";
+    const text =
+      "# A Long Gentle Evening\n\n" +
+      Array(80).fill(paragraph).join("\n\n") +
+      "\n\nGoodnight, Amara.";
 
+    await page.goto("/");
+    await page.evaluate((body) => {
+      window.localStorage.setItem(
+        "btg:library:v1",
+        JSON.stringify([
+          {
+            id: "long-fixture",
+            createdAt: Date.now(),
+            taleTypeId: "cinderella",
+            taleTypeLabel: "Cinderella",
+            heroName: "Amara",
+            ageBand: "6-8",
+            length: "long",
+            title: "A Long Gentle Evening",
+            text: body,
+          },
+        ]),
+      );
+    }, text);
+
+    await page.goto("/library/");
+    await page.getByTestId("read-long-fixture").click();
+
+    await expect(page.getByTestId("story-body")).toContainText("Goodnight, Amara.");
+    expect(
+      (await page.getByTestId("story-body").innerText()).split(/\s+/).length,
+    ).toBeGreaterThan(1300);
+    await noOverflow(page);
+  });
 });

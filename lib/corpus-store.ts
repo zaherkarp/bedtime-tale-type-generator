@@ -1,0 +1,108 @@
+/**
+ * Finding and loading a baked corpus, in the browser.
+ *
+ * This is the piece that replaces the API route. The generator used to be a
+ * server that held a key and called a model; it is now a corpus in the
+ * repository and an assembler in the page. Everything here runs client-side,
+ * which is the whole point: a static export has nowhere else to run.
+ *
+ * Two things it adds over the generated registry:
+ *
+ * 1. **A fallback within a tale.** Corpora are baked per (tale, age band,
+ *    length), and the three that exist are all `6-8` / `medium`. A parent who
+ *    picks "3-5" and "short" would otherwise get nothing at all. Falling back
+ *    to another variant of the *same tale* gives them the story they asked for
+ *    at the wrong size, which is plainly better than an apology — but the caller
+ *    is told, because the difference is real and the UI should say so rather
+ *    than quietly misrepresent a long story as a short one.
+ *
+ *    The fallback never crosses tales. Serving Cinderella to someone who asked
+ *    for Hansel and Gretel is not a degraded answer, it is the wrong story.
+ *
+ * 2. **A cache.** A corpus is a few tens of kilobytes and a parent regenerating
+ *    "another one, please" would otherwise refetch its chunk each time. The
+ *    bundler already dedupes the network request, but the JSON parse is not
+ *    free and the promise cache also collapses concurrent loads.
+ */
+
+import { BAKED_CORPORA, CORPUS_LOADERS } from "./corpus-registry.ts";
+import type { FragmentStore } from "./fragments.ts";
+
+/** Which corpus answered, and whether it is the one that was asked for. */
+export interface CorpusMatch {
+  store: FragmentStore;
+  /** True when the age band and length are the ones requested. */
+  exact: boolean;
+}
+
+/** The tale ids that have a corpus, for a UI that wants to show which. */
+export const BAKED_SOURCE_IDS: ReadonlySet<string> = new Set(
+  BAKED_CORPORA.map((c) => c.sourceId),
+);
+
+/** Whether this tale has any corpus at all, at any age band or length. */
+export function hasCorpus(sourceId: string): boolean {
+  return BAKED_SOURCE_IDS.has(sourceId);
+}
+
+/**
+ * Pick the corpus to serve for a request.
+ *
+ * Exact match first. Otherwise any variant of the same tale, preferring the
+ * requested length at another age band over the requested age band at another
+ * length — length is the more visible difference to a parent mid-bedtime, but
+ * age band governs vocabulary, so neither ordering is obviously right and this
+ * one is a judgement call worth naming rather than hiding.
+ */
+export function chooseCorpus(
+  sourceId: string,
+  ageBand: string,
+  length: string,
+): { key: string; exact: boolean } | undefined {
+  const forSource = BAKED_CORPORA.filter((c) => c.sourceId === sourceId);
+  if (forSource.length === 0) return undefined;
+
+  const exact = forSource.find((c) => c.ageBand === ageBand && c.length === length);
+  if (exact) return { key: exact.key, exact: true };
+
+  const sameLength = forSource.find((c) => c.length === length);
+  if (sameLength) return { key: sameLength.key, exact: false };
+
+  const sameAge = forSource.find((c) => c.ageBand === ageBand);
+  if (sameAge) return { key: sameAge.key, exact: false };
+
+  return { key: forSource[0].key, exact: false };
+}
+
+/** Loaded corpora, and in-flight loads, keyed as the registry keys them. */
+const cache = new Map<string, Promise<FragmentStore>>();
+
+/**
+ * Load the corpus for a request, or undefined when this tale has none.
+ *
+ * Rejects only if the chunk itself fails to load (an offline parent on a cold
+ * cache, say). The caller turns that into a readable message.
+ */
+export async function loadCorpus(
+  sourceId: string,
+  ageBand: string,
+  length: string,
+): Promise<CorpusMatch | undefined> {
+  const choice = chooseCorpus(sourceId, ageBand, length);
+  if (!choice) return undefined;
+
+  let pending = cache.get(choice.key);
+  if (!pending) {
+    const loader = CORPUS_LOADERS[choice.key];
+    // Unreachable while the registry is generated from the same directory the
+    // keys come from, but a stale hand-edit of either file would land here.
+    if (!loader) return undefined;
+    pending = loader().then((m) => m.default);
+    cache.set(choice.key, pending);
+    // A failed load must not be remembered as a failure forever: drop it so a
+    // retry (the "another one, please" button) can try the network again.
+    pending.catch(() => cache.delete(choice.key));
+  }
+
+  return { store: await pending, exact: choice.exact };
+}

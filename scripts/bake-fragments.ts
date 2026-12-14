@@ -60,7 +60,7 @@ import {
   sourceExpansions,
   requireSource,
   sourceSpine,
-} from "./corpus-source.ts";
+} from "../lib/corpus-source.ts";
 import { DIR, castKeys, readBinds, readCorpus } from "./corpus-files.ts";
 import { makeRng } from "../lib/seed.ts";
 import type { AgeBand, TaleLength } from "../lib/tale-types.ts";

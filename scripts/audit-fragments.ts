@@ -53,7 +53,7 @@
  */
 
 import { corpusFiles, readCorpus } from "./corpus-files.ts";
-import { findSource, planForSource, sourceExpansions, sourceSpine } from "./corpus-source.ts";
+import { findSource, planForSource, sourceExpansions, sourceSpine } from "../lib/corpus-source.ts";
 import { BIND_FORM_NAMES, UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fragments.ts";
 import { slotSpace } from "../lib/narration-plan.ts";
 import { getLength } from "../lib/length.ts";

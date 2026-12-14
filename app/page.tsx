@@ -6,7 +6,6 @@ import TaleTypePicker from "@/components/TaleTypePicker";
 import FablePicker from "@/components/FablePicker";
 import StoryForm from "@/components/StoryForm";
 import StoryView, { type StoryStatus } from "@/components/StoryView";
-import PasscodePrompt from "@/components/PasscodePrompt";
 import type { StorySource, TaleRequest } from "@/lib/schema";
 import { sourceIdOf } from "@/lib/schema";
 import { getFable, FABLE_IDS } from "@/lib/fables";
@@ -17,7 +16,7 @@ import {
   streamTale,
   ERROR_MESSAGES,
   type TaleErrorCode,
-} from "@/lib/stream-client";
+} from "@/lib/tale-stream";
 
 type Step = "pick" | "form" | "story";
 
@@ -33,11 +32,24 @@ export default function Home() {
   const [raw, setRaw] = useState("");
   const [status, setStatus] = useState<StoryStatus>("streaming");
   const [errorCode, setErrorCode] = useState<TaleErrorCode | null>(null);
+  /**
+   * True when the corpus that answered is not the requested age band and
+   * length. Said out loud rather than hidden: the tale is right, its size is
+   * not. See `lib/corpus-store.ts`.
+   */
+  const [inexact, setInexact] = useState<{ ageBand: string; length: string } | null>(
+    null,
+  );
   const [saved, setSaved] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
-  /** The request held back when the storyteller turned out to be locked. */
-  const pendingRef = useRef<TaleRequest | null>(null);
+  /**
+   * Bumped on every telling, so an identical request told twice is a different
+   * story. Assembly is deterministic in its seed, and the seed is a hash of the
+   * request, so without this "another one, please" would hand back the same
+   * tale. See `lib/tell.ts`.
+   */
+  const nonceRef = useRef(0);
 
   // Deep-link support: /?type=<id> preselects a tale type and jumps to the form,
   // so the "Browse all tale types" catalogue can hand off to the generator.
@@ -65,12 +77,14 @@ export default function Home() {
     abortRef.current = controller;
 
     setRequest(req);
-    pendingRef.current = req;
     setRaw("");
     setStatus("streaming");
     setErrorCode(null);
+    setInexact(null);
     setSaved(false);
     setStep("story");
+
+    nonceRef.current += 1;
 
     void streamTale(
       req,
@@ -81,8 +95,10 @@ export default function Home() {
           setErrorCode(code);
           setStatus("error");
         },
+        onInexact: (served) => setInexact(served),
       },
       controller.signal,
+      { nonce: String(nonceRef.current) },
     );
   }
 
@@ -198,24 +214,16 @@ export default function Home() {
           />
         )}
 
-        {/*
-          A locked storyteller is not an error to apologise for — it is a door.
-          Show the door, and pick the story back up the moment it opens.
-        */}
-        {step === "story" && errorCode === "locked" && (
-          <PasscodePrompt
-            onUnlocked={() => {
-              const req = pendingRef.current;
-              if (req) generate(req);
-            }}
-          />
-        )}
-
-        {step === "story" && errorCode !== "locked" && (
+        {step === "story" && (
           <StoryView
             raw={raw}
             status={status}
             errorMessage={errorCode ? ERROR_MESSAGES[errorCode] : undefined}
+            notice={
+              inexact
+                ? `This tale's storybook is written for ages ${inexact.ageBand} at ${inexact.length} length, so tonight's telling is that size.`
+                : undefined
+            }
             saved={saved}
             onSave={handleSave}
             onRegenerate={() => request && generate(request)}

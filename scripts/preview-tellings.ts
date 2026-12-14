@@ -19,7 +19,7 @@ import { assemble } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
 import type { FragmentStore } from "../lib/fragments.ts";
 import { classifySetting } from "../lib/settings.ts";
-import { planForSource, requireSource, sourceTitle } from "./corpus-source.ts";
+import { planForSource, requireSource, sourceTitle } from "../lib/corpus-source.ts";
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`);

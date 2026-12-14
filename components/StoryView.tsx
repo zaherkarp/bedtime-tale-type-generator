@@ -15,6 +15,7 @@ export default function StoryView({
   raw,
   status,
   errorMessage,
+  notice,
   saved,
   onSave,
   onRegenerate,
@@ -25,6 +26,12 @@ export default function StoryView({
   raw: string;
   status: StoryStatus;
   errorMessage?: string;
+  /**
+   * A quiet aside about this telling that is not an error — currently only that
+   * the storybook served is a different age band or length than was asked for.
+   * Shown above the story, where a parent sees it before they start reading.
+   */
+  notice?: string;
   saved: boolean;
   onSave: () => void;
   onRegenerate: () => void;
@@ -121,6 +128,15 @@ export default function StoryView({
       <div className="no-print mb-3 flex justify-end">
         <ReadingControls prefs={prefs} update={update} />
       </div>
+
+      {notice && (
+        <p
+          data-testid="story-notice"
+          className="no-print mb-4 rounded-xl border border-white/10 bg-surface/50 px-4 py-3 text-sm text-lavender"
+        >
+          {notice}
+        </p>
+      )}
 
       <StoryArticle
         title={title}

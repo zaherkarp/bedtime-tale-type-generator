@@ -38,13 +38,23 @@ test("links the manifest and a theme colour from the document head", async ({
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
 });
 
-test("serves the service worker without caching the streaming endpoint", async ({
+test("serves a service worker that can cache a tale for offline telling", async ({
   request,
 }) => {
   const res = await request.get("/sw.js");
   expect(res.ok()).toBe(true);
   const body = await res.text();
-  // The one rule that must never regress: a service worker in front of the
-  // NDJSON stream would buffer the story instead of letting it trickle in.
-  expect(body).toContain('url.pathname.startsWith("/api/")');
+
+  // The rule that must never regress, and it is the opposite of the one that
+  // used to be here. Stories are no longer streamed from an API the worker had
+  // to keep its hands off; they are assembled in the browser from corpora the
+  // bundler emits under /_next/static. Caching that prefix is what makes a
+  // tale tellable with no signal at all.
+  expect(body).toContain('url.pathname.startsWith("/_next/static/")');
+
+  // Shell routes carry trailing slashes, because a static host answers the
+  // slashless form with a redirect and a cached redirect breaks an offline
+  // reopen in WebKit. See the comment in public/sw.js.
+  expect(body).toContain('"/library/"');
+  expect(body).not.toMatch(/SHELL_ROUTES = \[[^\]]*"\/library"/);
 });

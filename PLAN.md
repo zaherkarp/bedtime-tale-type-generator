@@ -89,9 +89,10 @@ story, regardless of type, decelerate into a soft goodnight.
 - CI (`.github/workflows/ci.yml`) runs lint → typecheck → unit tests → build on
   every push and PR. (E2e runs locally against mock mode.)
 
-## Procedural assembly (prototype)
+## Procedural assembly (shipped)
 
-A static-hosting path, built far enough to judge. `docs/procedural-assembly-design.md`
+The way stories are made. Every tale is assembled in the browser from the
+committed corpora; there is no API and no key. `docs/procedural-assembly-design.md`
 carries the architecture, the prior art it combines, and the four things building
 it proved wrong.
 
@@ -109,10 +110,42 @@ it proved wrong.
 - **Reading it** (`npm run tellings:preview`) is the only test of whether the
   prose holds together, and that judgement stays with a person.
 
-One corpus is committed (`cinderella`, 6-8, medium), written by a model in a
-working session rather than by `scripts/bake-fragments.ts`, which has never run
-against the live API. Its `provenance.via` records which, because the two are the
-same authorship and not the same reproducibility.
+Three corpora are committed, one per story structure (`cinderella` ATU 510A,
+`lion-and-the-mouse` fable, `the-gingerbread-man` formula tale), all 6-8/medium.
+Each was written by a model in a working session rather than by
+`scripts/bake-fragments.ts`, which has never run against the live API. Their
+`provenance.via` records which, because the two are the same authorship and not
+the same reproducibility.
+
+**The gap, stated plainly: 208 tale types in the catalogue, 3 with a corpus.**
+Every other pick reaches a "not written yet" message. Closing that is the next
+piece of work, and it is bounded by corpus authoring rather than by anything in
+the engine.
+
+## Static deployment
+
+The app is a static export (`output: "export"`), deployed to GitHub Pages at
+`tales.zaherkarp.com` by `.github/workflows/deploy.yml` on every push to `main`.
+
+- **No server, no secret.** The API routes and the passcode gate are gone: a
+  static site has neither a budget to protect nor a place to keep a key.
+- **`lib/tell.ts`** is the generator — source, corpus, plan, assemble.
+  `lib/tale-stream.ts` paces the reveal so the reading experience survives the
+  story being finished before the first word appears.
+- **Corpora are code-split**, one chunk per tale, through the generated
+  `lib/corpus-registry.ts`. The browser downloads only the story it is telling.
+  `npm run corpus-registry:check` fails CI if the registry drifts from
+  `data/fragments`.
+- **Offline works**, which the API version could never do: the service worker
+  caches the shell and the corpus chunks, and the e2e suite proves a saved tale
+  reopens on a phone with no signal.
+- **The e2e suite runs against `out/`**, served by `scripts/serve-export.ts` —
+  the deployed artifact, not a Next server.
+
+`docs/procedural-assembly-design.md` records the three things this cost that were
+not obvious in advance: `app/manifest.ts` is a route handler, `trailingSlash`
+is required and broke the service worker, and code-splitting forces a generated
+registry.
 
 ## Backlog (not built)
 
@@ -121,5 +154,4 @@ on a read edition and which do not · a browse/search page for the fable corpus 
 themes as a cross-tradition filter ("tonight, a story about patience") ·
 measuring generated fable length against its target band ·
 a faster Haiku "quick tale" mode · share-as-image ·
-localisation · accounts and shared libraries · richer TTS voices · rate limiting
-and auth for public deployments.
+localisation · accounts and shared libraries · richer TTS voices.
