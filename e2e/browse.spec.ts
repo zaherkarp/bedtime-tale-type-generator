@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("browse the ATU catalogue, search, and generate from a non-featured type", async ({
+test("browse the ATU catalogue, search, and hand off to the generator", async ({
   page,
 }) => {
   await page.goto("/browse");
@@ -30,7 +30,23 @@ test("browse the ATU catalogue, search, and generate from a non-featured type", 
   await page.getByTestId("length-short").click();
   await page.getByTestId("generate-button").click();
 
-  // A story streams in, features the hero, and winds down to sleep.
+  // Stone soup is in the catalogue but has no corpus baked for it, which is
+  // true of all but a handful of the 200-odd types. The handoff is what this
+  // test is for; `errors.spec.ts` owns the unbaked message itself, and
+  // `generate.spec.ts` owns a story told end to end from a baked tale.
+  await expect(page.getByTestId("story-error")).toBeVisible({ timeout: 20_000 });
+});
+
+test("a baked tale reached through browse tells a full story", async ({ page }) => {
+  await page.goto("/browse");
+  await page.getByTestId("browse-type-cinderella").click();
+
+  await expect(page.getByTestId("hero-name")).toBeVisible();
+  await page.getByTestId("hero-name").fill("Amara");
+  await page.getByTestId("age-band-6-8").click();
+  await page.getByTestId("length-medium").click();
+  await page.getByTestId("generate-button").click();
+
   const title = page.getByTestId("story-title");
   await expect(title).toBeVisible({ timeout: 20_000 });
   await expect(title).toContainText("Amara");

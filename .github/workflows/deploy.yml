@@ -1,0 +1,78 @@
+name: Deploy to GitHub Pages
+
+# Only main, and only after it is on main: CI already runs on every branch and
+# pull request, so this workflow's job is to publish what has been reviewed
+# rather than to re-litigate it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Both are required by actions/deploy-pages: `pages` to publish, and
+  # `id-token` for the OIDC token it exchanges for a deployment credential.
+  pages: write
+  id-token: write
+
+# One deployment at a time, and never cancel one midway: a half-published site
+# is worse than a slightly stale one, so a queued run waits rather than
+# replacing the run in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The checks that would make a published build wrong rather than merely
+      # untidy. The full suite runs in ci.yml; these are the two that decide
+      # whether the stories this deploy serves are the right ones.
+      - name: Fragment corpora match the registry they were baked from
+        run: npm run fragments:fingerprint
+
+      - name: The corpus registry matches data/fragments
+        run: npm run corpus-registry:check
+
+      - name: Build the static export
+        run: npm run build
+
+      # `_next/` begins with an underscore, which Jekyll would exclude. The
+      # Pages deploy action does not run Jekyll, so this is belt and braces
+      # against the setting being changed in the repository's Pages settings.
+      - name: Disable Jekyll processing
+        run: touch out/.nojekyll
+
+      # The custom domain. `public/CNAME` is copied into `out/` by the export,
+      # so this only checks that it survived — a missing CNAME silently drops
+      # the site back to the github.io URL, where every absolute path 404s.
+      - name: Custom domain is present
+        run: test -s out/CNAME && cat out/CNAME
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

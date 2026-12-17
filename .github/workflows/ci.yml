@@ -57,6 +57,14 @@ jobs:
         # quantitatively near-identical. See docs/procedural-assembly-design.md.
         run: npm run fragments:audit
 
+      - name: The corpus registry matches data/fragments
+        # `lib/corpus-registry.ts` is generated, and the app imports every
+        # corpus through it. A corpus added to `data/fragments` without
+        # regenerating it is simply invisible to the app — the tale stays
+        # "not written yet" with no other symptom, in a build where every
+        # other check is green. See scripts/build-corpus-registry.ts.
+        run: npm run corpus-registry:check
+
       - name: Generated files are in sync
         # The catalogue and motif tables are generated from the knowledge base
         # and committed. These catch a hand-edit or a screen changed without
@@ -75,8 +83,11 @@ jobs:
         run: npm run build
 
       - name: End-to-end tests
-        # No API key needed: MOCK_TALE=1 is set by playwright.config.ts, and the
-        # browser is cached by setup-node's npm cache via the Playwright deps.
+        # Runs against the static export in `out/`, served by
+        # scripts/serve-export.ts — the artifact that actually gets deployed,
+        # not a Next server. No API key and no mock: stories are assembled in
+        # the browser from the committed corpora, so the suite is deterministic
+        # by construction.
         run: |
           npx playwright install --with-deps chromium webkit
           npm run test:e2e

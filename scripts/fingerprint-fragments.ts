@@ -23,7 +23,7 @@
 
 import { writeFileSync } from "node:fs";
 import { compareFingerprint } from "../lib/fingerprint.ts";
-import { findSource, fingerprintForSource } from "./corpus-source.ts";
+import { findSource, fingerprintForSource } from "../lib/corpus-source.ts";
 import { DIR, castKeys, corpusFiles, readBinds, readCorpus } from "./corpus-files.ts";
 import type { AgeBand, TaleLength } from "../lib/tale-types.ts";
 

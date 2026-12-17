@@ -21,25 +21,25 @@
  * | Element tags | `signatureElements` | none |
  */
 
-import type { CorpusFingerprint } from "../lib/fingerprint.ts";
-import { fingerprintAtu, fingerprintFable } from "../lib/fingerprint.ts";
-import type { StoryFamily } from "../lib/length.ts";
+import type { CorpusFingerprint } from "./fingerprint.ts";
+import { fingerprintAtu, fingerprintFable } from "./fingerprint.ts";
+import type { StoryFamily } from "./length.ts";
 import {
   planAtu,
   planFable,
   slotIntent,
   type NarrationPlan,
-} from "../lib/narration-plan.ts";
-import type { Rng } from "../lib/seed.ts";
-import type { SettingId } from "../lib/settings.ts";
-import { getFable, type Fable } from "../lib/fables.ts";
+} from "./narration-plan.ts";
+import type { Rng } from "./seed.ts";
+import type { SettingId } from "./settings.ts";
+import { getFable, type Fable } from "./fables.ts";
 import {
   ORIGINAL_TALE_TYPES,
   getTaleType,
   type AgeBand,
   type TaleLength,
   type TaleType,
-} from "../lib/tale-types.ts";
+} from "./tale-types.ts";
 
 export type CorpusSource =
   | { kind: "atu"; family: StoryFamily; taleType: TaleType }

@@ -24,7 +24,10 @@
     "tellings:preview": "node --experimental-strip-types scripts/preview-tellings.ts",
     "fragments:audit": "node --experimental-strip-types scripts/audit-fragments.ts",
     "fragments:bake": "node --experimental-strip-types scripts/bake-fragments.ts",
-    "fragments:fingerprint": "node --experimental-strip-types scripts/fingerprint-fragments.ts"
+    "fragments:fingerprint": "node --experimental-strip-types scripts/fingerprint-fragments.ts",
+    "corpus-registry:build": "node --experimental-strip-types scripts/build-corpus-registry.ts",
+    "corpus-registry:check": "node --experimental-strip-types scripts/build-corpus-registry.ts --check",
+    "serve:export": "node --experimental-strip-types scripts/serve-export.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.113.0",
