@@ -425,10 +425,17 @@ page of prose read in the dark is exactly the wrong trade.
 
 ## Privacy
 
-Nothing leaves your device. There is no server and no API: the story is
+No story details leave your device. There is no server and no API: the story is
 assembled in your browser from files the site already downloaded, and a child's
 name, companion or setting never travels anywhere. Saved tales live only in
 `localStorage`.
+
+The one thing that does leave is a page view. [GoatCounter](https://www.goatcounter.com/)
+counts each full page load: the path (prefixed with the host, such as
+`tales.zaherkarp.com/browse/`), the page title, the referrer and the screen
+width. It sets no cookies. The only query parameters this app ever puts in a
+URL are tale-type ids (`?type=`, `?fable=`), so the path never carries a name.
+Navigating between pages inside the app is not counted, only the first load.
 
 ## Deployment
 

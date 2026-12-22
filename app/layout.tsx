@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Fraunces, Inter } from "next/font/google";
 import Starfield from "@/components/Starfield";
 import ServiceWorker from "@/components/ServiceWorker";
@@ -64,6 +65,22 @@ export default function RootLayout({
         <ReadingPrefsBoot />
         {children}
         <ServiceWorker />
+        {/*
+          GoatCounter page views, on the owner's site-wide `zaher-karp` code.
+          GoatCounter keys a page on its path alone, so without the host prefix
+          this app's `/` would be counted as www.zaherkarp.com's homepage. The
+          settings have to exist before count.js runs, which is why they are
+          `beforeInteractive` (injected into the HTML, run in order) and the
+          counter is not. Only the path is sent; the URL never carries a name.
+        */}
+        <Script id="goatcounter-settings" strategy="beforeInteractive">
+          {`window.goatcounter = { path: function (p) { return location.host + p } };`}
+        </Script>
+        <Script
+          data-goatcounter="https://zaher-karp.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
