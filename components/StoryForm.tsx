@@ -8,6 +8,7 @@ import { AGE_BANDS, AGE_BAND_ORDER } from "@/lib/age-bands";
 import { lengthsFor, LENGTH_ORDER } from "@/lib/length";
 import { motifsFor } from "@/lib/motifs";
 import { MAX_MOTIFS, type StorySource, type TaleRequest } from "@/lib/schema";
+import { isReady } from "@/components/ReadyBadge";
 
 export default function StoryForm({
   source,
@@ -47,6 +48,18 @@ export default function StoryForm({
   const motifs = tale ? motifsFor(tale.atu) : [];
 
   const heroMissing = heroName.trim().length === 0;
+
+  /**
+   * Whether this tale has prose to assemble from.
+   *
+   * Asked here, one screen before Generate, because this is the last moment the
+   * answer is cheap. The pickers already badge it, but a parent can arrive at
+   * this form from a `/?type=` link, from the library, or from a browse card
+   * they tapped past the badge — so the form says it again rather than assuming
+   * the badge was read. See `components/ReadyBadge.tsx` for why unbaked tales
+   * are marked rather than removed.
+   */
+  const ready = isReady(source.id);
 
   function toggleMotif(code: string) {
     setMotifCodes((cur) =>
@@ -257,6 +270,19 @@ export default function StoryForm({
           />
         </div>
       </details>
+
+      {!ready && (
+        <p
+          data-testid="unbaked-warning"
+          role="status"
+          className="mb-3 rounded-xl border border-white/10 bg-surface/60 p-4 text-sm text-muted"
+        >
+          This tale type is in the folklore index, but its bedtime prose has not
+          been written into the app yet, so it cannot be told tonight. Go back
+          and look for{" "}
+          <span className="font-medium text-amber">✶ Ready tonight</span>.
+        </p>
+      )}
 
       <button
         type="submit"
