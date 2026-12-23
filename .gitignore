@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Python virtualenv for the kb/ subproject
 .venv/
+
+# Local bake previews, read before committing a corpus (scripts/bake-tale.sh).
+previews/
