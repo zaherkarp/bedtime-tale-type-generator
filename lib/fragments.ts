@@ -165,7 +165,7 @@ export interface SlotFragments {
  * the mistake the per-entry `source` field was introduced to stop.
  */
 export interface FragmentStore {
-  sourceKind: "atu" | "fable";
+  sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   ageBand: string;
   length: string;
@@ -197,6 +197,10 @@ export type FragmentProvenance =
       /** ISO date, so a stale corpus is visible. */
       at: string;
       note?: string;
+    }
+  | {
+      kind: "original-pilot";
+      note: string;
     }
   | {
       kind: "fixture";

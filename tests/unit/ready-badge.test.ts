@@ -15,20 +15,21 @@ import { isReady, readyFirst } from "@/components/ReadyBadge";
 import { BAKED_SOURCE_IDS, hasCorpus } from "@/lib/corpus-store";
 import { ATU_TYPE_IDS } from "@/lib/atu-index";
 import { FABLE_IDS } from "@/lib/fables";
+import { WOODLAND_ADVENTURE_IDS } from "@/lib/woodland-adventures";
 
 describe("isReady", () => {
-  it("agrees with the corpus store for every id in both catalogues", () => {
+  it("agrees with the corpus store for every id in all catalogues", () => {
     // The badge must never disagree with the thing that actually loads the
     // prose. If these two ever diverge, a card says "Ready tonight" and then
     // fails at Generate, which is the exact defect this feature was added to
     // remove.
-    for (const id of [...ATU_TYPE_IDS, ...FABLE_IDS]) {
+    for (const id of [...ATU_TYPE_IDS, ...FABLE_IDS, ...WOODLAND_ADVENTURE_IDS]) {
       expect(isReady(id), id).toBe(hasCorpus(id));
     }
   });
 
   it("is true for exactly the baked source ids", () => {
-    const readyIds = [...ATU_TYPE_IDS, ...FABLE_IDS].filter(isReady);
+    const readyIds = [...ATU_TYPE_IDS, ...FABLE_IDS, ...WOODLAND_ADVENTURE_IDS].filter(isReady);
     expect(new Set(readyIds)).toEqual(new Set(BAKED_SOURCE_IDS));
   });
 

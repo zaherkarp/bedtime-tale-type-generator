@@ -211,7 +211,7 @@ export function assemble(input: AssembleInput): Telling {
   }
 
   const text = [
-    `# ${titleFor(plan.title, details.heroName)}`,
+    `# ${titleFor(plan.title, details.heroName, plan.sourceKind)}`,
     "",
     ...paragraphs.flatMap((p) => [p, ""]),
   ]
@@ -432,8 +432,9 @@ function capitalise(s: string): string {
  * The shape matches `lib/mock.ts`, which has been producing titles this way
  * since the app shipped.
  */
-function titleFor(taleTitle: string, heroName: string): string {
+function titleFor(taleTitle: string, heroName: string, sourceKind: NarrationPlan["sourceKind"]): string {
   const short = taleTitle.replace(/^The\s+/i, "");
+  if (sourceKind === "woodland-adventure") return `${heroName.trim()} and the ${short}`;
   return `${heroName.trim()} and the Sleepy ${short}`;
 }
 

@@ -102,6 +102,9 @@ const variants = Number(arg("variants", "6"));
 const dryRun = flag("dry-run");
 
 const source = requireSource(id);
+if (source.kind === "woodland-adventure") {
+  throw new Error("Woodland adventure pilots are directly authored; model baking is not enabled for this family.");
+}
 
 const outPath = `data/fragments/${id}.${ageBand}.${length}.json`;
 // A dry run writes nothing, so the overwrite guard must not block it.
@@ -109,7 +112,7 @@ if (!dryRun && !flag("force") && existsSync(outPath)) {
   const existing: FragmentStore = readCorpus(`${id}.${ageBand}.${length}.json`);
   // A corpus written by hand, or written in a session rather than by this
   // script, is not this script's to silently replace.
-  if (existing.provenance.kind === "fixture" || existing.provenance.via === "session") {
+  if (existing.provenance.kind !== "generated" || existing.provenance.via === "session") {
     throw new Error(
       `${outPath} was not produced by this script (${existing.provenance.kind}). Pass --force to replace it.`,
     );

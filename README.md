@@ -17,6 +17,10 @@ plans and Bruno Dias's Improv.
 
 ![The tale-type picker](docs/screenshots/picker.png)
 
+### Original Woodland adventures pilot
+
+The separate **Woodland adventures** choice contains original, fictional story patterns, not a traditional tale type or an adaptation of a published novel. *The lantern at the ferry*, *The winter pantry*, and *The bridge of woven reeds* are explicitly bounded ages 6–8 medium pilots. Each uses the same deterministic local planner and assembler, with a dedicated source ID, age/length corpus key, safety notes and source fingerprint. Each story’s 30 directly authored original paragraphs require no model key or live inference. The fixed setting and cast keep every variant narratively consistent; only the hero's name is personalized in these pilots. The age and duration controls show what is genuinely available. Existing saved tales and the original two families are unchanged. Independent editorial review is required before publication.
+
 ![A generated story ending in sleep](docs/screenshots/story.png)
 
 ## Features

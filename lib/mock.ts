@@ -12,6 +12,7 @@ import { getFable } from "./fables";
  * exactly as it would with a real story.
  */
 export function buildMockTale(request: TaleRequest): string {
+  if (request.kind === "woodland-adventure") throw new Error("Use the original woodland adventure corpus.");
   const label =
     request.kind === "fable"
       ? (getFable(request.fableId)?.title ?? "Bedtime")

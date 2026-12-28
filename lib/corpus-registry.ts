@@ -25,6 +25,9 @@ export const BAKED_CORPORA: readonly BakedCorpus[] = [
   { key: "cinderella.6-8.medium", sourceId: "cinderella", ageBand: "6-8", length: "medium" },
   { key: "lion-and-the-mouse.6-8.medium", sourceId: "lion-and-the-mouse", ageBand: "6-8", length: "medium" },
   { key: "the-gingerbread-man.6-8.medium", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium" },
+  { key: "woodland-lantern-ferry.6-8.medium", sourceId: "woodland-lantern-ferry", ageBand: "6-8", length: "medium" },
+  { key: "woodland-winter-pantry.6-8.medium", sourceId: "woodland-winter-pantry", ageBand: "6-8", length: "medium" },
+  { key: "woodland-woven-bridge.6-8.medium", sourceId: "woodland-woven-bridge", ageBand: "6-8", length: "medium" },
 ];
 
 /**
@@ -41,4 +44,10 @@ export const CORPUS_LOADERS: Readonly<
     import("../data/fragments/lion-and-the-mouse.6-8.medium.json") as Promise<{ default: FragmentStore }>,
   "the-gingerbread-man.6-8.medium": () =>
     import("../data/fragments/the-gingerbread-man.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-lantern-ferry.6-8.medium": () =>
+    import("../data/fragments/woodland-lantern-ferry.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-winter-pantry.6-8.medium": () =>
+    import("../data/fragments/woodland-winter-pantry.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-woven-bridge.6-8.medium": () =>
+    import("../data/fragments/woodland-woven-bridge.6-8.medium.json") as Promise<{ default: FragmentStore }>,
 };

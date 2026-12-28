@@ -39,6 +39,7 @@ import { getLength, type StoryFamily } from "./length.ts";
 import { SETTING_IDS } from "./settings.ts";
 import type { AgeBand, TaleLength, TaleType } from "./tale-types.ts";
 import type { Fable } from "./fables.ts";
+import type { WoodlandAdventure } from "./woodland-adventures.ts";
 
 /**
  * Bumped when the set of inputs or the digest function changes, so a format
@@ -144,6 +145,27 @@ export function fingerprintFable(input: {
       beats: digest(ordered(fable.coreBeats)),
       expansions: digest(ordered(fable.expansionBeats ?? [])),
       themes: digest(unordered(fable.themes)),
+    },
+  };
+}
+
+/** Original adventure source contract: both fixed plot and safety notes matter. */
+export function fingerprintWoodlandAdventure(input: {
+  adventure: WoodlandAdventure;
+  ageBand: AgeBand;
+  length: TaleLength;
+  castKeys: readonly string[];
+}): CorpusFingerprint {
+  const { adventure } = input;
+  return {
+    algorithm: FINGERPRINT_ALGORITHM,
+    parts: {
+      ...sharedParts(input.ageBand, input.length, "woodland-adventure", input.castKeys),
+      identity: digest(ordered([adventure.id, adventure.title, adventure.setup])),
+      beats: digest(ordered(adventure.coreBeats)),
+      expansions: digest(ordered(adventure.expansionBeats)),
+      themes: digest(ordered(adventure.themes)),
+      adaptation: digest(ordered(adventure.adaptationNotes)),
     },
   };
 }

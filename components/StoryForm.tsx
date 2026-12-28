@@ -4,6 +4,7 @@ import { useState } from "react";
 import { type AgeBand, type TaleLength } from "@/lib/tale-types";
 import { getAtuEntry } from "@/lib/atu-index";
 import { getFable } from "@/lib/fables";
+import { getWoodlandAdventure } from "@/lib/woodland-adventures";
 import { AGE_BANDS, AGE_BAND_ORDER } from "@/lib/age-bands";
 import { lengthsFor, LENGTH_ORDER } from "@/lib/length";
 import { motifsFor } from "@/lib/motifs";
@@ -19,19 +20,20 @@ export default function StoryForm({
   onGenerate: (req: TaleRequest) => void;
   onBack: () => void;
 }) {
-  // One header, two catalogues. The rest of the form is identical for both
+  // One header, three catalogues. The rest of the form is shared across
   // families, which is exactly why they share it: hero, age, length and the
   // optional details mean the same thing whichever door you came through.
   const fable = source.kind === "fable" ? getFable(source.id) : undefined;
   const tale = source.kind === "atu" ? getAtuEntry(source.id) : undefined;
-  const title = fable?.title ?? tale?.title;
-  const emoji = fable?.emoji ?? tale?.emoji;
+  const adventure = source.kind === "woodland-adventure" ? getWoodlandAdventure(source.id) : undefined;
+  const title = fable?.title ?? tale?.title ?? adventure?.title;
+  const emoji = fable?.emoji ?? tale?.emoji ?? adventure?.emoji;
   const subtitle = fable
     ? `${fable.tradition}${fable.region ? ` · ${fable.region.split(";")[0]}` : ""}`
     : tale
       ? `ATU ${tale.atu} · ${tale.category}`
-      : undefined;
-  const LENGTHS = lengthsFor(source.kind === "fable" ? "fable" : "folktale");
+      : adventure ? "Original woodland adventure" : undefined;
+  const LENGTHS = lengthsFor(source.kind === "atu" ? "folktale" : source.kind);
 
   const [heroName, setHeroName] = useState("");
   const [ageBand, setAgeBand] = useState<AgeBand>("6-8");
@@ -86,7 +88,9 @@ export default function StoryForm({
     onGenerate(
       source.kind === "fable"
         ? { kind: "fable", fableId: source.id, ...common }
-        : {
+        : source.kind === "woodland-adventure"
+          ? { kind: "woodland-adventure", adventureId: source.id, ...common }
+          : {
             kind: "atu",
             taleTypeId: source.id,
             ...common,
@@ -143,6 +147,12 @@ export default function StoryForm({
         )}
       </div>
 
+      {adventure && (
+        <p data-testid="woodland-pilot-note" className="mb-6 rounded-xl border border-white/10 bg-surface/60 p-4 text-sm text-muted">
+          This original adventure is written for ages 6–8 at medium length.
+          Its setting, companions and gentle lesson are part of the story; pick your hero&apos;s name.
+        </p>
+      )}
       {/* Age band */}
       <fieldset className="mb-6">
         <legend className="mb-2 font-medium text-starlight">
@@ -158,8 +168,9 @@ export default function StoryForm({
                 type="button"
                 data-testid={`age-band-${id}`}
                 aria-pressed={active}
+                disabled={!!adventure && id !== "6-8"}
                 onClick={() => setAgeBand(id)}
-                className={`rounded-xl border px-3 py-3 text-left transition ${
+                className={`rounded-xl border px-3 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${
                   active
                     ? "border-amber/70 bg-surface-2"
                     : "border-white/12 bg-surface/60 hover:border-white/25"
@@ -188,8 +199,9 @@ export default function StoryForm({
                 type="button"
                 data-testid={`length-${id}`}
                 aria-pressed={active}
+                disabled={!!adventure && id !== "medium"}
                 onClick={() => setLength(id)}
-                className={`flex min-h-14 flex-row items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition sm:flex-col sm:justify-center sm:text-center ${
+                className={`flex min-h-14 flex-row items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-40 sm:flex-col sm:justify-center sm:text-center ${
                   active
                     ? "border-amber/70 bg-surface-2"
                     : "border-white/12 bg-surface/60 hover:border-white/25"
@@ -242,7 +254,7 @@ export default function StoryForm({
       )}
 
       {/* Optional details */}
-      <details className="mb-6 rounded-xl border border-white/10 bg-surface/40 px-4 py-3">
+      {!adventure && <details className="mb-6 rounded-xl border border-white/10 bg-surface/40 px-4 py-3">
         <summary className="cursor-pointer font-medium text-starlight">
           Add a few details (optional)
         </summary>
@@ -269,7 +281,7 @@ export default function StoryForm({
             onChange={setLesson}
           />
         </div>
-      </details>
+      </details>}
 
       {!ready && (
         <p

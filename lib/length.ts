@@ -6,7 +6,7 @@ import type { TaleLength } from "./tale-types";
  * The same three buttons mean different things on either side of the app, and
  * that is deliberate — see FABLE_LENGTHS below.
  */
-export type StoryFamily = "folktale" | "fable";
+export type StoryFamily = "folktale" | "fable" | "woodland-adventure";
 
 export interface LengthConfig {
   id: TaleLength;
@@ -102,6 +102,13 @@ export const FABLE_LENGTHS: Record<TaleLength, LengthConfig> = {
   },
 };
 
+/** The pilot serves medium only; the other lengths are future budget targets. */
+export const WOODLAND_LENGTHS: Record<TaleLength, LengthConfig> = {
+  short: { ...LENGTHS.short, targetWords: 420, minWords: 350, maxWords: 500, readAloud: "~3½ min" },
+  medium: { ...LENGTHS.medium, targetWords: 600, minWords: 520, maxWords: 760 },
+  long: { ...LENGTHS.long, targetWords: 850, minWords: 760, maxWords: 950 },
+};
+
 export const LENGTH_ORDER: readonly TaleLength[] = ["short", "medium", "long"];
 
 /**
@@ -112,10 +119,10 @@ export function getLength(
   id: TaleLength,
   family: StoryFamily = "folktale",
 ): LengthConfig {
-  return family === "fable" ? FABLE_LENGTHS[id] : LENGTHS[id];
+  return lengthsFor(family)[id];
 }
 
 /** The length table for a family, for the form's three buttons. */
 export function lengthsFor(family: StoryFamily): Record<TaleLength, LengthConfig> {
-  return family === "fable" ? FABLE_LENGTHS : LENGTHS;
+  return family === "woodland-adventure" ? WOODLAND_LENGTHS : family === "fable" ? FABLE_LENGTHS : LENGTHS;
 }

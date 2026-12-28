@@ -9,7 +9,7 @@
  * slot-tag logic produced a place pool the assembler silently excluded, and its
  * own binds reader missed the cast file entirely.
  *
- * The two families genuinely differ, which is the point of keeping the contrast
+ * The source families genuinely differ, which is the point of keeping the contrast
  * explicit here rather than smearing it across call sites:
  *
  * | | ATU folktale | Fable |
@@ -22,17 +22,19 @@
  */
 
 import type { CorpusFingerprint } from "./fingerprint.ts";
-import { fingerprintAtu, fingerprintFable } from "./fingerprint.ts";
+import { fingerprintAtu, fingerprintFable, fingerprintWoodlandAdventure } from "./fingerprint.ts";
 import type { StoryFamily } from "./length.ts";
 import {
   planAtu,
   planFable,
+  planWoodlandAdventure,
   slotIntent,
   type NarrationPlan,
 } from "./narration-plan.ts";
 import type { Rng } from "./seed.ts";
 import type { SettingId } from "./settings.ts";
 import { getFable, type Fable } from "./fables.ts";
+import { getWoodlandAdventure, type WoodlandAdventure } from "./woodland-adventures.ts";
 import {
   ORIGINAL_TALE_TYPES,
   getTaleType,
@@ -43,10 +45,11 @@ import {
 
 export type CorpusSource =
   | { kind: "atu"; family: StoryFamily; taleType: TaleType }
-  | { kind: "fable"; family: StoryFamily; fable: Fable };
+  | { kind: "fable"; family: StoryFamily; fable: Fable }
+  | { kind: "woodland-adventure"; family: StoryFamily; adventure: WoodlandAdventure };
 
 /**
- * Look a source up by id, across both registries.
+ * Look a source up by id, across all three registries.
  *
  * ATU first because it is the larger catalogue and the ids do not collide; a
  * fable id is a slug of our own title and an ATU id is a slug of a type name.
@@ -58,11 +61,14 @@ export function findSource(id: string): CorpusSource | undefined {
   const fable = getFable(id);
   if (fable) return { kind: "fable", family: "fable", fable };
 
+  const adventure = getWoodlandAdventure(id);
+  if (adventure) return { kind: "woodland-adventure", family: "woodland-adventure", adventure };
+
   return undefined;
 }
 
 /**
- * Look a source up, or fail with a message naming both registries.
+ * Look a source up, or fail with a message naming the registries.
  *
  * Returns a non-optional type so a script's later functions keep the narrowing:
  * a top-level `if (!source) throw` narrows only the statements after it, not the
@@ -71,19 +77,19 @@ export function findSource(id: string): CorpusSource | undefined {
 export function requireSource(id: string): CorpusSource {
   const source = findSource(id);
   if (!source) {
-    throw new Error(`Unknown source: ${id} (not an ATU tale type or a curated fable)`);
+    throw new Error(`Unknown source: ${id} (not an ATU tale type, curated fable, or original woodland adventure)`);
   }
   return source;
 }
 
 /** A human-facing label, for a script's output. */
 export function sourceTitle(source: CorpusSource): string {
-  return source.kind === "atu" ? source.taleType.label : source.fable.title;
+  return source.kind === "atu" ? source.taleType.label : source.kind === "fable" ? source.fable.title : source.adventure.title;
 }
 
 /** The causal spine that must play in full, in order, exactly once. */
 export function sourceSpine(source: CorpusSource): readonly string[] {
-  return source.kind === "atu" ? source.taleType.beats : source.fable.coreBeats;
+  return source.kind === "atu" ? source.taleType.beats : source.kind === "fable" ? source.fable.coreBeats : source.adventure.coreBeats;
 }
 
 /**
@@ -95,7 +101,7 @@ export function sourceSpine(source: CorpusSource): readonly string[] {
  * are authored world-building in a meaningful order, so they stay named.
  */
 export function sourceExpansions(source: CorpusSource): "positional" | readonly string[] {
-  return source.kind === "atu" ? "positional" : (source.fable.expansionBeats ?? []);
+  return source.kind === "atu" ? "positional" : source.kind === "fable" ? (source.fable.expansionBeats ?? []) : source.adventure.expansionBeats;
 }
 
 export function planForSource(
@@ -107,7 +113,9 @@ export function planForSource(
 ): NarrationPlan {
   return source.kind === "atu"
     ? planAtu(source.taleType, ageBand, length, rng, settingId)
-    : planFable(source.fable, ageBand, length, rng, settingId);
+    : source.kind === "fable"
+      ? planFable(source.fable, ageBand, length, rng, settingId)
+      : planWoodlandAdventure(source.adventure, ageBand, length, rng);
 }
 
 /**
@@ -134,7 +142,9 @@ export function fingerprintForSource(
 ): CorpusFingerprint {
   return source.kind === "atu"
     ? fingerprintAtu({ taleType: source.taleType, ageBand, length, castKeys })
-    : fingerprintFable({ fable: source.fable, ageBand, length, castKeys });
+    : source.kind === "fable"
+      ? fingerprintFable({ fable: source.fable, ageBand, length, castKeys })
+      : fingerprintWoodlandAdventure({ adventure: source.adventure, ageBand, length, castKeys });
 }
 
 /**
@@ -156,6 +166,15 @@ export function sourceBriefing(source: CorpusSource): string[] {
     ];
   }
 
+  if (source.kind === "woodland-adventure") {
+    const story = source.adventure;
+    return [
+      `ORIGINAL WOODLAND ADVENTURE: ${story.title}`,
+      `SETUP: ${story.setup}`,
+      `THEMES: ${story.themes.join("; ")}`,
+      ...story.adaptationNotes,
+    ];
+  }
   const f = source.fable;
   const a = f.adaptation;
   const lines = [
