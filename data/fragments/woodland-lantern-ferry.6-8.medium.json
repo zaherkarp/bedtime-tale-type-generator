@@ -1,0 +1,304 @@
+{
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-lantern-ferry",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "original-pilot",
+    "note": "Original fictional prose authored directly in Jane's local agent session. No external model bake; independent editorial review required before publication."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "ed7f49478301a279",
+      "settings": "7712fb570139a7e5",
+      "cast": "811c9dc5212a14eb",
+      "identity": "8e0855429fa1db88",
+      "beats": "bd592aa6c4dbf988",
+      "expansions": "a1804222be8b8860",
+      "themes": "6975a1611dda1127",
+      "adaptation": "d3ec5370c7609112"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "opener",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "opener"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "opener#1",
+              "text": "At Alderhook, the river wore a little necklace of willow leaves. On one bank stood the shops, and on the other, the houses with round windows and bright cloth curtains. {{hero}} was the village courier, trusted with folded notes tucked inside a pocket. Evening was bringing a fine rain, and the final note had been delivered. There was still time to watch the ferry before supper."
+            },
+            {
+              "id": "opener#2",
+              "text": "Everyone at Alderhook knew the sound of the ferry's wooden bell. It rang once when a passenger arrived and again when the crossing was ready. Tonight rain tiptoed onto the tiled roofs, and the small courier {{hero}} put away the empty message pouch. Across the landing, a row of cozy houses was turning on its lights. The ordinary journey home felt like the beginning of a tiny adventure."
+            },
+            {
+              "id": "opener#3",
+              "text": "The day's last letter was a drawing of a teapot, addressed to the baker at Alderhook. When it was safely delivered, {{hero}} the courier stood beneath an awning and listened to the river's hush. Ferns nodded against the cobbles. A family of ducks waddled past with their wings tucked close. The ferry was moored at the landing, waiting for the final passengers of the day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:0#1",
+              "text": "Something was wrong with the crossing: the lantern that marked the landing was dark. Its glass should have glowed by now. {{hero}} stopped well back from the edge and told the ferry guide what was missing. The guide nodded. The boat would remain tied until everything was ready. From the dry bank, the courier looked for the lamplighter, who usually came along the path with a little wooden box."
+            },
+            {
+              "id": "spine:0#2",
+              "text": "Looking toward the ferry, {{hero}} noticed the round lantern above its landing had gone dark. The river was too dim for the guide to begin the evening trips. Instead of stepping down to investigate, {{hero}} waited on the dry bank and called to the guide. 'We'll stay moored,' the guide said, fastening the gate. 'Could someone see whether our lamplighter needs a hand?'"
+            },
+            {
+              "id": "spine:0#3",
+              "text": "The landing lamp always shone like a warm orange star. Today the lantern was dark, and a few neighbors had gathered behind the ferry's closed gate. {{hero}} could not see the lamplighter anywhere. The guide explained that everyone must wait safely on the bank. The courier liked this sensible plan: some things were worth taking time over. Finding a missing friend seemed a useful errand for a rainy evening."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:1#1",
+              "text": "Tessil the vole came over with a folded umbrella. 'Look, a little trail of drops leads away from the ferry,' she said. Beside the dry path, muddy prints pointed uphill, toward the covered benches. {{hero}} and Tessil asked the guide whether that was the way the lamplighter normally walked. It was. Together they followed the clues, keeping to the path and never going near the water."
+            },
+            {
+              "id": "spine:1#2",
+              "text": "Just then Tessil, a thoughtful vole, joined {{hero}}. Near the signpost she spotted a piece of blue ribbon, the kind tied onto the lamplighter's carrying box. A few rain-speckled footprints led toward the little roofed waiting area. They showed the guide what they had noticed, then set off along the dry path. Neither hurried. Looking carefully was easier when their feet and thoughts moved slowly."
+            },
+            {
+              "id": "spine:1#3",
+              "text": "'I wonder where Mavren went,' said Tessil the vole, coming alongside the courier. The two studied the signs from a safe distance. A familiar walking stick leaned against the fence, and there were small footprints on the dry path toward the shelter. The guide recognized them as the lamplighter's. {{hero}} and Tessil thanked the guide, followed the path away from the river, and called a gentle hello."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#1",
+              "text": "Under a broad shelter with a sloping roof they found Mavren the beaver, the missing lamplighter. Rain had soaked his outer coat, so he had stopped to keep his wooden box dry. 'I was waiting for the shower to ease,' he said, smiling with relief. {{hero}} offered to carry Mavren’s folded rain cape, and Tessil held the umbrella. Mavren was quite all right; he was glad not to walk alone."
+            },
+            {
+              "id": "spine:2#2",
+              "text": "A cheerful voice answered from the rain shelter. There sat Mavren, the beaver who tended the crossing lamp, with his little wooden box tucked safely under the bench. His hat was dripping, but his whiskers curled into a smile. He explained that he had taken cover when a gust shook the trees. {{hero}} and Tessil offered to walk back with him, and he thanked them both."
+            },
+            {
+              "id": "spine:2#3",
+              "text": "At the shelter, the missing lamplighter was safe and warm. Mavren the beaver had made room for his box on a dry shelf and waited out the heavy rain. 'Goodness, you came to find me!' he said. {{hero}} explained that the ferry neighbors were waiting. Tessil offered the dry half of her umbrella. Mavren slipped his box into his arms, ready to return with the little helpers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#1",
+              "text": "They returned to the landing along the sheltered walkway. Tessil held the umbrella while {{hero}} kept the waiting passengers behind their gate. Mavren, who knew how to tend the crossing lamp, took care of relighting the lantern himself. A rich little glow unfolded inside the glass. The guide checked the landing and nodded toward the helpers. Their patient teamwork had returned a welcome light to Alderhook."
+            },
+            {
+              "id": "spine:3#2",
+              "text": "Mavren led the way back to the moored ferry. {{hero}} brought him a dry cloth from the guide's bench while Tessil greeted the waiting neighbors. Then the lamplighter did his own special work and relit the lantern. The glass filled with light, clear and warm. Mavren thanked the courier for noticing what had gone wrong. 'Small eyes can see important things,' he said kindly."
+            },
+            {
+              "id": "spine:3#3",
+              "text": "Back at the landing, {{hero}} helped place the guide's sign in its proper place; Tessil made room beneath the awning for two tiny passengers. Mavren checked the crossing lantern and relit it, taking care of all the work that belonged to a lamplighter. The light spilled onto the railing like a soft circle of honey. All three friends smiled: they had each been useful in a different way."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:4",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "4"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:4#1",
+              "text": "The ferry guide finished checking the crossing and opened the gate. Everyone boarded in small, orderly groups, with the guide helping them find a place to sit. The boat carried the neighbors across the quiet river safely. Mavren waved from the landing, and Tessil and {{hero}} went home along the familiar paths. At last every window had a neighbor behind it, and every neighbor was safely home."
+            },
+            {
+              "id": "spine:4#2",
+              "text": "When the guide said the crossing was ready, the passengers thanked Mavren and the little helpers. The ferry slid across, guided by the lantern's friendly glow. No one needed to hurry; the guide made sure every neighbor reached the other bank safely. {{hero}} said good evening to Tessil and went home. At Alderhook, the last few front doors closed gently behind friends who had made it home."
+            },
+            {
+              "id": "spine:4#3",
+              "text": "The guide checked the boat and landing before welcoming anyone aboard. Noses and whiskers peeked out from beneath hoods as the neighbors took the safe crossing together. One waved a thank-you to Mavren. Another gave Tessil and {{hero}} a grateful smile. Soon the last passenger was safely across, the ferry was moored again, and the friends headed home. The village felt complete once everyone was tucked indoors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:riverside-market-comforts-giving",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "riverside-market-comforts-giving"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:riverside-market-comforts-giving#1",
+              "text": "The market at Alderhook was a friendly place even with the stalls closed for the night. Its wooden signs smelled faintly of fresh paint, and the striped awnings gathered raindrops in little silver beads. Neighbors sometimes left a basket beneath an empty stall for anyone who needed a dry corner. {{hero}} liked how ordinary things could offer comfort without anyone having to ask."
+            },
+            {
+              "id": "expansion:riverside-market-comforts-giving#2",
+              "text": "Of all the scents along the village path, the baker's was the warmest. It mingled with the fragrance of the little herb stall: thyme, mint and the faint sweetness of dried apples. On the market's quiet shelves stood jars waiting for tomorrow's customers. The shopkeepers had made the covered benches wide enough for everyone to share. Alderhook was good at thoughtful little arrangements."
+            },
+            {
+              "id": "expansion:riverside-market-comforts-giving#3",
+              "text": "The market shutters were painted in colors borrowed from the river gardens: leaf green, apricot, and a particularly happy blue. A row of baskets stood upside down under the tiled roof. {{hero}} remembered the friendly trades made there each morning: a handful of berries for a spool of thread, a button for a cheerful note. The village had many ways to help its neighbors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:paper-boat-memories-on",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "paper-boat-memories-on"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:paper-boat-memories-on#1",
+              "text": "The soft weather made {{hero}} think of the paper boats folded on bright days. They stayed on the kitchen table, with a blue cloth underneath for a pretend river. Tessil once made a whole fleet, each boat no bigger than a leaf. The smallest one was best because it fit inside a teacup. On wet evenings such memories felt pleasantly warm, like a little pocket of sunshine."
+            },
+            {
+              "id": "expansion:paper-boat-memories-on#2",
+              "text": "Rain sounded like the tapping of folded paper against a windowsill. {{hero}} remembered building a paper boat with Tessil on a rainy afternoon, letting it sail across a blue quilt without a single real drop of water. They had drawn tiny flags and named the pretend islands after their favorite puddings. There was no need for a grand voyage when a room could hold so much delight."
+            },
+            {
+              "id": "expansion:paper-boat-memories-on#3",
+              "text": "Somewhere at home there was a little paper boat that {{hero}} had folded with straight, careful corners. Its mast was a strip of yellow paper, and its passenger was a pebble with a smiling face drawn on it. On a table, in a shallow tray, the tiny boat could float safely. Remembering the small creation helped the courier feel calm and pleased with the evening."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:rain-shelter-sounds-and",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "rain-shelter-sounds-and"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:rain-shelter-sounds-and#1",
+              "text": "The wooden roofs around Alderhook made different noises in the rain. Broad tiles answered with a soft patter, while narrow gutters chimed as gently as a spoon against a bowl. Dry benches smelled of cedar. From beneath the overhangs, curtains and woolen scarves looked especially snug. {{hero}} listened for a moment to the rain's many small voices, all keeping time with the murmuring river."
+            },
+            {
+              "id": "expansion:rain-shelter-sounds-and#2",
+              "text": "Alderhook had friendly roofs over its resting places. The rain slid down them in thin shining strings while everyone sheltered beneath. Some roofs had carved edges shaped like leaves; others had plain, sturdy beams, rubbed smooth over many years. The sight of those sturdy things made {{hero}} think how comforting it was to have somewhere inviting to pause whenever the weather grew restless."
+            },
+            {
+              "id": "expansion:rain-shelter-sounds-and#3",
+              "text": "Raindrops collected at the ends of the mossy branches, each holding a tiny picture of the evening sky upside down. The dry shelters along the path were built with deep eaves, and a little ribbon of warm air always seemed to linger beneath them. An evening like this invited quiet listening. There was no need to rush through the gentle rhythm of soft taps and smaller silences."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "coda",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "coda"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "coda#1",
+              "text": "At home, {{hero}} hung the empty message pouch beside the bed. A clean blanket waited there, soft as the inside of a seed pod. Beyond the window the crossing light reflected steadily on the quiet water. Everything important had been put right, and the friends were resting now. The courier's eyelids grew heavy; the rain became a whisper, then almost nothing. Goodnight, {{hero}}."
+            },
+            {
+              "id": "coda#2",
+              "text": "The room welcomed {{hero}} with a pillow that felt pleasantly cool and a blanket pulled up to the chin. Outside, the crossing lantern shone on the resting river. Inside, a tiny clock ticked slowly. The day's clues and kind helpers became gentle memories. The next breath was a little easier than the last, and the night settled into stillness. Goodnight, {{hero}}."
+            },
+            {
+              "id": "coda#3",
+              "text": "Safe at home, {{hero}} took one last look at the steady lantern reflected in the quiet water. It was a warm, small glow, just enough to remember that Alderhook's neighbors looked after one another. The courier's feet were tucked beneath a soft blanket, and the room fell almost silent. Now there was nothing more to carry or solve. Only rest remained. Goodnight, {{hero}}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

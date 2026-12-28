@@ -73,7 +73,7 @@ export async function tell(
 ): Promise<TellResult> {
   const sourceId = sourceIdOf(request);
   const source = findSource(sourceId);
-  if (!source) return { ok: false, failure: "unknown-source" };
+  if (!source || source.kind !== request.kind) return { ok: false, failure: "unknown-source" };
 
   const ageBand = request.ageBand as AgeBand;
   const length = request.length as TaleLength;
@@ -90,6 +90,7 @@ export async function tell(
   // age band and length the form asked for. Plan against what we actually
   // hold, or the plan plans slots the corpus has no fragments for.
   const served = match.store;
+  if (served.sourceId !== sourceId || served.sourceKind !== source.kind) return { ok: false, failure: "load-failed" };
   const settingId = classifySetting(request.setting);
 
   const seed = tellingSeed({

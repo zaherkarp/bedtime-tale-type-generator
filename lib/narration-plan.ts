@@ -43,6 +43,7 @@ import type { Tag } from "./fragments.ts";
 import { getLength, type StoryFamily } from "./length.ts";
 import type { AgeBand, TaleLength, TaleType } from "./tale-types.ts";
 import type { Fable } from "./fables.ts";
+import type { WoodlandAdventure } from "./woodland-adventures.ts";
 import { shuffled, type Rng } from "./seed.ts";
 import type { SettingId } from "./settings.ts";
 
@@ -80,7 +81,7 @@ export interface Slot {
 }
 
 export interface NarrationPlan {
-  sourceKind: "atu" | "fable";
+  sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   /** The tale's own title, used for the generated H1. */
   title: string;
@@ -105,6 +106,7 @@ export interface NarrationPlan {
 const EXPANSION_SLOTS: Record<StoryFamily, Record<TaleLength, number>> = {
   folktale: { short: 0, medium: 2, long: 4 },
   fable: { short: 2, medium: 4, long: 6 },
+  "woodland-adventure": { short: 1, medium: 2, long: 3 },
 };
 
 /** How many signature elements a telling foregrounds. See `planAtu`. */
@@ -310,8 +312,32 @@ export function planFable(
   });
 }
 
+/** The pilot has a fixed river setting and an original cast. Its atmospheric
+ * expansions are deliberately safe in any insertion position. */
+export function planWoodlandAdventure(
+  adventure: WoodlandAdventure,
+  ageBand: AgeBand,
+  length: TaleLength,
+  rng: Rng,
+): NarrationPlan {
+  return buildPlan({
+    sourceKind: "woodland-adventure",
+    sourceId: adventure.id,
+    title: adventure.title,
+    family: "woodland-adventure",
+    spine: adventure.coreBeats,
+    expansions: adventure.expansionBeats,
+    extraModelTags: [],
+    toneTag: slugify(adventure.themes[0] ?? ""),
+    settingId: null,
+    ageBand,
+    length,
+    rng,
+  });
+}
+
 function buildPlan(input: {
-  sourceKind: "atu" | "fable";
+  sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   title: string;
   family: StoryFamily;

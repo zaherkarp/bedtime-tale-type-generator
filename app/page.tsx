@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import TaleTypePicker from "@/components/TaleTypePicker";
 import FablePicker from "@/components/FablePicker";
+import WoodlandAdventurePicker from "@/components/WoodlandAdventurePicker";
 import StoryForm from "@/components/StoryForm";
 import StoryView, { type StoryStatus } from "@/components/StoryView";
 import type { StorySource, TaleRequest } from "@/lib/schema";
 import { sourceIdOf } from "@/lib/schema";
 import { getFable, FABLE_IDS } from "@/lib/fables";
+import { getWoodlandAdventure, WOODLAND_ADVENTURE_IDS } from "@/lib/woodland-adventures";
 import { getAtuEntry, ATU_TYPE_IDS } from "@/lib/atu-index";
 import { parseStory } from "@/lib/story";
 import { saveTale } from "@/lib/library";
@@ -20,8 +22,8 @@ import {
 
 type Step = "pick" | "form" | "story";
 
-/** The two doors on the first screen. */
-type Family = "folktale" | "fable";
+/** One door per source family. */
+type Family = "folktale" | "fable" | "woodland-adventure";
 
 export default function Home() {
   const [step, setStep] = useState<Step>("pick");
@@ -59,6 +61,7 @@ export default function Home() {
     const params = new URLSearchParams(window.location.search);
     const type = params.get("type");
     const fable = params.get("fable");
+    const adventure = params.get("adventure");
     /* eslint-disable react-hooks/set-state-in-effect */
     if (type && ATU_TYPE_IDS.includes(type)) {
       setSource({ kind: "atu", id: type });
@@ -66,6 +69,10 @@ export default function Home() {
     } else if (fable && FABLE_IDS.includes(fable)) {
       setFamily("fable");
       setSource({ kind: "fable", id: fable });
+      setStep("form");
+    } else if (adventure && WOODLAND_ADVENTURE_IDS.includes(adventure)) {
+      setFamily("woodland-adventure");
+      setSource({ kind: "woodland-adventure", id: adventure });
       setStep("form");
     }
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -117,7 +124,9 @@ export default function Home() {
     const typeLabel =
       (request.kind === "fable"
         ? getFable(request.fableId)?.title
-        : getAtuEntry(request.taleTypeId)?.title) ?? "Bedtime tale";
+        : request.kind === "woodland-adventure"
+          ? getWoodlandAdventure(request.adventureId)?.title
+          : getAtuEntry(request.taleTypeId)?.title) ?? "Bedtime tale";
     const finalTitle = title || `${request.heroName}'s ${typeLabel}`;
     saveTale({
       taleTypeId: sourceId,
@@ -163,14 +172,13 @@ export default function Home() {
         {step === "pick" && (
           <>
             {/*
-              The two doors. Both lead to the same form and the same wind-down;
-              they differ only in which catalogue you choose from, which is the
-              whole architectural claim of the fable family.
+              One door per family, all leading to the same form and the same wind-down;
+              each uses its own distinct source catalogue.
             */}
             <div
               role="group"
               aria-label="What kind of story tonight?"
-              className="mx-auto mb-8 flex max-w-md gap-2 rounded-2xl border border-white/10 bg-surface/50 p-1.5"
+              className="mx-auto mb-8 grid max-w-xl grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-surface/50 p-1.5"
             >
               <FamilyTab
                 active={family === "folktale"}
@@ -186,6 +194,13 @@ export default function Home() {
               >
                 Fable &amp; wisdom tale
               </FamilyTab>
+              <FamilyTab
+                active={family === "woodland-adventure"}
+                testId="family-woodland-adventure"
+                onClick={() => setFamily("woodland-adventure")}
+              >
+                Woodland adventures
+              </FamilyTab>
             </div>
 
             {family === "folktale" ? (
@@ -195,10 +210,17 @@ export default function Home() {
                   setStep("form");
                 }}
               />
-            ) : (
+            ) : family === "fable" ? (
               <FablePicker
                 onSelect={(id) => {
                   setSource({ kind: "fable", id });
+                  setStep("form");
+                }}
+              />
+            ) : (
+              <WoodlandAdventurePicker
+                onSelect={(id) => {
+                  setSource({ kind: "woodland-adventure", id });
                   setStep("form");
                 }}
               />
@@ -265,7 +287,7 @@ function FamilyTab({
       data-testid={testId}
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-11 flex-1 rounded-xl px-4 py-2 text-sm font-medium transition ${
+      className={`min-h-11 rounded-xl px-2 py-2 text-xs font-medium transition sm:px-4 sm:text-sm ${
         active
           ? "bg-surface-2 text-starlight"
           : "text-muted hover:text-starlight"

@@ -1,0 +1,304 @@
+{
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-winter-pantry",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "original-pilot",
+    "note": "Original fictional prose authored directly in Jane's local agent session. No external model bake; independent editorial review required before publication."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "ed7f49478301a279",
+      "settings": "7712fb570139a7e5",
+      "cast": "811c9dc5212a14eb",
+      "identity": "fe4c9b175cd9a249",
+      "beats": "a9112a121d463464",
+      "expansions": "cfc896a3d9238de9",
+      "themes": "77c092382d122222",
+      "adaptation": "2f28398ddcf10deb"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "opener",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "opener"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "opener#1",
+              "text": "Snow lay on the roofs of Brindlewick like a thick quilt. Beneath the old hazel tree stood a little pantry with a blue door, where the woodland neighbors kept ingredients to share. {{hero}} liked to help Orvella the hedgehog, the pantry keeper, count jars and straighten labels. This evening the village was coming together for winter soup. Windows glowed along the lane, and the pantry smelled of cedar shelves and dried pears."
+            },
+            {
+              "id": "opener#2",
+              "text": "At Brindlewick, the snow made every footstep sound like a tiny drum. Today was the winter gathering, when neighbors carried their bowls to the meeting room beside the shared pantry. {{hero}} had an important but comfortable job helping Orvella the hedgehog count what was on the shelves. There were clean wooden spoons, blue cups and a row of labels written in Orvella's careful hand. The day promised a friendly supper."
+            },
+            {
+              "id": "opener#3",
+              "text": "Little snowflakes collected on Brindlewick's blue pantry door, and the brass handle felt cool. Inside, {{hero}} helped Orvella the hedgehog brush crumbs from a shelf. On the table waited a ledger with neat drawings of vegetables. The pantry held food set aside for everyone to share, and tonight the neighbors would make a winter supper together. The meeting room next door was already warm, with chairs pulled close to the tables."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:0#1",
+              "text": "Orvella opened the pantry's ledger and counted the guests expected at supper. Then she counted the soup ingredients. There was less than they would need for all those bowls. 'We can make some plans together,' she said, setting the ledger between them. {{hero}} did not have to fix it alone. Their first job was to find out what was missing and what neighbors might be happy to share."
+            },
+            {
+              "id": "spine:0#2",
+              "text": "When Orvella looked over the soup supplies, her pencil paused. The shared pantry had only a small basket of vegetables left for tonight's gathering, and more neighbors were coming than expected. She smiled reassuringly at {{hero}}. 'There is time to ask, and we can always change our supper plans.' They wrote a short list of useful ingredients, so they would know exactly what to look for."
+            },
+            {
+              "id": "spine:0#3",
+              "text": "There were enough bowls for the guests, but the vegetables in the pantry would not make enough soup to fill them all. Orvella noticed before cooking began, and {{hero}} helped check her count. The pantry keeper said they could ask the neighbors for ideas instead of guessing. They made a list together, and Orvella promised that any offers must be things the neighbors could comfortably spare."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:1#1",
+              "text": "First they checked the pantry ledger for the gardeners who liked to share their harvest. {{hero}} walked with Orvella along the snowy lane to the warm rooms where those neighbors sorted their winter stores. They asked politely whether anyone had something extra, and waited for an answer. Felwick the dormouse had been sorting carrots, and Aunt Peren the badger was preparing beans. Both said they had plenty to offer."
+            },
+            {
+              "id": "spine:1#2",
+              "text": "{{hero}} traced a mittened finger down the ledger, and Orvella pointed out the names of two willing neighbors. Together they visited Felwick the dormouse, who looked after the root garden, and Aunt Peren the badger, who helped cook village meals. 'Is there anything you can spare?' asked {{hero}}. They took care to explain that nobody needed to give away food they had planned for their own supper."
+            },
+            {
+              "id": "spine:1#3",
+              "text": "Orvella and {{hero}} used the ledger to guide their visits, making sure they asked only neighbors who enjoyed sharing. First they reached Felwick the dormouse, then Aunt Peren the badger. The two were delighted to hear about the winter gathering. {{hero}} showed their small list and listened while the grown-ups thought about what they could offer. No one was hurried, and the list was beginning to look easier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#1",
+              "text": "Felwick chose some carrots from his extra garden harvest and Aunt Peren offered a jar of beans. Other neighbors, hearing about the plans, sent extra potatoes and a little thyme. Everyone kept enough for their own household; sharing was a choice, not a rule. Orvella recorded the gifts in the ledger so they could thank each neighbor. {{hero}} carried the light basket while the adults brought the heavier supplies."
+            },
+            {
+              "id": "spine:2#2",
+              "text": "At the next doorway, Felwick brought out carrots he had grown to spare. Aunt Peren added beans, and the other gardeners offered potatoes and a bundle of thyme. They were all happy to contribute, and nobody emptied their cupboards. Orvella marked the contributions in the ledger. {{hero}} liked seeing how each small gift fitted the whole meal, like pieces settling into the right places in a puzzle."
+            },
+            {
+              "id": "spine:2#3",
+              "text": "The ingredients began arriving in cheerful little groups. Felwick offered extra carrots, Aunt Peren supplied beans, and other neighbors shared potatoes and thyme from their winter stores. Each giver chose what to spare and kept plenty for home. Orvella checked the list and thanked them by name. There was no single grand gift, only many small ones. Together they filled the pantry basket for the evening soup."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#1",
+              "text": "At the meeting room, Aunt Peren and the other adult cooks took care of the knives, stove and large soup pot. At a cool worktable, {{hero}} and the younger helpers washed vegetables with Orvella nearby and set out clean spoons. They counted the bowls again. The adults had enough ingredients to make soup for every guest, and soon the warm scent of thyme drifted through the room."
+            },
+            {
+              "id": "spine:3#2",
+              "text": "The cooks gathered around the kitchen, checking that there were enough carrots, beans and potatoes to make a generous pot of soup. Aunt Peren handled the hot stove while the children worked at a separate cool table under Orvella's watchful eye. {{hero}} helped rinse vegetables and counted the spoons into neat rows. The adults stirred the soup until it was ready, and the room filled with a delicious, familiar fragrance."
+            },
+            {
+              "id": "spine:3#3",
+              "text": "Back at the meeting room, Orvella found a place for the younger helpers away from the hot stove. They washed the vegetables in cool water and laid spoons beside the bowls. Aunt Peren and the adult cooks prepared and stirred the soup. There was enough for every guest at last. {{hero}} could smell the carrots and thyme and hear the gentle clink of spoons as neighbors began to arrive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:4",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "4"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:4#1",
+              "text": "The grown-ups served a warm bowl to each guest, and every chair found a neighbor. {{hero}} sat beside Orvella and listened to everyone thanking the gardeners and cooks. Before the gathering ended, the neighbors added some unopened spare ingredients to the shared pantry and agreed to refill it together before the next supper. Felwick wrote the date in the ledger. The room was full of quiet contentment, and no bowl was overlooked."
+            },
+            {
+              "id": "spine:4#2",
+              "text": "At supper, every neighbor received a bowl of soup served by the adult cooks. Gentle chatter went around the tables, and {{hero}} enjoyed the warmth of the company as much as the meal. Afterward, the neighbors brought a few unopened supplies from their reserves to replenish the shared pantry shelves, making a plan together for next time. Orvella closed the ledger with a pleased smile. Their winter supper had been a shared achievement."
+            },
+            {
+              "id": "spine:4#3",
+              "text": "The bowls, filled by the grown-ups, went around until every guest had soup. Brindlewick's neighbors chatted softly, passing thanks around the tables with the bread. {{hero}} looked happily at Felwick and Aunt Peren. After the meal, volunteers put spare unopened ingredients in the pantry and agreed to check the ledger together before the next gathering. The shelves were no longer empty, and the blue door was ready to welcome another day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:herb-garden-memories-an",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "herb-garden-memories-an"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:herb-garden-memories-an#1",
+              "text": "On warmer days, Brindlewick's herb garden made a little patchwork of green beside the hazel tree. {{hero}} remembered how thyme leaves felt between careful fingers and how the paths smelled after a summer shower. Felwick kept the garden signs low so even the smallest neighbors could read them. Thinking about it now was rather like finding a bit of summer tucked safely into a coat pocket."
+            },
+            {
+              "id": "expansion:herb-garden-memories-an#2",
+              "text": "Winter always made {{hero}} remember the herb garden when it was green. Bees had sounded like little sleepy engines above the flowers, and flat stepping stones held the warmth of the sun. The garden's neat signs were painted with pictures for neighbors learning to read. Even in winter, the memory of that quiet patch of ground made Brindlewick feel like a very friendly place."
+            },
+            {
+              "id": "expansion:herb-garden-memories-an#3",
+              "text": "Among the small pleasures of summer was sitting near the herb garden, where the hazel leaves cast soft shadows over the path. {{hero}} remembered the delicate thyme blossoms and the tidy painted markers. Felwick often paused there to listen to the leaves whisper. On a snowy day, such a memory felt like a tiny postcard from a bright season, tucked away for keeping."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:kneading-bread-memories-a",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "kneading-bread-memories-a"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:kneading-bread-memories-a#1",
+              "text": "{{hero}} remembered watching bread being made on ordinary mornings. The grown-ups worked the dough on a floury board, folding it gently until it felt smooth, and the younger helpers made pretend shapes from a little cold dough beside them. A warm smell would drift from the bakery later in the day. It was a memory full of patient hands, soft little clouds of flour and cheerful voices."
+            },
+            {
+              "id": "expansion:kneading-bread-memories-a#2",
+              "text": "Bread at Brindlewick was usually round and golden, with a crust that crackled softly when the adults sliced it. {{hero}} remembered the baker's careful hands making folds in dough on a cool table. Once, with a grown-up watching, the younger helpers had shaped little balls that looked like sleeping mice. Waiting for dough to rise had taught them how pleasant a slow morning could be."
+            },
+            {
+              "id": "expansion:kneading-bread-memories-a#3",
+              "text": "The bakery window had a painted picture of a loaf with a smiling face. {{hero}} remembered the ordinary baking mornings inside, where the adults kneaded soft dough and the youngsters, far from the ovens, imagined shapes in tiny cool pieces. Flour dust settled lightly on their aprons. Those gentle mornings were among the things that made the village feel warm, even when the snow lay deep outside."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:arranging-the-table-customs",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "arranging-the-table-customs"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:arranging-the-table-customs#1",
+              "text": "Brindlewick had a lovely custom when neighbors shared a table. The cups never had to match, and a crooked painted flower on a plate was just as welcome as a perfect one. {{hero}} liked the colorful little collection of dishes that belonged to the meeting room. A spoon beside a bowl, a chair tucked neatly under a table: such simple things could say that a friend was expected."
+            },
+            {
+              "id": "expansion:arranging-the-table-customs#2",
+              "text": "The meeting room's tables held many memories. One had a little mark shaped like a leaf, and another had a blue edge where someone had painted it long ago. At Brindlewick, neighbors liked to leave an extra place so a visitor felt welcome. {{hero}} thought that a table did not need ribbons or silver to be beautiful. A collection of familiar bowls and softly glowing windows was quite enough."
+            },
+            {
+              "id": "expansion:arranging-the-table-customs#3",
+              "text": "At Brindlewick, cups and spoons were arranged so everyone could reach them comfortably. There were tall cups for big paws and small cups with wide handles for little paws. {{hero}} remembered Orvella's favorite saying: a table was at its prettiest when every neighbor had a place. The thought was comforting, and the meeting room always felt friendly with its well-worn chairs and cheerful painted dishes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "coda",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "coda"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "coda#1",
+              "text": "At home, {{hero}} slipped into a soft quilt and watched the snow settle beyond the window. The winter supper was finished, every neighbor had been fed, and the blue pantry held enough to begin again. The gentle sounds of the evening were fading into the hush of snowfall. {{hero}} felt warm inside and out. There was nothing more to count tonight, only a comfortable pillow and rest. Goodnight, {{hero}}."
+            },
+            {
+              "id": "coda#2",
+              "text": "The lane was quiet when {{hero}} reached home, and the snowy roofs looked silver in the moonlight. Brindlewick's neighbors were warm and satisfied, and the shared pantry was ready for another day. Under a blanket, {{hero}} remembered the kind voices around the table. The room felt snug and still. Outside, the tiny snowflakes continued their silent journey, one by one. Goodnight, {{hero}}."
+            },
+            {
+              "id": "coda#3",
+              "text": "Safe in bed, {{hero}} thought of the last empty soup bowl and the pantry's newly filled shelves. Everyone in Brindlewick had eaten, and the neighbors had promised to look after their shared stores together. A warm quilt rested beneath {{hero}}'s chin, and a little clock kept time with the quiet snow. The day was finished, every useful task set aside. Now there was only stillness, and sleep. Goodnight, {{hero}}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
