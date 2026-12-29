@@ -53,7 +53,7 @@ describe("offline library worker installation", () => {
   it("caches the library's first-load scripts and styles, not only its HTML", async () => {
     const sw = worker();
     await sw.install();
-    expect(sw.entries.has(origin + "/library")).toBe(true);
+    expect(sw.entries.has(origin + "/library/")).toBe(true);
     expect(sw.entries.has(origin + asset)).toBe(true);
     expect(sw.entries.has(origin + "/_next/static/chunks/app.css")).toBe(true);
   });
@@ -69,8 +69,8 @@ describe("online responses when offline storage is unavailable", () => {
   });
   it("returns the new page, not a stale fallback, despite cache write rejection", async () => {
     const sw = worker(false, true);
-    sw.entries.set(origin + "/library", new Response("stale page"));
-    const response = await sw.request("/library", "navigate");
+    sw.entries.set(origin + "/library/", new Response("stale page"));
+    const response = await sw.request("/library/", "navigate");
     expect(await response.text()).toBe(html);
   });
 });

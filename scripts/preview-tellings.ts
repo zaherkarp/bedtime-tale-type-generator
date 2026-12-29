@@ -13,11 +13,13 @@
  */
 
 import { readFileSync } from "node:fs";
-import { ORIGINAL_TALE_TYPES, getTaleType, type AgeBand, type TaleLength } from "../lib/tale-types.ts";
-import { planAtu } from "../lib/narration-plan.ts";
+import type { AgeBand, TaleLength } from "../lib/tale-types.ts";
+
 import { assemble } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
 import type { FragmentStore } from "../lib/fragments.ts";
+import { classifySetting } from "../lib/settings.ts";
+import { planForSource, requireSource, sourceTitle } from "../lib/corpus-source.ts";
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`);
@@ -29,12 +31,15 @@ const ageBand = arg("age", "6-8") as AgeBand;
 const length = arg("length", "medium") as TaleLength;
 const count = Number(arg("count", "3"));
 const heroArg = arg("hero", "");
+// Type a place the way a parent would. It is classified into the baked setting
+// vocabulary, and the words themselves are quoted in the place paragraph.
+const settingArg = arg("setting", "");
+const settingId = classifySetting(settingArg || undefined);
 
 const storePath = `data/fragments/${id}.${ageBand}.${length}.json`;
 const store: FragmentStore = JSON.parse(readFileSync(storePath, "utf8"));
 
-const taleType = getTaleType(id) ?? ORIGINAL_TALE_TYPES.find((t) => t.id === id);
-if (!taleType) throw new Error(`Unknown tale type: ${id}`);
+const source = requireSource(id);
 
 // Different heroes by default, because that is the real comparison: two
 // different children picking the same tale on the same night. Passing --hero
@@ -43,7 +48,10 @@ const heroes = heroArg
   ? Array.from({ length: count }, () => heroArg)
   : ["Ada", "Bo", "Caleb", "Dilnoza", "Esme", "Finn"].slice(0, count);
 
-console.log(`# ${store.sourceId} · ${store.ageBand} · ${store.length}`);
+console.log(`# ${sourceTitle(source)} · ${source.kind} · ${store.ageBand} · ${store.length}`);
+if (settingArg) {
+  console.log(`Setting: "${settingArg}" classified as ${settingId}`);
+}
 console.log(
   `Provenance: ${store.provenance.kind}` +
     (store.provenance.kind === "generated"
@@ -62,12 +70,18 @@ heroes.forEach((hero, i) => {
 
   // The plan is drawn from the same seed as the assembly, so a telling is
   // reproducible end to end from one number.
-  const plan = planAtu(taleType, ageBand, length, makeRng(deriveSeed(seed, "plan")));
+  const plan = planForSource(
+    source,
+    ageBand,
+    length,
+    makeRng(deriveSeed(seed, "plan")),
+    settingId,
+  );
   const telling = assemble({
     plan,
     store,
     seed,
-    details: { heroName: hero },
+    details: { heroName: hero, setting: settingArg || undefined },
   });
 
   console.log(`\n${"=".repeat(72)}`);

@@ -12,6 +12,13 @@ import type { MetadataRoute } from "next";
  * `maskable` is full-bleed with the moon pulled into the middle so an Android
  * launcher can crop it to a circle without beheading it.
  */
+/**
+ * `app/manifest.ts` compiles to a route handler, and a static export has to be
+ * told that the route is constant rather than computed per request. Without
+ * this the build fails outright; see `next.config.ts`.
+ */
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Bedtime Tale Generator",

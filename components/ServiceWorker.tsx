@@ -52,22 +52,24 @@ export default function ServiceWorker() {
   if (!waiting) return null;
 
   return (
-    <div className="no-print fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-xl border border-amber/40 bg-surface-2/95 p-3 shadow-lg backdrop-blur">
-      <p className="mb-2 text-sm text-starlight">
-        A new version is ready.
-      </p>
-      <button
-        type="button"
-        onClick={() => {
-          waiting.postMessage("skip-waiting");
-          waiting.addEventListener("statechange", () => {
-            if (waiting.state === "activated") window.location.reload();
-          });
-        }}
-        className="min-h-10 rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-night hover:bg-amber-soft"
-      >
-        Reload to update
-      </button>
+    <div className="update-notice no-print">
+      <div className="mx-auto flex max-w-md flex-wrap items-center justify-between gap-2 rounded-xl border border-amber/40 bg-surface-2 p-3 shadow-lg">
+        <p role="status" className="text-sm text-starlight">
+          A new version is ready.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            waiting.addEventListener("statechange", () => {
+              if (waiting.state === "activated") window.location.reload();
+            });
+            waiting.postMessage("skip-waiting");
+          }}
+          className="min-h-11 rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-night hover:bg-amber-soft"
+        >
+          Reload to update
+        </button>
+      </div>
     </div>
   );
 }

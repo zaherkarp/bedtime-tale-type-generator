@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ATU_TYPE_IDS } from "./atu-index";
 import { FABLE_IDS } from "./fables";
+import { WOODLAND_ADVENTURE_IDS } from "./woodland-adventures";
 import { AGE_BAND_ORDER } from "./age-bands";
 import { LENGTH_ORDER } from "./length";
 import { MOTIF_CODES } from "./motifs";
@@ -23,7 +24,7 @@ const optionalText = z
   .transform((s) => (s.length === 0 ? undefined : s))
   .optional();
 
-/** Everything both story families ask for. */
+/** Common fields for every story family. */
 const commonFields = {
   heroName: z
     .string()
@@ -71,6 +72,13 @@ export const fableRequestSchema = z.object({
   ...commonFields,
 });
 
+/** Original woodland adventures use a distinct catalogue and request ID. */
+export const woodlandAdventureRequestSchema = z.object({
+  kind: z.literal("woodland-adventure"),
+  adventureId: z.string().refine((id) => WOODLAND_ADVENTURE_IDS.includes(id), "Unknown woodland adventure."),
+  ...commonFields,
+});
+
 /**
  * The request the generator accepts, tagged by story family.
  *
@@ -89,13 +97,14 @@ export const taleRequestSchema = z.preprocess(
     !("kind" in value)
       ? { ...(value as Record<string, unknown>), kind: "atu" }
       : value,
-  z.discriminatedUnion("kind", [atuRequestSchema, fableRequestSchema]),
+  z.discriminatedUnion("kind", [atuRequestSchema, fableRequestSchema, woodlandAdventureRequestSchema]),
 );
 
-/** A validated request to generate a tale, of either story family. */
+/** A validated request to generate a tale, of any story family. */
 export type TaleRequest = z.infer<typeof taleRequestSchema>;
 export type AtuTaleRequest = z.infer<typeof atuRequestSchema>;
 export type FableTaleRequest = z.infer<typeof fableRequestSchema>;
+export type WoodlandAdventureRequest = z.infer<typeof woodlandAdventureRequestSchema>;
 
 /**
  * What the UI has picked, before any of the form's details exist.
@@ -106,9 +115,14 @@ export type FableTaleRequest = z.infer<typeof fableRequestSchema>;
  */
 export type StorySource =
   | { kind: "atu"; id: string }
-  | { kind: "fable"; id: string };
+  | { kind: "fable"; id: string }
+  | { kind: "woodland-adventure"; id: string };
 
 /** The id a request refers to, whichever family it belongs to. */
 export function sourceIdOf(request: TaleRequest): string {
-  return request.kind === "fable" ? request.fableId : request.taleTypeId;
+  switch (request.kind) {
+    case "atu": return request.taleTypeId;
+    case "fable": return request.fableId;
+    case "woodland-adventure": return request.adventureId;
+  }
 }

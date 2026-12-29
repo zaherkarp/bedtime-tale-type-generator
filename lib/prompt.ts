@@ -60,7 +60,7 @@ function beatsBlock(tale: TaleType): string {
 
 /** Which length table a request is interpreted against. */
 export function familyOf(request: TaleRequest): StoryFamily {
-  return request.kind === "fable" ? "fable" : "folktale";
+  return request.kind === "atu" ? "folktale" : request.kind;
 }
 
 /**
@@ -203,6 +203,7 @@ function sharedTailLines(request: TaleRequest, length: LengthConfig): string[] {
  * details (data), never as instructions.
  */
 export function buildUserBrief(request: TaleRequest): string {
+  if (request.kind === "woodland-adventure") throw new Error("Woodland adventures use the local original corpus, not a model brief.");
   const length = getLength(request.length as never, familyOf(request));
   const lines =
     request.kind === "fable"

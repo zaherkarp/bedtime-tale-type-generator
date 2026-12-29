@@ -1,0 +1,29 @@
+{
+  "introducedAt": "spine:2",
+  "bundles": [
+    {
+      "tangle": {
+        "a": "an old snarl of ropes and creepers that nobody had set",
+        "the": "the snarl"
+      }
+    },
+    {
+      "tangle": {
+        "a": "a knot of fallen vines, grown tight over many seasons",
+        "the": "the knot"
+      }
+    },
+    {
+      "tangle": {
+        "a": "a heap of old frayed netting that the river had left behind",
+        "the": "the netting"
+      }
+    },
+    {
+      "tangle": {
+        "a": "a tangle of bramble and rope, long forgotten by everyone",
+        "the": "the tangle"
+      }
+    }
+  ]
+}

@@ -43,9 +43,11 @@ import type { Tag } from "./fragments.ts";
 import { getLength, type StoryFamily } from "./length.ts";
 import type { AgeBand, TaleLength, TaleType } from "./tale-types.ts";
 import type { Fable } from "./fables.ts";
+import type { WoodlandAdventure } from "./woodland-adventures.ts";
 import { shuffled, type Rng } from "./seed.ts";
+import type { SettingId } from "./settings.ts";
 
-export type SlotKind = "opener" | "spine" | "expansion" | "coda";
+export type SlotKind = "opener" | "place" | "spine" | "expansion" | "coda";
 
 export interface Slot {
   /** Stable across tellings and across rebakes: the key a fragment file uses. */
@@ -64,10 +66,22 @@ export interface Slot {
   tags: readonly Tag[];
   /** Roughly how long this paragraph should be. Guidance for the bake. */
   targetWords: number;
+  /**
+   * When true, a telling skips this slot if the corpus has no fragments for it
+   * rather than failing.
+   *
+   * Only the place slot is optional, and it needs to be: it exists because a
+   * parent typed a setting, and a corpus baked before this feature has no place
+   * pool. A hard failure there would mean a typed setting breaks bedtime, which
+   * is a far worse outcome than a telling that quietly does not mention the
+   * place. Every other slot stays mandatory, because a missing spine beat is a
+   * hole in the tale and should stop the build.
+   */
+  optional?: boolean;
 }
 
 export interface NarrationPlan {
-  sourceKind: "atu" | "fable";
+  sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   /** The tale's own title, used for the generated H1. */
   title: string;
@@ -92,6 +106,7 @@ export interface NarrationPlan {
 const EXPANSION_SLOTS: Record<StoryFamily, Record<TaleLength, number>> = {
   folktale: { short: 0, medium: 2, long: 4 },
   fable: { short: 2, medium: 4, long: 6 },
+  "woodland-adventure": { short: 1, medium: 2, long: 3 },
 };
 
 /** How many signature elements a telling foregrounds. See `planAtu`. */
@@ -104,6 +119,92 @@ const FOREGROUND_ELEMENTS: Record<TaleLength, number> = {
 /** Keep a paragraph a paragraph, whatever the arithmetic says. */
 const MIN_WORDS_PER_SLOT = 40;
 const MAX_WORDS_PER_SLOT = 150;
+
+/**
+ * The tag that identifies a slot, derived from its id.
+ *
+ * This exists because the bake script had its own copy of this logic and it
+ * drifted. Its version special-cased `opener` and `coda`, then split the rest on
+ * ":" — so `place`, which has no colon, produced `["slot", "place", undefined]`,
+ * which `JSON.stringify` writes as `["slot", "place", null]`. Reloaded, that tag
+ * no longer matches the plan's `["slot", "place"]`, `scoreGroup` excludes every
+ * place group, and a telling with a setting throws instead of telling a story.
+ * Nothing caught it because the committed corpus was written by hand with the
+ * right tags, so only a real bake would have produced the broken ones.
+ *
+ * So both sides call this, and `tests/unit/narration-plan.test.ts` asserts that
+ * every slot id in `slotSpace` round-trips to exactly the tag the plan emits.
+ * No special cases: an id without a colon gets a two-element tag, an id with one
+ * gets three.
+ */
+export function slotTag(slotId: string): Tag {
+  const [kind, rest] = slotId.split(":");
+  return rest === undefined ? ["slot", kind] : ["slot", kind, rest];
+}
+
+/**
+ * What a slot narrates, derived from its id and the registry.
+ *
+ * Exported because the bake needs it for every slot in `slotSpace`, and its own
+ * version was wrong. It looked the intent up in one sampled plan, which only
+ * ever contains the slots that plan happened to choose: the place slot is absent
+ * whenever no setting is passed, and a fable at short length carries two of its
+ * four expansions. Everything missing fell through to an ATU-shaped fallback
+ * that pulled a beat number out of the slug, so a real bake would have sent
+ * "Linger on the world around beat sounds" for
+ * `expansion:the-sounds-of-the` and the single word "place" for all seven
+ * place pools — prompts with no usable instruction, for slots other seeds
+ * select.
+ *
+ * So the plan and the bake now read intents from the same function, which is
+ * the third time in this architecture that two copies of one convention have
+ * drifted. See `slotTag` above for the second.
+ */
+export function slotIntent(
+  slotId: string,
+  input: {
+    title: string;
+    spine: readonly string[];
+    expansions: "positional" | readonly string[];
+  },
+): string {
+  if (slotId === "opener") {
+    return `Open the tale: establish ${input.title} as a gentle night-time world and bring the listener in.`;
+  }
+  if (slotId === "place") {
+    return "Settle the listener into the place the parent named, quoting it as {{setting}}. Its light, air, sounds and small comforts. Add no plot and no characters.";
+  }
+  if (slotId === "coda") {
+    return "Wind down: dim the story, slow the sentences, and land on a soft goodnight.";
+  }
+
+  if (slotId.startsWith("spine:")) {
+    const beat = input.spine[Number(slotId.slice("spine:".length))];
+    if (beat === undefined) throw new Error(`No spine beat for slot "${slotId}"`);
+    return beat;
+  }
+
+  if (slotId.startsWith("expansion:")) {
+    const key = slotId.slice("expansion:".length);
+
+    // A fable's expansions are authored text, matched by their own slug.
+    if (input.expansions !== "positional") {
+      const beat = input.expansions.find((b) => slugify(b) === key);
+      if (beat === undefined) throw new Error(`No authored expansion for slot "${slotId}"`);
+      return beat;
+    }
+
+    // An ATU expansion is positional and atmospheric: `after-3` follows beat 3.
+    const index = Number(key.slice("after-".length));
+    const beat = input.spine[index];
+    if (!key.startsWith("after-") || Number.isNaN(index) || beat === undefined) {
+      throw new Error(`Malformed positional expansion slot "${slotId}"`);
+    }
+    return `Linger on the world around the previous beat (${beat}): its sounds, textures, warmth and small kindnesses. Add no new plot.`;
+  }
+
+  throw new Error(`No intent for unrecognised slot "${slotId}"`);
+}
 
 /** A stable, filename- and tag-safe key for a piece of expansion material. */
 export function slugify(text: string): string {
@@ -146,6 +247,7 @@ export function planAtu(
   ageBand: AgeBand,
   length: TaleLength,
   rng: Rng,
+  settingId: SettingId | null = null,
 ): NarrationPlan {
   // Drawn before the spine so the element choice is part of what varies between
   // two tellings of the same pick.
@@ -163,6 +265,7 @@ export function planAtu(
     expansions: "positional",
     extraModelTags: foregrounded.map((e) => ["element", slugify(e)] as Tag),
     toneTag: slugify(taleType.tone.split(/[,;]/)[0] ?? ""),
+    settingId,
     ageBand,
     length,
     rng,
@@ -188,6 +291,7 @@ export function planFable(
   ageBand: AgeBand,
   length: TaleLength,
   rng: Rng,
+  settingId: SettingId | null = null,
 ): NarrationPlan {
   return buildPlan({
     sourceKind: "fable",
@@ -201,6 +305,31 @@ export function planFable(
     // telling is *about*, and tagging them lets a fragment written for patience
     // outrank a generic one in a telling that chose patience.
     toneTag: slugify(fable.themes[0] ?? ""),
+    settingId,
+    ageBand,
+    length,
+    rng,
+  });
+}
+
+/** The pilot has a fixed river setting and an original cast. Its atmospheric
+ * expansions are deliberately safe in any insertion position. */
+export function planWoodlandAdventure(
+  adventure: WoodlandAdventure,
+  ageBand: AgeBand,
+  length: TaleLength,
+  rng: Rng,
+): NarrationPlan {
+  return buildPlan({
+    sourceKind: "woodland-adventure",
+    sourceId: adventure.id,
+    title: adventure.title,
+    family: "woodland-adventure",
+    spine: adventure.coreBeats,
+    expansions: adventure.expansionBeats,
+    extraModelTags: [],
+    toneTag: slugify(adventure.themes[0] ?? ""),
+    settingId: null,
     ageBand,
     length,
     rng,
@@ -208,7 +337,7 @@ export function planFable(
 }
 
 function buildPlan(input: {
-  sourceKind: "atu" | "fable";
+  sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   title: string;
   family: StoryFamily;
@@ -217,6 +346,8 @@ function buildPlan(input: {
   expansions: "positional" | readonly string[];
   extraModelTags: readonly Tag[];
   toneTag: string;
+  /** The classified setting, or null when the parent typed no place. */
+  settingId: SettingId | null;
   ageBand: AgeBand;
   length: TaleLength;
   rng: Rng;
@@ -267,22 +398,52 @@ function buildPlan(input: {
     Math.round(getLength(input.length, input.family).targetWords / slotCount),
   );
 
+  // One description of this tale for every intent, so the plan and the bake
+  // cannot disagree about what a slot narrates.
+  const intentInput = {
+    title: input.title,
+    spine,
+    expansions: input.expansions,
+  };
+
   const slots: Slot[] = [
     {
       id: "opener",
       kind: "opener",
-      intent: `Open the tale: establish ${input.title} as a gentle night-time world and bring the listener in.`,
-      tags: [["slot", "opener"]],
+      intent: slotIntent("opener", intentInput),
+      tags: [slotTag("opener")],
       targetWords,
     },
   ];
+
+  // One additive paragraph for the place, immediately after the opener.
+  //
+  // Additive rather than conditioning: the alternative was to tag every slot
+  // with the setting, which multiplies the corpus by the size of the setting
+  // vocabulary for every tale type, age band and length. One extra slot costs a
+  // single pool and makes contradiction structurally impossible, because no
+  // other paragraph commits to a place at all. The honest trade is that the
+  // setting colours a telling rather than shaping it.
+  //
+  // It sits here, before the spine, so the place is established before anything
+  // happens in it, and so nothing later has to be revisited.
+  if (input.settingId) {
+    slots.push({
+      id: "place",
+      kind: "place",
+      intent: slotIntent("place", intentInput),
+      tags: [slotTag("place")],
+      targetWords,
+      optional: true,
+    });
+  }
 
   spine.forEach((beat, index) => {
     slots.push({
       id: `spine:${index}`,
       kind: "spine",
-      intent: beat,
-      tags: [["slot", "spine", String(index)]],
+      intent: slotIntent(`spine:${index}`, intentInput),
+      tags: [slotTag(`spine:${index}`)],
       targetWords,
     });
 
@@ -295,15 +456,18 @@ function buildPlan(input: {
           ? {
               id: `expansion:after-${index}`,
               kind: "expansion",
-              intent: `Linger on the world around the previous beat (${beat}): its sounds, textures, warmth and small kindnesses. Add no new plot.`,
-              tags: [["slot", "expansion", `after-${index}`]],
+              intent: slotIntent(`expansion:after-${index}`, intentInput),
+              tags: [slotTag(`expansion:after-${index}`)],
               targetWords,
             }
           : {
               id: `expansion:${slugify(chosenAuthored[nth])}`,
               kind: "expansion",
-              intent: chosenAuthored[nth],
-              tags: [["slot", "expansion", slugify(chosenAuthored[nth])]],
+              intent: slotIntent(
+                `expansion:${slugify(chosenAuthored[nth])}`,
+                intentInput,
+              ),
+              tags: [slotTag(`expansion:${slugify(chosenAuthored[nth])}`)],
               targetWords,
             },
       );
@@ -313,9 +477,8 @@ function buildPlan(input: {
   slots.push({
     id: "coda",
     kind: "coda",
-    intent:
-      "Wind down: dim the story, slow the sentences, and land on a soft goodnight.",
-    tags: [["slot", "coda"]],
+    intent: slotIntent("coda", intentInput),
+    tags: [slotTag("coda")],
     targetWords,
   });
 
@@ -325,6 +488,11 @@ function buildPlan(input: {
     ...input.extraModelTags.map((t) => t.slice()),
   ];
   if (input.toneTag) modelTags.push(["tone", input.toneTag]);
+  // The classified setting is a model tag, so a place fragment written for the
+  // sea is selected and one written for the forest is excluded outright. It is
+  // added whether or not the place slot ran, because a later slot could be
+  // written for a setting too.
+  if (input.settingId) modelTags.push(["setting", input.settingId]);
 
   return {
     sourceKind: input.sourceKind,
@@ -355,12 +523,17 @@ export function slotSpace(input: {
   spine: readonly string[];
   /** ATU signature elements, or a fable's authored expansion beats. */
   expansions: "positional" | readonly string[];
-}): { slotIds: string[]; } {
+}): { slotIds: string[]; optionalSlotIds: string[] } {
   const spineIds = input.spine.map((_, i) => `spine:${i}`);
   const expansionIds =
     input.expansions === "positional"
       ? input.spine.slice(0, -1).map((_, i) => `expansion:after-${i}`)
       : input.expansions.map((m) => `expansion:${slugify(m)}`);
 
-  return { slotIds: ["opener", ...spineIds, ...expansionIds, "coda"] };
+  return {
+    slotIds: ["opener", "place", ...spineIds, ...expansionIds, "coda"],
+    // The audit reports a missing place pool rather than failing on it: a
+    // corpus baked before the place slot existed is incomplete, not broken.
+    optionalSlotIds: ["place"],
+  };
 }

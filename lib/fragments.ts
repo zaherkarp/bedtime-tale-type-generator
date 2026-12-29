@@ -30,6 +30,8 @@
  * table, which is machine-checked. See `SLOT_PATTERN` below.
  */
 
+import type { CorpusFingerprint } from "./fingerprint.ts";
+
 /** A tag: category first, then increasingly specific values. */
 export type Tag = readonly string[];
 
@@ -163,11 +165,20 @@ export interface SlotFragments {
  * the mistake the per-entry `source` field was introduced to stop.
  */
 export interface FragmentStore {
-  sourceKind: "atu" | "fable";
+  sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   ageBand: string;
   length: string;
   provenance: FragmentProvenance;
+  /**
+   * A digest of the registry fields the bake consumed, so CI can tell when the
+   * corpus and the registry have drifted apart.
+   *
+   * Optional in the type only so an older file parses; `fragments:fingerprint`
+   * treats an absent one as a failure, because a corpus nobody can date against
+   * its source is a corpus nobody can trust. See `lib/fingerprint.ts`.
+   */
+  fingerprint?: CorpusFingerprint;
   slots: readonly SlotFragments[];
 }
 
@@ -186,6 +197,10 @@ export type FragmentProvenance =
       /** ISO date, so a stale corpus is visible. */
       at: string;
       note?: string;
+    }
+  | {
+      kind: "original-pilot";
+      note: string;
     }
   | {
       kind: "fixture";

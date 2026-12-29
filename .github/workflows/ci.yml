@@ -38,6 +38,16 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Fragment corpora match the registry they were baked from
+        # The bake runs off CI, on a maintainer's machine with their own key,
+        # and commits its output — the same arrangement catalogue:build and
+        # motifs:build use, and why no job here needs a secret. This is what
+        # makes that trustworthy. Without it, editing a tale type's beats leaves
+        # every other check green while the committed paragraphs describe the
+        # old ones: slot ids are positional, so coverage still lines up and
+        # nothing reads as dead. See docs/procedural-assembly-design.md.
+        run: npm run fragments:fingerprint
+
       - name: Fragment corpora pass the oatmeal gate
         # Improv's `audit`, promoted from a debugging aid to a build gate. A
         # hand-written corpus is read as it is written, so a dead or dominant
@@ -46,6 +56,14 @@ jobs:
         # fragments, unresolved placeholders, and tellings that are
         # quantitatively near-identical. See docs/procedural-assembly-design.md.
         run: npm run fragments:audit
+
+      - name: The corpus registry matches data/fragments
+        # `lib/corpus-registry.ts` is generated, and the app imports every
+        # corpus through it. A corpus added to `data/fragments` without
+        # regenerating it is simply invisible to the app — the tale stays
+        # "not written yet" with no other symptom, in a build where every
+        # other check is green. See scripts/build-corpus-registry.ts.
+        run: npm run corpus-registry:check
 
       - name: Generated files are in sync
         # The catalogue and motif tables are generated from the knowledge base
@@ -65,8 +83,11 @@ jobs:
         run: npm run build
 
       - name: End-to-end tests
-        # No API key needed: MOCK_TALE=1 is set by playwright.config.ts, and the
-        # browser is cached by setup-node's npm cache via the Playwright deps.
+        # Runs against the static export in `out/`, served by
+        # scripts/serve-export.ts — the artifact that actually gets deployed,
+        # not a Next server. No API key and no mock: stories are assembled in
+        # the browser from the committed corpora, so the suite is deterministic
+        # by construction.
         run: |
           npx playwright install --with-deps chromium webkit
           npm run test:e2e

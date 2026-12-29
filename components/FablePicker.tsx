@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { FABLES, PRESENT_TRADITIONS, type FableTradition } from "@/lib/fables";
 import { FABLE_LENGTHS } from "@/lib/length";
+import ReadyBadge, { isReady, readyFirst } from "@/components/ReadyBadge";
 
 /**
  * The fable half of the first screen.
@@ -25,14 +26,34 @@ export default function FablePicker({
 
   const shown = useMemo(
     () =>
-      tradition === "All"
-        ? FABLES
-        : FABLES.filter((f) => f.tradition === tradition),
+      readyFirst(
+        tradition === "All"
+          ? FABLES
+          : FABLES.filter((f) => f.tradition === tradition),
+        (f) => f.id,
+      ),
     [tradition],
   );
 
+  /**
+   * "Surprise me" only ever lands on a tale that can be told.
+   *
+   * This is the one place where marking is not enough. A badge lets a parent
+   * make an informed choice; a random pick makes the choice for them, so
+   * handing back an unbaked tale would be the app choosing a dead end on their
+   * behalf. Falls back to the unfiltered ready set if the current tradition has
+   * nothing baked, and only then to the whole list — a surprise that fails is
+   * still better than a button that does nothing, and the badge on the
+   * resulting form tells the truth either way.
+   */
   function surpriseMe() {
-    const pool = shown.length ? shown : FABLES;
+    const readyInView = shown.filter((f) => isReady(f.id));
+    const readyAnywhere = FABLES.filter((f) => isReady(f.id));
+    const pool = readyInView.length
+      ? readyInView
+      : readyAnywhere.length
+        ? readyAnywhere
+        : FABLES;
     onSelect(pool[Math.floor(Math.random() * pool.length)].id);
   }
 
@@ -77,8 +98,11 @@ export default function FablePicker({
               onClick={() => onSelect(fable.id)}
               className="group flex h-full w-full flex-col rounded-2xl border border-white/10 bg-surface/70 p-5 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-amber/50 hover:bg-surface-2/80 focus-visible:border-amber/60"
             >
-              <span className="mb-3 text-4xl" aria-hidden="true">
-                {fable.emoji}
+              <span className="mb-3 flex items-start justify-between gap-2">
+                <span className="text-4xl" aria-hidden="true">
+                  {fable.emoji}
+                </span>
+                <ReadyBadge sourceId={fable.id} />
               </span>
               <span className="font-serif text-xl text-starlight">
                 {fable.title}

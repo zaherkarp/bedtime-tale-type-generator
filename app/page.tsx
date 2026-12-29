@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import TaleTypePicker from "@/components/TaleTypePicker";
 import FablePicker from "@/components/FablePicker";
+import WoodlandAdventurePicker from "@/components/WoodlandAdventurePicker";
 import StoryForm from "@/components/StoryForm";
 import StoryView, { type StoryStatus } from "@/components/StoryView";
-import PasscodePrompt from "@/components/PasscodePrompt";
 import type { StorySource, TaleRequest } from "@/lib/schema";
 import { sourceIdOf } from "@/lib/schema";
 import { getFable, FABLE_IDS } from "@/lib/fables";
+import { getWoodlandAdventure, WOODLAND_ADVENTURE_IDS } from "@/lib/woodland-adventures";
 import { getAtuEntry, ATU_TYPE_IDS } from "@/lib/atu-index";
 import { parseStory } from "@/lib/story";
 import { saveTale } from "@/lib/library";
@@ -17,12 +18,12 @@ import {
   streamTale,
   ERROR_MESSAGES,
   type TaleErrorCode,
-} from "@/lib/stream-client";
+} from "@/lib/tale-stream";
 
 type Step = "pick" | "form" | "story";
 
-/** The two doors on the first screen. */
-type Family = "folktale" | "fable";
+/** One door per source family. */
+type Family = "folktale" | "fable" | "woodland-adventure";
 
 export default function Home() {
   const [step, setStep] = useState<Step>("pick");
@@ -33,11 +34,24 @@ export default function Home() {
   const [raw, setRaw] = useState("");
   const [status, setStatus] = useState<StoryStatus>("streaming");
   const [errorCode, setErrorCode] = useState<TaleErrorCode | null>(null);
+  /**
+   * True when the corpus that answered is not the requested age band and
+   * length. Said out loud rather than hidden: the tale is right, its size is
+   * not. See `lib/corpus-store.ts`.
+   */
+  const [inexact, setInexact] = useState<{ ageBand: string; length: string } | null>(
+    null,
+  );
   const [saved, setSaved] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
-  /** The request held back when the storyteller turned out to be locked. */
-  const pendingRef = useRef<TaleRequest | null>(null);
+  /**
+   * Bumped on every telling, so an identical request told twice is a different
+   * story. Assembly is deterministic in its seed, and the seed is a hash of the
+   * request, so without this "another one, please" would hand back the same
+   * tale. See `lib/tell.ts`.
+   */
+  const nonceRef = useRef(0);
 
   // Deep-link support: /?type=<id> preselects a tale type and jumps to the form,
   // so the "Browse all tale types" catalogue can hand off to the generator.
@@ -47,6 +61,7 @@ export default function Home() {
     const params = new URLSearchParams(window.location.search);
     const type = params.get("type");
     const fable = params.get("fable");
+    const adventure = params.get("adventure");
     /* eslint-disable react-hooks/set-state-in-effect */
     if (type && ATU_TYPE_IDS.includes(type)) {
       setSource({ kind: "atu", id: type });
@@ -54,6 +69,10 @@ export default function Home() {
     } else if (fable && FABLE_IDS.includes(fable)) {
       setFamily("fable");
       setSource({ kind: "fable", id: fable });
+      setStep("form");
+    } else if (adventure && WOODLAND_ADVENTURE_IDS.includes(adventure)) {
+      setFamily("woodland-adventure");
+      setSource({ kind: "woodland-adventure", id: adventure });
       setStep("form");
     }
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -65,12 +84,14 @@ export default function Home() {
     abortRef.current = controller;
 
     setRequest(req);
-    pendingRef.current = req;
     setRaw("");
     setStatus("streaming");
     setErrorCode(null);
+    setInexact(null);
     setSaved(false);
     setStep("story");
+
+    nonceRef.current += 1;
 
     void streamTale(
       req,
@@ -81,8 +102,10 @@ export default function Home() {
           setErrorCode(code);
           setStatus("error");
         },
+        onInexact: (served) => setInexact(served),
       },
       controller.signal,
+      { nonce: String(nonceRef.current) },
     );
   }
 
@@ -101,7 +124,9 @@ export default function Home() {
     const typeLabel =
       (request.kind === "fable"
         ? getFable(request.fableId)?.title
-        : getAtuEntry(request.taleTypeId)?.title) ?? "Bedtime tale";
+        : request.kind === "woodland-adventure"
+          ? getWoodlandAdventure(request.adventureId)?.title
+          : getAtuEntry(request.taleTypeId)?.title) ?? "Bedtime tale";
     const finalTitle = title || `${request.heroName}'s ${typeLabel}`;
     saveTale({
       taleTypeId: sourceId,
@@ -147,14 +172,13 @@ export default function Home() {
         {step === "pick" && (
           <>
             {/*
-              The two doors. Both lead to the same form and the same wind-down;
-              they differ only in which catalogue you choose from, which is the
-              whole architectural claim of the fable family.
+              One door per family, all leading to the same form and the same wind-down;
+              each uses its own distinct source catalogue.
             */}
             <div
               role="group"
               aria-label="What kind of story tonight?"
-              className="mx-auto mb-8 flex max-w-md gap-2 rounded-2xl border border-white/10 bg-surface/50 p-1.5"
+              className="mx-auto mb-8 grid max-w-xl grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-surface/50 p-1.5"
             >
               <FamilyTab
                 active={family === "folktale"}
@@ -170,6 +194,13 @@ export default function Home() {
               >
                 Fable &amp; wisdom tale
               </FamilyTab>
+              <FamilyTab
+                active={family === "woodland-adventure"}
+                testId="family-woodland-adventure"
+                onClick={() => setFamily("woodland-adventure")}
+              >
+                Woodland adventures
+              </FamilyTab>
             </div>
 
             {family === "folktale" ? (
@@ -179,10 +210,17 @@ export default function Home() {
                   setStep("form");
                 }}
               />
-            ) : (
+            ) : family === "fable" ? (
               <FablePicker
                 onSelect={(id) => {
                   setSource({ kind: "fable", id });
+                  setStep("form");
+                }}
+              />
+            ) : (
+              <WoodlandAdventurePicker
+                onSelect={(id) => {
+                  setSource({ kind: "woodland-adventure", id });
                   setStep("form");
                 }}
               />
@@ -198,24 +236,16 @@ export default function Home() {
           />
         )}
 
-        {/*
-          A locked storyteller is not an error to apologise for — it is a door.
-          Show the door, and pick the story back up the moment it opens.
-        */}
-        {step === "story" && errorCode === "locked" && (
-          <PasscodePrompt
-            onUnlocked={() => {
-              const req = pendingRef.current;
-              if (req) generate(req);
-            }}
-          />
-        )}
-
-        {step === "story" && errorCode !== "locked" && (
+        {step === "story" && (
           <StoryView
             raw={raw}
             status={status}
             errorMessage={errorCode ? ERROR_MESSAGES[errorCode] : undefined}
+            notice={
+              inexact
+                ? `This tale's storybook is written for ages ${inexact.ageBand} at ${inexact.length} length, so tonight's telling is that size.`
+                : undefined
+            }
             saved={saved}
             onSave={handleSave}
             onRegenerate={() => request && generate(request)}
@@ -257,7 +287,7 @@ function FamilyTab({
       data-testid={testId}
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-11 flex-1 rounded-xl px-4 py-2 text-sm font-medium transition ${
+      className={`min-h-11 rounded-xl px-2 py-2 text-xs font-medium transition sm:px-4 sm:text-sm ${
         active
           ? "bg-surface-2 text-starlight"
           : "text-muted hover:text-starlight"

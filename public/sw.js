@@ -8,12 +8,12 @@
  *
  * Three rules, in priority order:
  *
- * 1. **`/api/*` is never touched.** `/api/tale` is a long-lived NDJSON stream
- *    read chunk by chunk; putting a service worker in front of it risks
- *    buffering the body and turning a story that arrives word by word into one
- *    that arrives all at once, several seconds late. Falling through to the
- *    network also means a request can never be answered from a stale cache,
- *    which for a generated story would be nonsense.
+ * 1. **Corpus chunks are cache-first, like any other build asset.** Stories
+ *    are assembled in the browser from `data/fragments`, which the bundler
+ *    emits as content-hashed chunks under `/_next/static`, so rule 3 already
+ *    covers them. This is what makes a tale tellable offline at all, and it is
+ *    new: there used to be an API here, and the rule in this slot was to keep
+ *    the worker's hands off its stream.
  * 2. **Navigations are network-first.** A story app that silently serves
  *    yesterday's build is worse than one that takes a moment. The cache is the
  *    fallback, not the default.
@@ -21,12 +21,24 @@
  *    content-hashed, so a hit is always correct and a miss is always a new URL.
  */
 
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL_CACHE = `btg-shell-${VERSION}`;
 const ASSET_CACHE = `btg-assets-${VERSION}`;
 
-/** Routes worth having offline. `/library` is the one that really matters. */
-const SHELL_ROUTES = ["/", "/library", "/browse", "/credits"];
+/**
+ * Routes worth having offline. `/library/` is the one that really matters.
+ *
+ * The trailing slashes are load-bearing. `next.config.ts` sets
+ * `trailingSlash: true`, so a static host answers `/library` with a 308 to
+ * `/library/`. Caching that redirect and later replaying it for a navigation
+ * is rejected outright by WebKit ("Response served by service worker has
+ * redirections"), which means an offline reopen on an iPhone — the exact case
+ * this worker exists for — fails. Cache the documents, not the redirects.
+ */
+const SHELL_ROUTES = ["/", "/library/", "/browse/", "/credits/"];
+
+/** The route whose shell must be present for a saved tale to be readable. */
+const LIBRARY_ROUTE = "/library/";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -56,8 +68,8 @@ self.addEventListener("install", (event) => {
       }
       // Never activate a replacement that cannot hydrate the saved library.
       // Less essential routes may be temporarily absent during deployment.
-      await cacheRoute("/library");
-      await Promise.all(SHELL_ROUTES.filter((route) => route !== "/library")
+      await cacheRoute(LIBRARY_ROUTE);
+      await Promise.all(SHELL_ROUTES.filter((route) => route !== LIBRARY_ROUTE)
         .map((route) => cacheRoute(route).catch(() => {})));
     })(),
   );
@@ -90,9 +102,6 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
-  // Rule 1: the streaming endpoint is none of our business.
-  if (url.pathname.startsWith("/api/")) return;
 
   // Rule 3: hashed build output.
   if (url.pathname.startsWith("/_next/static/")) {
@@ -131,8 +140,16 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         } catch {
+          // Try the request, then its trailing-slash form (a navigation typed
+          // or linked without one would otherwise miss a cache keyed with it),
+          // then the library shell as a last resort.
+          const withSlash = url.pathname.endsWith("/")
+            ? null
+            : `${url.pathname}/${url.search}`;
           const cached =
-            (await caches.match(request)) ?? (await caches.match("/library"));
+            (await caches.match(request)) ??
+            (withSlash ? await caches.match(withSlash) : undefined) ??
+            (await caches.match(LIBRARY_ROUTE));
           if (cached) return cached;
           throw new Error("offline and nothing cached");
         }
