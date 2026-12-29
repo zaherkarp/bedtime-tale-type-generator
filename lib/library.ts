@@ -1,7 +1,7 @@
 import type { AgeBand, TaleLength } from "./tale-types";
 
 const LIBRARY_KEY = "btg:library:v1";
-const MAX_TALES = 50;
+export const MAX_TALES = 200;
 
 export interface SavedTale {
   id: string;
@@ -108,7 +108,7 @@ export function importTalePack(raw: string): TaleImportResult {
   const pack = parsed as { format?: unknown; tales?: unknown } | null;
   if (!pack || pack.format !== TALE_PACK_FORMAT || !Array.isArray(pack.tales) ||
       pack.tales.length === 0 || pack.tales.length > MAX_TALES || !pack.tales.every(isImportTale))
-    return { ok: false, reason: "Choose a valid Tales story pack containing 1–50 stories." };
+    return { ok: false, reason: `Choose a valid Tales story pack containing 1–${MAX_TALES} stories.` };
 
   try {
     const storage = typeof window === "undefined" ? null : window.localStorage;
