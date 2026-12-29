@@ -63,8 +63,9 @@ export default function RootLayout({
       <body className="min-h-full">
         <Starfield />
         <ReadingPrefsBoot />
-        {children}
+        {/* The update notice stays in document flow, above the reading controls. */}
         <ServiceWorker />
+        {children}
         {/*
           GoatCounter page views, on the owner's site-wide `zaher-karp` code.
           GoatCounter keys a page on its path alone, so without the host prefix

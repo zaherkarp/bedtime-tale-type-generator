@@ -72,6 +72,15 @@ body {
   }
 }
 
+/* An update may be offered while someone is reading. Keep it in normal flow
+ * instead of covering the controls at the bottom of the viewport. Respect
+ * the physical screen edges on notched phones, including landscape. */
+.update-notice {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
 /* --- Starfield ------------------------------------------------------------ */
 .starfield {
   position: fixed;

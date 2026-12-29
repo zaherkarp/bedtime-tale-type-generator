@@ -5,14 +5,25 @@ import { createServer, request as proxyRequest } from "node:http";
 // https://github.com/microsoft/playwright/issues/42775
 // Stop an isolated forwarding origin instead. This tests a real network outage
 // without stopping shared app servers or faking the worker's cache responses.
-const test = base.extend<{ offlineOrigin: { url: string; stop: () => Promise<void> } }>({
+const test = base.extend<{ offlineOrigin: { url: string; stop: () => Promise<void>; stageUpdate: () => void } }>({
   offlineOrigin: async ({ baseURL }, provide) => {
+    let stagedUpdate = false;
     const server = createServer((incoming, outgoing) => {
       const target = new URL(incoming.url ?? "/", baseURL);
       const upstream = proxyRequest(target, {
         method: incoming.method,
         headers: { ...incoming.headers, host: target.host },
       }, (response) => {
+        if (stagedUpdate && target.pathname === "/sw.js" && response.statusCode === 200) {
+          const chunks: Buffer[] = [];
+          response.on("data", (chunk: Buffer) => chunks.push(chunk));
+          response.on("end", () => {
+            const body = Buffer.concat(chunks).toString("utf8") + "\n// synthetic update fixture\n";
+            outgoing.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
+            outgoing.end(body);
+          });
+          return;
+        }
         outgoing.writeHead(response.statusCode ?? 502, response.headers);
         response.pipe(outgoing);
       });
@@ -28,7 +39,7 @@ const test = base.extend<{ offlineOrigin: { url: string; stop: () => Promise<voi
       server.closeAllConnections();
       await closed;
     };
-    try { await provide({ url: `http://127.0.0.1:${address.port}`, stop }); }
+    try { await provide({ url: `http://127.0.0.1:${address.port}`, stop, stageUpdate: () => { stagedUpdate = true; } }); }
     finally { await stop(); }
   },
 });
@@ -154,4 +165,77 @@ test.describe("long story geometry", () => {
     ).toBeGreaterThan(1300);
     await noOverflow(page);
   });
+});
+
+// An actual installed replacement must not intercept ordinary reading taps.
+// Freshly generated Woodland and its saved copy must both remain readable;
+// reopening the exact saved text after explicit activation is separate proof.
+test("a waiting update never covers generated or saved Woodland reading", async ({ page, offlineOrigin }) => {
+  test.setTimeout(60_000);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      configurable: true, value: class { constructor(readonly text: string) {} },
+    });
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true, value: { speak: () => {}, cancel: () => {} },
+    });
+  });
+  await page.goto(offlineOrigin.url);
+  await page.getByTestId("family-woodland-adventure").click();
+  await page.getByTestId("adventure-woodland-lantern-ferry").click();
+  await page.getByTestId("hero-name").fill("Nim");
+  await page.getByTestId("generate-button").click();
+  await expect(page.getByTestId("story-body")).toContainText("Goodnight, Nim.", { timeout: 20_000 });
+  await expect(page.getByTestId("save-button")).toBeVisible();
+  const title = await page.getByTestId("story-title").innerText();
+  const body = await page.getByTestId("story-body").innerText();
+  expect(title).toBe("Nim and the lantern at the ferry");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  const reload = page.getByRole("button", { name: "Reload to update" });
+  const read = page.getByRole("button", { name: "Read aloud", exact: true });
+  const notice = page.getByRole("status").filter({ hasText: "A new version is ready." });
+  async function tapReading() {
+    await read.click();
+    await page.getByRole("button", { name: "Stop reading", exact: true }).click();
+    await expect(read).toBeVisible();
+    await noOverflow(page);
+  }
+  // The absent-banner control must already work before introducing a real update.
+  await expect(reload).toHaveCount(0);
+  await tapReading();
+  offlineOrigin.stageUpdate();
+  await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) throw new Error("worker registration missing");
+    await registration.update();
+  });
+  await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting)).toBe(true);
+  await expect(notice).toBeVisible();
+  await expect(reload).toBeVisible();
+  // This assertion fails with the previous fixed-position banner. Avoid a
+  // force click: hit-testing must also allow ordinary reading interactions.
+  expect(await reload.evaluate((button) => {
+    for (let el: Element | null = button; el; el = el.parentElement) {
+      if (["fixed", "sticky", "absolute"].includes(getComputedStyle(el).position)) return false;
+    }
+    return true;
+  })).toBe(true);
+  await tapReading();
+  await expect(page.getByTestId("story-body")).toHaveText(body, { useInnerText: true });
+  await page.getByTestId("save-button").click();
+  await expect(page.getByTestId("save-button")).toHaveText(/saved/i);
+  await page.getByTestId("library-link").click();
+  await page.getByRole("listitem").filter({ hasText: title }).getByRole("button", { name: "Read", exact: true }).click();
+  await expect(page.getByTestId("story-body")).toHaveText(body, { useInnerText: true });
+  await expect(notice).toBeVisible();
+  await expect(reload).toBeVisible();
+  await tapReading();
+  const reloaded = page.waitForEvent("load");
+  await reload.click();
+  await reloaded;
+  await expect(reload).toHaveCount(0);
+  await page.getByRole("listitem").filter({ hasText: title }).getByRole("button", { name: "Read", exact: true }).click();
+  await expect(page.getByTestId("story-body")).toHaveText(body, { useInnerText: true });
+  await noOverflow(page);
 });

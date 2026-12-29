@@ -12,6 +12,7 @@ export interface SpeakOptions {
   /** 0.1–10; we default slow for a soothing bedtime pace. */
   rate?: number;
   onEnd?: () => void;
+  onError?: () => void;
 }
 
 /**
@@ -20,7 +21,7 @@ export interface SpeakOptions {
  */
 export function speak(
   text: string,
-  { rate = 0.9, onEnd }: SpeakOptions = {},
+  { rate = 0.9, onEnd, onError }: SpeakOptions = {},
 ): SpeechSynthesisUtterance | null {
   if (!isSpeechSupported()) return null;
   window.speechSynthesis.cancel();
@@ -28,6 +29,7 @@ export function speak(
   utterance.rate = rate;
   utterance.pitch = 1;
   if (onEnd) utterance.onend = onEnd;
+  if (onError) utterance.onerror = onError;
   window.speechSynthesis.speak(utterance);
   return utterance;
 }
