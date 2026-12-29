@@ -9,7 +9,7 @@ import ReadingControls, {
   useWakeLock,
 } from "@/components/ReadingControls";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/ui";
-import { loadLibrary, deleteTale, importTalePack, MAX_TALE_PACK_BYTES, type SavedTale } from "@/lib/library";
+import { loadLibrary, deleteTale, importTalePack, MAX_TALE_PACK_BYTES, MAX_TALES, type SavedTale } from "@/lib/library";
 import { parseStory } from "@/lib/story";
 import { isSpeechSupported } from "@/lib/speech";
 import { useNarration } from "@/components/useNarration";
@@ -92,7 +92,7 @@ export default function LibraryPage() {
           <div className="no-print mb-6 rounded-xl border border-white/10 bg-surface/40 p-4">
             <label htmlFor="tale-pack" className="block font-medium text-starlight">Import stories</label>
             <p id="tale-pack-help" className="mb-3 mt-1 text-sm text-muted">
-              Choose a Tales JSON file you trust. Stories stay on this device; existing stories are kept.
+              Choose a Tales JSON file you trust. Stories stay on this device; existing stories are kept. Your library can hold up to {MAX_TALES} stories.
             </p>
             <input
               id="tale-pack"

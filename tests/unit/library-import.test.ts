@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { importTalePack, loadLibrary, saveTale, TALE_PACK_FORMAT, MAX_TALE_PACK_BYTES } from "@/lib/library";
+import { importTalePack, loadLibrary, saveTale, TALE_PACK_FORMAT, MAX_TALE_PACK_BYTES, MAX_TALES } from "@/lib/library";
 
 const key = "btg:library:v1";
 const tale = {
@@ -36,6 +36,20 @@ describe("device-local tale pack", () => {
     expect(data.get(key)).toBe(before);
   });
 
+  it("imports 100 new tales alongside a full legacy library; later saves retain them", () => {
+    for (let i = 0; i < 50; i++) saveTale({ ...tale, text: "Legacy " + i });
+    const legacy = loadLibrary();
+    const hundred = Array.from({length:100}, (_, i) => ({ ...tale, title: "Night " + i, text: "# Night " + i + "\n\nExact story.\n" }));
+    expect(importTalePack(pack(hundred))).toMatchObject({ok:true,added:100,skipped:0});
+    expect(loadLibrary().slice(0,100).map(t=>t.text)).toEqual(hundred.map(t=>t.text));
+    expect(loadLibrary().slice(100)).toEqual(legacy);
+    expect(importTalePack(pack(hundred))).toMatchObject({ok:true,added:0,skipped:100});
+    saveTale({...tale,text:"Newly generated after bulk import"});
+    expect(loadLibrary()).toHaveLength(151);
+    expect(loadLibrary().slice(101)).toEqual(legacy);
+    expect(loadLibrary().slice(1,101).map(t=>t.text)).toEqual(hundred.map(t=>t.text));
+  });
+
   it("deduplicates within a file and against the existing library", () => {
     saveTale(tale);
     const second = {...tale, text:"Second."};
@@ -44,18 +58,18 @@ describe("device-local tale pack", () => {
   });
 
   it("rejects a batch that would evict saved stories", () => {
-    for (let i = 0; i < 49; i++) saveTale({...tale, text:"Old " + i});
+    for (let i = 0; i < MAX_TALES - 1; i++) saveTale({...tale, text:"Old " + i});
     const before = data.get(key);
     expect(importTalePack(pack([tale, {...tale,text:"Second."}]))).toMatchObject({ok:false});
     expect(data.get(key)).toBe(before);
     expect(importTalePack(pack([tale]))).toMatchObject({ok:true,added:1});
-    expect(loadLibrary()).toHaveLength(50);
+    expect(loadLibrary()).toHaveLength(MAX_TALES);
   });
 
   it.each(["{", "[]", "{}",
     pack([]), pack([tale, null]), pack([{...tale,ageBand:"bad"}]),
     pack([{...tale,title:""}]), pack([{...tale,text:" ".repeat(20)}]),
-    pack(Array.from({length:51},()=>tale)),
+    pack(Array.from({length: MAX_TALES + 1},()=>tale)),
     "x".repeat(MAX_TALE_PACK_BYTES + 1)])("rejects invalid input without a write (%#)", raw => {
     saveTale(tale);
     const before = data.get(key);
