@@ -19,34 +19,59 @@ export default function ServiceWorker() {
     }
     // Registering during load competes with the first paint and, more to the
     // point, with the first story request.
+    const container = navigator.serviceWorker;
     let registration: ServiceWorkerRegistration | undefined;
+    let disposed = false;
+    let observed = new Set<ServiceWorker>();
+
+    const refreshWaiting = () => {
+      if (disposed || !registration) return;
+      const nextObserved = new Set<ServiceWorker>();
+      if (registration.installing) nextObserved.add(registration.installing);
+      if (registration.waiting) nextObserved.add(registration.waiting);
+      for (const worker of observed) {
+        if (!nextObserved.has(worker)) worker.removeEventListener("statechange", refreshWaiting);
+      }
+      for (const worker of nextObserved) {
+        if (!observed.has(worker)) worker.addEventListener("statechange", refreshWaiting);
+      }
+      observed = nextObserved;
+
+      const candidate = registration.waiting;
+      const active = registration.active;
+      const controller = container.controller;
+      // A first install can briefly enter waiting, or its installed event can
+      // arrive after it has become this page's controller. Only offer a real
+      // waiting replacement for a different active, controlled worker. Also
+      // clear the notice when another tab activates or supersedes it.
+      setWaiting(candidate && candidate.state === "installed" && active && controller &&
+        candidate !== active && candidate !== controller ? candidate : null);
+    };
 
     const register = async () => {
       try {
-        registration = await navigator.serviceWorker.register("/sw.js", {
-          scope: "/",
-        });
-        if (registration.waiting) setWaiting(registration.waiting);
-        registration.addEventListener("updatefound", () => {
-          const installing = registration?.installing;
-          if (!installing) return;
-          installing.addEventListener("statechange", () => {
-            // `controller` is null on the very first install; that is not an
-            // update, it is this page becoming offline-capable for the first
-            // time, and there is nothing to tell anyone about.
-            if (installing.state === "installed" && navigator.serviceWorker.controller) {
-              setWaiting(installing);
-            }
-          });
-        });
+        const result = await container.register("/sw.js", { scope: "/" });
+        if (disposed) return;
+        registration = result;
+        registration.addEventListener("updatefound", refreshWaiting);
+        container.addEventListener("controllerchange", refreshWaiting);
+        refreshWaiting();
       } catch {
         // No service worker (private mode, insecure origin, unsupported).
         // Everything still works; it just will not work offline.
       }
     };
+    const onLoad = () => void register();
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
 
-    if (document.readyState === "complete") void register();
-    else window.addEventListener("load", () => void register(), { once: true });
+    return () => {
+      disposed = true;
+      window.removeEventListener("load", onLoad);
+      registration?.removeEventListener("updatefound", refreshWaiting);
+      container.removeEventListener("controllerchange", refreshWaiting);
+      for (const worker of observed) worker.removeEventListener("statechange", refreshWaiting);
+    };
   }, []);
 
   if (!waiting) return null;
