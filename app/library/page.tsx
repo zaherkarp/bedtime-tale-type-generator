@@ -88,6 +88,10 @@ export default function LibraryPage() {
 
       <main className="flex-1">
         <h1 className="mb-6 font-serif text-3xl text-starlight">My Library</h1>
+        <Link href="/collection/" className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-surface/50 px-4 py-3 text-starlight hover:bg-surface-2">
+          <span><span className="block font-serif text-lg">Ready-to-read stories</span><span className="block text-sm text-muted">Explore the 110 tales available on this site.</span></span>
+          <span aria-hidden className="text-lavender">›</span>
+        </Link>
         {mounted && (
           <div className="no-print mb-6 rounded-xl border border-white/10 bg-surface/40 p-4">
             <label htmlFor="tale-pack" className="block font-medium text-starlight">Import stories</label>
