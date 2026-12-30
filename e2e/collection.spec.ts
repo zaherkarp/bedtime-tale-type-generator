@@ -29,3 +29,16 @@ test("all 110 published stories can be opened without importing; saved library i
   await page.getByRole("link",{name:/ready-to-read stories/i}).click();
   await expect(page.getByTestId(/^collection-read-/)).toHaveCount(110);
 });
+
+
+test("opening a story far down the collection starts at its title", async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/collection/");
+  const lastStory = page.getByTestId(/^collection-read-/).last();
+  await lastStory.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+  await lastStory.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
+  await expect(page.getByTestId("story-title")).toBeInViewport();
+  await expect(page.getByRole("button",{name:/Back to stories/})).toBeInViewport();
+});

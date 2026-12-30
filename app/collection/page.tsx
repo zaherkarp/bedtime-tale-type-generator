@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import StoryArticle from "@/components/StoryArticle";
 import ReadingControls, { useReadingPrefs, useWakeLock } from "@/components/ReadingControls";
@@ -58,6 +58,12 @@ function CollectionReader({ tale, onBack }: { tale: ReadyStory; onBack: () => vo
   const { title, body } = parseStory(tale.text);
   const [saveStatus, setSaveStatus] = useState("");
   useWakeLock(speaking);
+
+  // The list and reader share a route. Reset after the reader mounts, before
+  // paint, so selecting a late story never starts near its end.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tale.id]);
 
   function save() {
     // Use the safe, deduplicating importer for one explicitly selected tale.
