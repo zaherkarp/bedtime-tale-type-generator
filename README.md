@@ -485,3 +485,7 @@ knowledge base's license-filtered export, and never touches the hand-authored
 the academic summaries, and the knowledge base does not model them. Without an
 export present the script is a no-op, so `npm run build` never depends on
 Postgres.
+
+### Ready-to-read collection
+
+The static `/collection/` route contains 110 synthetic no-key test tellings (10 initial and 100 batch-generated), organized into six story-type groups. The story text is unchanged from those generated outputs; titles or heroes may repeat across distinct versions. They are a public collection, not user-supplied personal data or automatically saved stories. Reading does not change the local library. An explicit Save to My Library uses the same capacity-safe and duplicate-aware importer. The collection includes original Woodland Adventures (not Redwall characters or text), Cinderella variants, Gingerbread Man variants, and Lion and the Mouse variants.

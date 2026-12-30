@@ -171,6 +171,10 @@ export default function Home() {
       <main className="flex-1">
         {step === "pick" && (
           <>
+            <Link href="/collection/" className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-surface/50 px-4 py-3 text-starlight hover:bg-surface-2">
+              <span><span className="block font-serif text-lg">Ready-to-read stories</span><span className="block text-sm text-muted">Browse 110 tales without generating one.</span></span>
+              <span aria-hidden className="text-lavender">›</span>
+            </Link>
             {/*
               One door per family, all leading to the same form and the same wind-down;
               each uses its own distinct source catalogue.
