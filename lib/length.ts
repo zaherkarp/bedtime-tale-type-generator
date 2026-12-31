@@ -6,7 +6,7 @@ import type { TaleLength } from "./tale-types";
  * The same three buttons mean different things on either side of the app, and
  * that is deliberate — see FABLE_LENGTHS below.
  */
-export type StoryFamily = "folktale" | "fable" | "woodland-adventure";
+export type StoryFamily = "folktale" | "fable" | "woodland-adventure" | "arc";
 
 export interface LengthConfig {
   id: TaleLength;
@@ -109,6 +109,17 @@ export const WOODLAND_LENGTHS: Record<TaleLength, LengthConfig> = {
   long: { ...LENGTHS.long, targetWords: 850, minWords: 760, maxWords: 950 },
 };
 
+/**
+ * Arc stories, whichever catalogue the tale came from. Eight steps need the
+ * same room in a fable as in a folktale, so the arc has one table of its own.
+ * Only medium is written; the others are budgets for future prose.
+ */
+export const ARC_LENGTHS: Record<TaleLength, LengthConfig> = {
+  short: { ...LENGTHS.short, targetWords: 450, minWords: 380, maxWords: 560, readAloud: "~4 min" },
+  medium: { ...LENGTHS.medium, targetWords: 750, minWords: 580, maxWords: 1000, readAloud: "~6 min" },
+  long: { ...LENGTHS.long, targetWords: 1200, minWords: 1000, maxWords: 1400, readAloud: "~10 min" },
+};
+
 export const LENGTH_ORDER: readonly TaleLength[] = ["short", "medium", "long"];
 
 /**
@@ -124,5 +135,5 @@ export function getLength(
 
 /** The length table for a family, for the form's three buttons. */
 export function lengthsFor(family: StoryFamily): Record<TaleLength, LengthConfig> {
-  return family === "woodland-adventure" ? WOODLAND_LENGTHS : family === "fable" ? FABLE_LENGTHS : LENGTHS;
+  return family === "arc" ? ARC_LENGTHS : family === "woodland-adventure" ? WOODLAND_LENGTHS : family === "fable" ? FABLE_LENGTHS : LENGTHS;
 }

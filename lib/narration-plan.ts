@@ -44,10 +44,11 @@ import { getLength, type StoryFamily } from "./length.ts";
 import type { AgeBand, TaleLength, TaleType } from "./tale-types.ts";
 import type { Fable } from "./fables.ts";
 import type { WoodlandAdventure } from "./woodland-adventures.ts";
+import { ARC_STEPS, type StoryArc } from "./story-arcs.ts";
 import { shuffled, type Rng } from "./seed.ts";
 import type { SettingId } from "./settings.ts";
 
-export type SlotKind = "opener" | "place" | "spine" | "expansion" | "coda";
+export type SlotKind = "opener" | "place" | "spine" | "expansion" | "coda" | "arc";
 
 export interface Slot {
   /** Stable across tellings and across rebakes: the key a fragment file uses. */
@@ -93,6 +94,8 @@ export interface NarrationPlan {
    */
   modelTags: readonly Tag[];
   slots: readonly Slot[];
+  /** Set for arc plans: the complete title, used instead of the "Sleepy" one. */
+  arcTitle?: string;
 }
 
 /**
@@ -103,7 +106,7 @@ export interface NarrationPlan {
  * because a 200-word kernel has to support a bedtime story and the extra length
  * is supposed to come from the surrounding world.
  */
-const EXPANSION_SLOTS: Record<StoryFamily, Record<TaleLength, number>> = {
+const EXPANSION_SLOTS: Record<Exclude<StoryFamily, "arc">, Record<TaleLength, number>> = {
   folktale: { short: 0, medium: 2, long: 4 },
   fable: { short: 2, medium: 4, long: 6 },
   "woodland-adventure": { short: 1, medium: 2, long: 3 },
@@ -336,11 +339,43 @@ export function planWoodlandAdventure(
   });
 }
 
+/**
+ * The plan for an arc story. Nothing is drawn at random here, on purpose: each
+ * step causes the next, so dropping or reordering one breaks the plot. The
+ * seed only decides the wording, in `lib/assemble.ts`.
+ */
+export function planArc(
+  arc: StoryArc,
+  sourceKind: NarrationPlan["sourceKind"],
+  ageBand: AgeBand,
+  length: TaleLength,
+): NarrationPlan {
+  const targetWords = clampWords(
+    Math.round(getLength(length, "arc").targetWords / ARC_STEPS.length),
+  );
+  return {
+    sourceKind,
+    sourceId: arc.sourceId,
+    title: arc.title,
+    arcTitle: arc.title,
+    ageBand,
+    length,
+    modelTags: [["age", ageBand], ["length", length]],
+    slots: ARC_STEPS.map((step) => ({
+      id: `arc:${step}`,
+      kind: "arc" as const,
+      intent: arc.beats[step],
+      tags: [slotTag(`arc:${step}`)],
+      targetWords,
+    })),
+  };
+}
+
 function buildPlan(input: {
   sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   title: string;
-  family: StoryFamily;
+  family: Exclude<StoryFamily, "arc">;
   spine: readonly string[];
   /** `"positional"` for ATU; an ordered list of authored beats for fables. */
   expansions: "positional" | readonly string[];

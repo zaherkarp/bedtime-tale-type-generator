@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-woven-bridge",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "28c4c4b27b4a18d0",
+      "beats": "81db49cec99a76a4",
+      "safety": "ac712303528e8849"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "{{hero}} was a young fox, and the fastest runner in all of Larkfen. That was why {{hero}} got to be the messenger for the Spring Gathering. Half the village lived on the hill side of the brook and half on the orchard side, and {{hero}} ran back and forth with the news. \"You are quick,\" said Elset the hare, who was painting the signs. \"But do you always wait for the end of the message?\" \"Of course I do,\" said {{hero}}, who was already halfway down the path."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "Nobody in Larkfen could catch {{hero}}. The young fox could run from the hill side of the brook to the orchard side before a kettle boiled. So when it was time for the Spring Gathering, {{hero}} was made the messenger. \"Here is what to tell them,\" people would begin. \"Got it!\" {{hero}} would shout, and be gone. Elset the hare shook her long ears. \"One day,\" she said, \"the important bit is going to be at the end.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "The night before the Gathering, it poured. In the morning the brook was roaring, and the stepping stones were gone, deep under brown water. The hill neighbors stood on one bank with their paper flowers. The orchard neighbors stood on the other with their painted pebbles. Nobody could cross. \"We need a bridge,\" said Ruvin the mole, the best builder on the hill. \"And we need it by sunset, or there will be no Gathering this year.\" {{hero}} looked at all the sad faces, and could hardly stand still."
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "Rain drummed all night long. When {{hero}} ran down to the brook in the morning, it wasn't a brook any more. It was a big brown river, and the stepping stones were lost underneath it. On the far side, the orchard neighbors waved sadly. \"We can build a bridge,\" said old Ruvin the mole, scratching his chin. \"If each side builds one half, we might just finish by sunset. But both halves must start in exactly the right place.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "Only the high path was still dry, and it went a very long way round. It was a job for the fastest runner in Larkfen! \"Tell the orchard builders this,\" said Ruvin. \"Start your half at the willow...\" \"Start at the willow! Got it!\" cried {{hero}}. Off {{they}} flew, up the hill and around the spring and down the other side. \"Start at the willow!\" {{hero}} panted to the orchard builders. They picked up their hammers right away. It was {{hero}}'s fastest run ever."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "The message had to go by the high path, all the way around the top of the brook. {{hero}} bounced on {{their}} toes. \"Say this to the orchard builders,\" said Ruvin slowly. \"Begin at the willow...\" But {{hero}} was gone, with {{their}} tail streaming out behind. What a run it was! {{hero}} jumped logs and skidded round corners. \"Begin at the willow!\" {{hero}} told the builders on the orchard side. And soon there was hammering on both banks, and {{hero}} felt like the hero of the day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "All day the two halves grew. In the afternoon they reached the middle of the brook, and everybody stopped hammering. The halves did not meet. They were not even close! One was here, and the other was way over there. There were two willows on the orchard bank. \"You built it in the wrong place!\" shouted the hill side. \"You told us the wrong place!\" the orchard side shouted back. \"Then have your own Gathering!\" And they all threw down their hammers, while {{hero}} looked from one side to the other."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "Plank by plank, the two halves reached out over the water. Then Ruvin squinted. \"Oh dear,\" he said. The orchard half had started at the big willow, and the hill half was pointing at the little one. There was a gap between them as wide as a barn door. \"This is your fault!\" yelled someone on the hill side. \"No, it's yours!\" came the answer over the water. Soon everyone was yelling. Then, one by one, they turned their backs and walked away, and the Gathering was off. {{hero}} stood there with {{their}} ears flat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "\"It's such a pity,\" Ruvin sighed. \"I did say. Start at the willow by the flat stone.\" {{hero}} went hot, and then cold. By the flat stone. That was the end of the message, and {{hero}} had never heard it. {{hero}} hadn't waited. All those cross faces, and all that shouting, and it wasn't the hill side's fault, or the orchard side's. It was one little bit of a sentence, left behind on the path because somebody was in a hurry."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "{{hero}} sat on the bank with {{their}} chin on {{their}} paws. \"The little willow, by the flat stone,\" Ruvin was muttering. \"I'm sure that's what I said.\" By the flat stone? {{hero}} had not heard anything about a flat stone. And then {{they}} knew why. A sick feeling rolled over in {{hero}}'s tummy. The fastest messenger in Larkfen had only carried half of the message. Now there was half a bridge on each side, and nobody was speaking to anybody."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "{{hero}} wanted to run and hide, and could have done it very fast. Instead {{hero}} walked up to Ruvin. \"I didn't listen to the end,\" {{hero}} said. \"It was me.\" Then {{hero}} did something new. {{they}} sat down and waited. Ruvin was quiet for a long time, looking at the water. \"The halves are floating,\" he said at last. \"They're only tied with ropes. If both sides pulled at the very same moment, we could swing them together.\" {{hero}} listened right to the last word."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "\"Ruvin,\" said {{hero}} in a small voice, \"it wasn't them. It was me. I ran off before you finished.\" The old mole blinked. {{hero}} waited for him to be angry, and kept on waiting, and that turned out to be the clever part. \"Hmm,\" said Ruvin, a good while later. \"Those halves are floating on ropes. They could swing, if everybody pulled together. But it must be everybody. And it must be all at once.\" This time {{hero}} said the whole message back to him, twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "Round the high path went {{hero}}, and told the orchard side the truth. Grumbling, they came back to their ropes. The sun was going down. {{hero}} stood on the bank, high and dry, where both sides could see. \"Pull!\" But the brook gave a great shove, and the halves bounced apart. \"It won't work!\" somebody called. {{hero}} shut both eyes and listened. Roar, roar, hush. Roar, roar, hush. The water was taking breaths! \"Wait,\" called {{hero}}. \"Wait for it...\" Hush. \"NOW!\" Everyone pulled. The two halves swung, and bumped, and locked. Clunk!"
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "\"I got it wrong,\" {{hero}} told the orchard neighbors, \"but I know how to put it right.\" So they took up their ropes on one side, and the hill side took up theirs. {{hero}} stood on the dry bank with a red flag. The first pull was too soon, and a rope slipped, and everybody groaned. There was hardly any sun left. {{hero}} wanted to hurry more than anything. {{hero}} didn't. {{they}} listened to the brook. Loud, loud, soft. Loud, loud, soft. {{hero}} waited for the soft, and dropped the flag. \"Pull!\" And with a clunk that shook the willows, there was a bridge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "Ruvin jumped on it with both boots before anyone else was let across, and it held. It wasn't straight. Right in the middle it had a big bend, like an elbow. They had the Gathering by lantern light, with paper flowers and painted pebbles all mixed up together. \"We could make it straight tomorrow,\" said Ruvin. \"No,\" said everybody. So the bend stayed. {{hero}} is still the fastest runner in Larkfen. But now, before setting off, {{hero}} always asks one question. \"Is that the end?\""
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "First the builders tested every plank. Then the two sides walked out to meet each other, a bit shy after all that shouting, and somebody said sorry, and then everybody did. The bridge had a funny crook in the middle. The children called it Fox's Elbow. At the Gathering, Elset gave {{hero}} a new sign that she had painted, and {{hero}} read it, all the way to the bottom. THANK YOU FOR RUNNING, it said. And underneath, in small letters: thank you for stopping."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

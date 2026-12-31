@@ -14,7 +14,7 @@
       "length": "ed7f49478301a279",
       "settings": "7712fb570139a7e5",
       "cast": "811c9dc5212a14eb",
-      "identity": "fe4c9b175cd9a249",
+      "identity": "52e77063478ece71",
       "beats": "a9112a121d463464",
       "expansions": "cfc896a3d9238de9",
       "themes": "77c092382d122222",
@@ -35,15 +35,15 @@
           "fragments": [
             {
               "id": "opener#1",
-              "text": "Snow lay on the roofs of Brindlewick like a thick quilt. Beneath the old hazel tree stood a little pantry with a blue door, where the woodland neighbors kept ingredients to share. {{hero}} liked to help Orvella the hedgehog, the pantry keeper, count jars and straighten labels. This evening the village was coming together for winter soup. Windows glowed along the lane, and the pantry smelled of cedar shelves and dried pears."
+              "text": "Snow lay on the roofs of Brindlewick like a thick quilt. Beneath the old hazel tree stood a little pantry with a blue door, where the woodland neighbors kept ingredients to share. This is the story of {{hero}}, a young red squirrel who helped Orvella the hedgehog, the pantry keeper, count jars and straighten labels. This evening the village was coming together for winter soup. Windows glowed along the lane, and the pantry smelled of cedar shelves and dried pears."
             },
             {
               "id": "opener#2",
-              "text": "At Brindlewick, the snow made every footstep sound like a tiny drum. Today was the winter gathering, when neighbors carried their bowls to the meeting room beside the shared pantry. {{hero}} had an important but comfortable job helping Orvella the hedgehog count what was on the shelves. There were clean wooden spoons, blue cups and a row of labels written in Orvella's careful hand. The day promised a friendly supper."
+              "text": "At Brindlewick, the snow made every footstep sound like a tiny drum. Today was the winter gathering, when neighbors carried their bowls to the meeting room beside the shared pantry. A young red squirrel named {{hero}} had an important but comfortable job helping Orvella the hedgehog count what was on the shelves. There were clean wooden spoons, blue cups and a row of labels written in Orvella's careful hand. The day promised a friendly supper."
             },
             {
               "id": "opener#3",
-              "text": "Little snowflakes collected on Brindlewick's blue pantry door, and the brass handle felt cool. Inside, {{hero}} helped Orvella the hedgehog brush crumbs from a shelf. On the table waited a ledger with neat drawings of vegetables. The pantry held food set aside for everyone to share, and tonight the neighbors would make a winter supper together. The meeting room next door was already warm, with chairs pulled close to the tables."
+              "text": "Little snowflakes collected on Brindlewick's blue pantry door, and the brass handle felt cool. Inside, a young red squirrel called {{hero}} helped Orvella the hedgehog brush crumbs from a shelf. On the table waited a ledger with neat drawings of vegetables. The pantry held food set aside for everyone to share, and tonight the neighbors would make a winter supper together. The meeting room next door was already warm, with chairs pulled close to the tables."
             }
           ]
         }
@@ -95,7 +95,7 @@
             },
             {
               "id": "spine:1#2",
-              "text": "{{hero}} traced a mittened finger down the ledger, and Orvella pointed out the names of two willing neighbors. Together they visited Felwick the dormouse, who looked after the root garden, and Aunt Peren the badger, who helped cook village meals. 'Is there anything you can spare?' asked {{hero}}. They took care to explain that nobody needed to give away food they had planned for their own supper."
+              "text": "{{hero}} traced a mittened paw down the ledger, and Orvella pointed out the names of two willing neighbors. Together they visited Felwick the dormouse, who looked after the root garden, and Aunt Peren the badger, who helped cook village meals. 'Is there anything you can spare?' asked {{hero}}. They took care to explain that nobody needed to give away food they had planned for their own supper."
             },
             {
               "id": "spine:1#3",
@@ -203,7 +203,7 @@
           "fragments": [
             {
               "id": "expansion:herb-garden-memories-an#1",
-              "text": "On warmer days, Brindlewick's herb garden made a little patchwork of green beside the hazel tree. {{hero}} remembered how thyme leaves felt between careful fingers and how the paths smelled after a summer shower. Felwick kept the garden signs low so even the smallest neighbors could read them. Thinking about it now was rather like finding a bit of summer tucked safely into a coat pocket."
+              "text": "On warmer days, Brindlewick's herb garden made a little patchwork of green beside the hazel tree. {{hero}} remembered how thyme leaves felt between careful paws and how the paths smelled after a summer shower. Felwick kept the garden signs low so even the smallest neighbors could read them. Thinking about it now was rather like finding a bit of summer tucked safely into a coat pocket."
             },
             {
               "id": "expansion:herb-garden-memories-an#2",

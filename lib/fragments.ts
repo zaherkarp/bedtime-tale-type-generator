@@ -31,6 +31,7 @@
  */
 
 import type { CorpusFingerprint } from "./fingerprint.ts";
+import type { StoryMode } from "./story-mode.ts";
 
 /** A tag: category first, then increasingly specific values. */
 export type Tag = readonly string[];
@@ -165,6 +166,11 @@ export interface SlotFragments {
  * the mistake the per-entry `source` field was introduced to stop.
  */
 export interface FragmentStore {
+  /**
+   * Which story model this prose was written for. Absent means "wind-down",
+   * so every corpus baked before the arc model existed stays valid as it is.
+   */
+  mode?: StoryMode;
   sourceKind: "atu" | "fable" | "woodland-adventure";
   sourceId: string;
   ageBand: string;

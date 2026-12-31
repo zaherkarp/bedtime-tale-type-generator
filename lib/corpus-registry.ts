@@ -10,24 +10,38 @@
  */
 
 import type { FragmentStore } from "./fragments.ts";
+import type { StoryMode } from "./story-mode.ts";
 
 /** One baked corpus, identified without loading it. */
 export interface BakedCorpus {
-  /** `<sourceId>.<ageBand>.<length>`, the key into `CORPUS_LOADERS`. */
+  /** `<sourceId>.<ageBand>.<length>`, plus `.arc` for an arc corpus: the key into `CORPUS_LOADERS`. */
   key: string;
   sourceId: string;
   ageBand: string;
   length: string;
+  mode: StoryMode;
 }
 
 /** Every corpus in the repository, cheap to enumerate. */
 export const BAKED_CORPORA: readonly BakedCorpus[] = [
-  { key: "cinderella.6-8.medium", sourceId: "cinderella", ageBand: "6-8", length: "medium" },
-  { key: "lion-and-the-mouse.6-8.medium", sourceId: "lion-and-the-mouse", ageBand: "6-8", length: "medium" },
-  { key: "the-gingerbread-man.6-8.medium", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium" },
-  { key: "woodland-lantern-ferry.6-8.medium", sourceId: "woodland-lantern-ferry", ageBand: "6-8", length: "medium" },
-  { key: "woodland-winter-pantry.6-8.medium", sourceId: "woodland-winter-pantry", ageBand: "6-8", length: "medium" },
-  { key: "woodland-woven-bridge.6-8.medium", sourceId: "woodland-woven-bridge", ageBand: "6-8", length: "medium" },
+  { key: "cinderella.6-8.medium.arc", sourceId: "cinderella", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "cinderella.6-8.medium", sourceId: "cinderella", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "cinderella.9-12.medium.arc", sourceId: "cinderella", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "lion-and-the-mouse.6-8.medium.arc", sourceId: "lion-and-the-mouse", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "lion-and-the-mouse.6-8.medium", sourceId: "lion-and-the-mouse", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "lion-and-the-mouse.9-12.medium.arc", sourceId: "lion-and-the-mouse", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "the-gingerbread-man.6-8.medium.arc", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "the-gingerbread-man.6-8.medium", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "the-gingerbread-man.9-12.medium.arc", sourceId: "the-gingerbread-man", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "woodland-lantern-ferry.6-8.medium.arc", sourceId: "woodland-lantern-ferry", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "woodland-lantern-ferry.6-8.medium", sourceId: "woodland-lantern-ferry", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "woodland-lantern-ferry.9-12.medium.arc", sourceId: "woodland-lantern-ferry", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "woodland-winter-pantry.6-8.medium.arc", sourceId: "woodland-winter-pantry", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "woodland-winter-pantry.6-8.medium", sourceId: "woodland-winter-pantry", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "woodland-winter-pantry.9-12.medium.arc", sourceId: "woodland-winter-pantry", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "woodland-woven-bridge.6-8.medium.arc", sourceId: "woodland-woven-bridge", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "woodland-woven-bridge.6-8.medium", sourceId: "woodland-woven-bridge", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "woodland-woven-bridge.9-12.medium.arc", sourceId: "woodland-woven-bridge", ageBand: "9-12", length: "medium", mode: "arc" },
 ];
 
 /**
@@ -38,16 +52,40 @@ export const BAKED_CORPORA: readonly BakedCorpus[] = [
 export const CORPUS_LOADERS: Readonly<
   Record<string, () => Promise<{ default: FragmentStore }>>
 > = {
+  "cinderella.6-8.medium.arc": () =>
+    import("../data/fragments/cinderella.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "cinderella.6-8.medium": () =>
     import("../data/fragments/cinderella.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "cinderella.9-12.medium.arc": () =>
+    import("../data/fragments/cinderella.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "lion-and-the-mouse.6-8.medium.arc": () =>
+    import("../data/fragments/lion-and-the-mouse.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "lion-and-the-mouse.6-8.medium": () =>
     import("../data/fragments/lion-and-the-mouse.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "lion-and-the-mouse.9-12.medium.arc": () =>
+    import("../data/fragments/lion-and-the-mouse.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "the-gingerbread-man.6-8.medium.arc": () =>
+    import("../data/fragments/the-gingerbread-man.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "the-gingerbread-man.6-8.medium": () =>
     import("../data/fragments/the-gingerbread-man.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "the-gingerbread-man.9-12.medium.arc": () =>
+    import("../data/fragments/the-gingerbread-man.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "woodland-lantern-ferry.6-8.medium.arc": () =>
+    import("../data/fragments/woodland-lantern-ferry.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "woodland-lantern-ferry.6-8.medium": () =>
     import("../data/fragments/woodland-lantern-ferry.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-lantern-ferry.9-12.medium.arc": () =>
+    import("../data/fragments/woodland-lantern-ferry.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "woodland-winter-pantry.6-8.medium.arc": () =>
+    import("../data/fragments/woodland-winter-pantry.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "woodland-winter-pantry.6-8.medium": () =>
     import("../data/fragments/woodland-winter-pantry.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-winter-pantry.9-12.medium.arc": () =>
+    import("../data/fragments/woodland-winter-pantry.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "woodland-woven-bridge.6-8.medium.arc": () =>
+    import("../data/fragments/woodland-woven-bridge.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "woodland-woven-bridge.6-8.medium": () =>
     import("../data/fragments/woodland-woven-bridge.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-woven-bridge.9-12.medium.arc": () =>
+    import("../data/fragments/woodland-woven-bridge.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
 };

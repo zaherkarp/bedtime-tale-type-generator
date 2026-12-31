@@ -14,7 +14,7 @@
       "length": "ed7f49478301a279",
       "settings": "7712fb570139a7e5",
       "cast": "811c9dc5212a14eb",
-      "identity": "8e0855429fa1db88",
+      "identity": "e1cd6d495a1aff0f",
       "beats": "bd592aa6c4dbf988",
       "expansions": "a1804222be8b8860",
       "themes": "6975a1611dda1127",
@@ -35,15 +35,15 @@
           "fragments": [
             {
               "id": "opener#1",
-              "text": "At Alderhook, the river wore a little necklace of willow leaves. On one bank stood the shops, and on the other, the houses with round windows and bright cloth curtains. {{hero}} was the village courier, trusted with folded notes tucked inside a pocket. Evening was bringing a fine rain, and the final note had been delivered. There was still time to watch the ferry before supper."
+              "text": "At Alderhook, the river wore a little necklace of willow leaves. On one bank stood the shops, and on the other, the houses with round windows and bright cloth curtains. This is the story of {{hero}}, a young otter who was the village courier, trusted with folded notes tucked inside a pocket. Evening was bringing a fine rain, and the final note had been delivered. There was still time to watch the ferry before supper."
             },
             {
               "id": "opener#2",
-              "text": "Everyone at Alderhook knew the sound of the ferry's wooden bell. It rang once when a passenger arrived and again when the crossing was ready. Tonight rain tiptoed onto the tiled roofs, and the small courier {{hero}} put away the empty message pouch. Across the landing, a row of cozy houses was turning on its lights. The ordinary journey home felt like the beginning of a tiny adventure."
+              "text": "Everyone at Alderhook knew the sound of the ferry's wooden bell. It rang once when a passenger arrived and again when the crossing was ready. Tonight rain tiptoed onto the tiled roofs, and a young otter named {{hero}}, the village courier, put away the empty message pouch. Across the landing, a row of cozy houses was turning on its lights. The ordinary journey home felt like the beginning of a tiny adventure."
             },
             {
               "id": "opener#3",
-              "text": "The day's last letter was a drawing of a teapot, addressed to the baker at Alderhook. When it was safely delivered, {{hero}} the courier stood beneath an awning and listened to the river's hush. Ferns nodded against the cobbles. A family of ducks waddled past with their wings tucked close. The ferry was moored at the landing, waiting for the final passengers of the day."
+              "text": "The day's last letter was a drawing of a teapot, addressed to the baker at Alderhook. When it was safely delivered, the courier, a young otter called {{hero}}, stood beneath an awning and listened to the river's hush. Ferns nodded against the cobbles. A family of ducks waddled past with their wings tucked close. The ferry was moored at the landing, waiting for the final passengers of the day."
             }
           ]
         }

@@ -21,6 +21,7 @@
 import { tell, type TellFailure } from "./tell.ts";
 import { loadSeenFragments, recordSeenFragments } from "./seen-fragments.ts";
 import type { TaleRequest } from "./schema";
+import type { StoryMode } from "./story-mode.ts";
 
 export type TaleErrorCode =
   /** The request did not validate. Should not happen from our own form. */
@@ -42,7 +43,7 @@ export interface StreamCallbacks {
    * requested age band and length. Carries what was actually served, so the
    * page can name it rather than assume which variants exist.
    */
-  onInexact?: (served: { ageBand: string; length: string }) => void;
+  onInexact?: (served: { ageBand: string; length: string; mode: StoryMode }) => void;
 }
 
 /** Friendly, child-appropriate copy for each error code. */
@@ -116,6 +117,7 @@ export async function streamTale(
     callbacks.onInexact?.({
       ageBand: result.served.ageBand,
       length: result.served.length,
+      mode: result.served.mode ?? "wind-down",
     });
   }
 

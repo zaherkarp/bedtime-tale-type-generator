@@ -50,7 +50,5 @@ test("a baked tale reached through browse tells a full story", async ({ page }) 
   const title = page.getByTestId("story-title");
   await expect(title).toBeVisible({ timeout: 20_000 });
   await expect(title).toContainText("Amara");
-  await expect(page.getByTestId("story-body")).toContainText(/goodnight/i, {
-    timeout: 20_000,
-  });
+  await expect(page.getByTestId("save-button")).toBeVisible({ timeout: 20_000 });
 });

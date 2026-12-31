@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-winter-pantry",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "ad56fda2fc3e2800",
+      "beats": "511f4598da49c032",
+      "safety": "b8d32d55b9474237"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "{{hero}} was a young red squirrel, the smallest helper at the village pantry, and today was the best day yet. \"Please let me lock up by myself,\" begged {{hero}}. \"Please, please!\" Orvella the hedgehog, who kept the pantry, thought about it. Tomorrow was the Winter Supper, and every shelf was full of food for it. At last she held out the big brass key. \"Turn it, then push the door to check,\" she said. {{hero}} was so proud that {{they}} skipped the whole way home. And {{they}} forgot to push the door."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "The pantry in Brindlewick had a blue door, and behind it was everything for the Winter Supper: beans, flour, carrots and fat brown potatoes. {{hero}}, a red squirrel with a very busy tail, had helped to stack it all. \"I'm big enough to lock up,\" {{hero}} told Orvella the hedgehog. \"I won't need checking.\" Orvella gave {{them}} the key. {{hero}} turned it with a click and ran off to tell everybody. It was a fine loud click. But the door had not been shut all the way."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "That night the wind blew. In the morning {{hero}} came skipping up the lane and stopped. The blue door was swinging. Snow had blown inside, all over the shelves. The flour was a puddle of paste. The beans were ice. The potatoes had frozen and gone soft and black. The whole Winter Supper was spoiled, and it was only hours away! {{hero}} looked at the lock. The lock was fine. It was the door that had never been pushed."
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "Bang. Bang. Bang. That was the sound {{hero}} heard on the way to the pantry next morning, and it was the blue door, knocking in the wind. Inside, it was winter. There was snow on the shelves and ice in the bean jars. The flour had turned to glue. Not one potato was any good. Tonight all of Brindlewick was coming to supper, and there was no supper. {{hero}}'s tummy went cold. There had been a click. But there had not been a push."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "{{hero}} did not tell. {{hero}} made a plan instead. If every neighbor gave one basket of food, the shelves would be full again, and nobody would need to know! So {{hero}} ran from house to house. \"It's a surprise for Orvella,\" {{hero}} told Aunt Peren the badger. \"It's a sort of game,\" {{hero}} told the moles. \"Just bring something plain, and don't tell anyone else!\" They all said yes. By lunchtime {{hero}} was out of breath, and feeling rather clever."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "\"I can mend this,\" whispered {{hero}}, and shut the blue door tight so no one could see in. Then {{hero}} dashed up and down the snowy lane, knocking on every door in Brindlewick. \"Could you spare a basket of something?\" {{hero}} asked. \"Anything plain. But it's a secret!\" {{hero}} told each neighbor a different little story about why. The stories were only small ones. It was surprising, though, how many of them there were to remember."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "Then the baskets came. {{hero}} lifted the first cloth. Turnips. The second basket was turnips, too. So was the third! Everybody had been told to bring something plain, and to keep it secret, so everybody had brought the same thing. There were eleven baskets of turnips. And that was not the worst part. \"Someone left the pantry open,\" the moles were saying. \"Felwick the dormouse walks past it every night. It must have been Felwick.\" And {{hero}}, with {{their}} mouth wide open, said nothing."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "By the afternoon there were eleven baskets outside the pantry. {{hero}} peeked. Turnips, turnips, turnips, all the way down the row. You cannot make a Winter Supper out of turnips! Then {{hero}} heard loud voices. The neighbors had found the snow and the spoiled food, and they were standing around Felwick, the shy little dormouse. \"You were the last one down this lane,\" someone said. \"You left it open!\" Felwick shook his head and shook his head. He looked at {{hero}}. {{hero}} looked at the ground."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "Felwick went home and closed his curtains. He was not coming to the supper, he said, not if everybody thought that about him. {{hero}} crept into the cold pantry and sat between the baskets. It was quiet in there. A spoiled supper was bad. But this was worse. The food had been an accident. Letting Felwick take the blame was not an accident at all. {{hero}} was doing that on purpose, every single minute that went by."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "{{hero}} hid in the pantry behind the turnips. Through the crack in the door {{they}} could see Felwick's house, with its lamp turned out. Felwick had once shared his last honey biscuit with {{hero}}. He had cut it exactly in half. Now he was sitting in the dark because of a door he had never touched. {{hero}} tried to think of one more story that would fix everything. There wasn't one. There was only the true one left."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "The pantry ledger was lying open on the shelf. {{hero}} turned the pages back and back, all the way to the first winter. There, in Orvella's own writing, it said: I left the door open and lost it all. I told everyone. They came anyway. {{hero}} read it three times. Orvella! Careful, clever Orvella! {{hero}} stood up and brushed off the snow. {{their}} legs felt like string. But the supper bell was ringing, and {{hero}} walked toward it."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "A page stuck out of the old pantry ledger. {{hero}} pulled it, and read the very first thing Orvella had ever written there. MY FIRST WINTER. FORGOT THE DOOR. ALL SPOILED. TOLD THEM THE TRUTH. IT WAS HORRIBLE, AND THEN IT WAS ALL RIGHT. {{hero}} sat very still. Then {{they}} tucked the ledger under one arm. Horrible first, and then all right. {{hero}} could do horrible. In the hall, the neighbors were already sitting down to empty bowls."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "{{hero}} climbed onto a bench in the middle of the hall. \"It wasn't Felwick!\" It came out as a squeak, so {{hero}} said it again, louder. \"It was me. I had the key. I didn't push the door. And then I told you all fibs, and I let you blame him.\" Nobody moved. {{hero}}'s knees were knocking. \"I can't fix it by myself,\" {{hero}} said. \"But what does everybody have too much of?\" It was quiet for the longest time. Then Aunt Peren stood up. \"Onions,\" she said. \"I have a mountain of onions.\" \"Honey!\" called a mole. \"Barley!\" \"Cheese!\""
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "\"Stop!\" shouted {{hero}}, standing on a chair so that everyone could see. \"Don't eat! I mean, there's nothing to eat, and it's my fault. I left the door open. Felwick never touched it.\" The whole hall stared. {{hero}} wanted to run. {{hero}} stayed on the chair. \"I asked you for secret things, and that was silly. So now I'm asking out loud. What have you got lots of?\" One paw went up at the back. \"Butter?\" said somebody. \"Leeks!\" said somebody else. Then every paw was up, and {{hero}} was writing as fast as {{they}} could in the ledger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "But {{hero}} did not stay to watch the soup being stirred. {{hero}} ran through the snow and knocked at the dark little house. \"I'm sorry,\" {{hero}} said, when the door opened a crack. \"I should have said so right away.\" Felwick thought about it. \"Yes,\" he said. \"You should.\" Then he put on his scarf. They walked back together, and it was the best turnip soup in the world, with eleven baskets of turnips in it. That night {{hero}} locked the blue door. Click. And push. And push again."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "It turned out that turnips, and a bit of everything else, make a very fine soup. But there was one empty chair, and {{hero}} went to fetch the dormouse who belonged in it. \"I let them blame you,\" said {{hero}} at his door. \"I'm sorry, Felwick.\" He was quiet for a bit. \"You can peel turnips with me,\" he said at last. \"All of them.\" So {{hero}} peeled turnips until {{their}} paws were wrinkled, and Felwick told jokes. In the ledger Orvella wrote: {{hero}} forgot the door. Then remembered what matters."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

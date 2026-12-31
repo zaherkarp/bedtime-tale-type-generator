@@ -14,7 +14,10 @@ const input = {
   kind: "woodland-adventure",
   adventureId: id,
   heroName: "Nim",
-  ageBand: "6-8",
+  // The calm telling now belongs to ages 3-5; 6 and up get the arc, which
+  // story-arcs.test.ts covers. The calm prose is stored under 6-8, so these
+  // are all served as an inexact match.
+  ageBand: "3-5",
   length: "medium",
 };
 
@@ -63,7 +66,7 @@ describe("original woodland adventure source", () => {
       const result = await tell(taleRequestSchema.parse(input), {nonce:String(seed)});
       expect(result.ok).toBe(true);
       if (!result.ok) throw new Error(result.failure);
-      expect(result.exact).toBe(true);
+      expect(result.exact).toBe(false);
       expect(result.corpusKey).toBe(id+".6-8.medium");
       expect(result.served.sourceKind).toBe("woodland-adventure");
       expect(result.telling.unresolved).toEqual([]);
@@ -74,6 +77,9 @@ describe("original woodland adventure source", () => {
       const paragraphs=result.telling.text.trim().split(/\n\n/).slice(1);
       expect(paragraphs).toHaveLength(ids.length);
       const at=(slot:string)=>paragraphs[ids.indexOf(slot)];
+      // The hero is introduced as somebody, not just named in passing.
+      expect(at("opener")).toMatch(/Nim/);
+      expect(at("opener")).toMatch(/young (otter|red squirrel|fox)/);
       expect(at("spine:0")).toMatch(/lantern[^.]*dark/i);
       expect(at("spine:1")).toMatch(/dry path/i);
       expect(at("spine:2")).toMatch(/shelter/i);
@@ -99,7 +105,7 @@ describe("original woodland adventure source", () => {
     expect(same).toEqual(replay);
     const fixedSetting=await tell(taleRequestSchema.parse({...input,setting:"a spaceship",companions:"a purple robot"}),{nonce:"same"});
     expect(fixedSetting).toEqual(same);
-    const fallback=await tell(taleRequestSchema.parse({...input,ageBand:"9-12",length:"long"}));
+    const fallback=await tell(taleRequestSchema.parse({...input,ageBand:"3-5",length:"long"}));
     expect(fallback.ok && !fallback.exact && fallback.corpusKey===id+".6-8.medium").toBe(true);
     const mismatch = { ...input, kind:"fable", fableId:id } as unknown as TaleRequest;
     expect(await tell(mismatch)).toEqual({ok:false,failure:"unknown-source"});
@@ -130,7 +136,7 @@ describe("winter pantry original story", () => {
     expect(a).toEqual(b);
     const ferry=await tell(taleRequestSchema.parse(input),{nonce:"same"});
     expect(a).not.toEqual(ferry);
-    const fallback=await tell(taleRequestSchema.parse({...input,adventureId:pantryId,ageBand:"9-12",length:"long"}));
+    const fallback=await tell(taleRequestSchema.parse({...input,adventureId:pantryId,ageBand:"3-5",length:"long"}));
     expect(fallback.ok && !fallback.exact && fallback.corpusKey===pantryId+".6-8.medium").toBe(true);
     expect(await tell({...input, kind:"fable",fableId:pantryId} as unknown as TaleRequest)).toEqual({ok:false,failure:"unknown-source"});
     expect(await tell({...input, kind:"atu",taleTypeId:pantryId} as unknown as TaleRequest)).toEqual({ok:false,failure:"unknown-source"});
@@ -140,7 +146,7 @@ describe("winter pantry original story", () => {
     for(let seed=0;seed<120;seed++){
       const result=await tell(pantry,{nonce:String(seed)});
       if(!result.ok)throw Error(result.failure);
-      expect(result.exact).toBe(true);
+      expect(result.exact).toBe(false);
       expect(result.corpusKey).toBe(pantryId+".6-8.medium");
       expect(result.served.sourceKind).toBe("woodland-adventure");
       expect(result.telling.unresolved).toEqual([]);
@@ -151,6 +157,9 @@ describe("winter pantry original story", () => {
       const text=result.telling.text;
       const paragraphs=text.trim().split(/\n\n/).slice(1);
       const at=(slot:string)=>paragraphs[ids.indexOf(slot)];
+      // The hero is introduced as somebody, not just named in passing.
+      expect(at("opener")).toMatch(/Nim/);
+      expect(at("opener")).toMatch(/young (otter|red squirrel|fox)/);
       expect(text).toMatch(/^# Nim and the winter pantry\n/);
       expect(at("spine:0")).toMatch(/less|small basket|not make enough/);
       expect(at("spine:1")).toMatch(/Felwick.*Aunt Peren/);
@@ -183,7 +192,7 @@ describe("woven bridge original story", () => {
     for(const other of ["woodland-lantern-ferry","woodland-winter-pantry"]){
       expect(a).not.toEqual(await tell(taleRequestSchema.parse({...input,adventureId:other}),{nonce:"same"}));
     }
-    const fallback=await tell(taleRequestSchema.parse({...input,adventureId:bridgeId,ageBand:"9-12",length:"long"}));
+    const fallback=await tell(taleRequestSchema.parse({...input,adventureId:bridgeId,ageBand:"3-5",length:"long"}));
     expect(fallback.ok && !fallback.exact && fallback.corpusKey===bridgeId+".6-8.medium").toBe(true);
     expect(await tell({...input, kind:"fable",fableId:bridgeId} as unknown as TaleRequest)).toEqual({ok:false,failure:"unknown-source"});
   });
@@ -192,7 +201,7 @@ describe("woven bridge original story", () => {
     for(let seed=0;seed<120;seed++){
       const result=await tell(bridge,{nonce:String(seed)});
       if(!result.ok)throw Error(result.failure);
-      expect(result.exact).toBe(true);
+      expect(result.exact).toBe(false);
       expect(result.corpusKey).toBe(bridgeId+".6-8.medium");
       expect(result.served.sourceKind).toBe("woodland-adventure");
       expect(result.telling.unresolved).toEqual([]);
@@ -203,6 +212,9 @@ describe("woven bridge original story", () => {
       const text=result.telling.text;
       const paragraphs=text.trim().split(/\n\n/).slice(1);
       const at=(slot:string)=>paragraphs[ids.indexOf(slot)];
+      // The hero is introduced as somebody, not just named in passing.
+      expect(at("opener")).toMatch(/Nim/);
+      expect(at("opener")).toMatch(/young (otter|red squirrel|fox)/);
       expect(text).toMatch(/^# Nim and the bridge of woven reeds\n/);
       expect(at("spine:0")).toMatch(/too high|risen over|swollen/);
       expect(at("spine:0")).toMatch(/dry/);

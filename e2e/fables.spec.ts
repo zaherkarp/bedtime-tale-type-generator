@@ -22,12 +22,13 @@ test("pick a fable, generate a story, and read the provenance panel", async ({
   await card.click();
   await expect(page.getByTestId("hero-name")).toBeVisible();
 
+  await page.getByTestId("age-band-3-5").click();
+
   // The fable family reinterprets the three length buttons: "Bedtime", not
   // "Medium", because a fable's shortest bedtime story is already 600 words.
   await expect(page.getByTestId("length-medium")).toContainText(/bedtime/i);
 
   await page.getByTestId("hero-name").fill("Amara");
-  await page.getByTestId("age-band-6-8").click();
   await page.getByTestId("generate-button").click();
 
   const title = page.getByTestId("story-title");

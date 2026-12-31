@@ -14,7 +14,7 @@
       "length": "ed7f49478301a279",
       "settings": "7712fb570139a7e5",
       "cast": "811c9dc5212a14eb",
-      "identity": "af21f282390d8644",
+      "identity": "33385a69fc9d1eb7",
       "beats": "00b065700804bde2",
       "expansions": "20c779a57b7d2367",
       "themes": "1a539c639d7102bd",
@@ -35,15 +35,15 @@
           "fragments": [
             {
               "id": "opener#1",
-              "text": "Spring had come to Larkfen, and the willow buds shone like tiny green beads. A gathering was planned for the afternoon: the hill neighbors would bring paper flowers and the orchard neighbors would bring painted pebbles. {{hero}} had been helping Elset the hare make welcome signs for the picnic. A little rain had fallen overnight, polishing the paths. Everyone was looking forward to seeing what the others had made."
+              "text": "Spring had come to Larkfen, and the willow buds shone like tiny green beads. A gathering was planned for the afternoon: the hill neighbors would bring paper flowers and the orchard neighbors would bring painted pebbles. This is the story of {{hero}}, a young fox who carried messages in Larkfen and was helping Elset the hare make welcome signs for the picnic. A little rain had fallen overnight, polishing the paths. Everyone was looking forward to seeing what the others had made."
             },
             {
               "id": "opener#2",
-              "text": "Larkfen's meadow smelled fresh after the spring rain. Two groups of woodland neighbors were preparing for a gathering, one near the hill and one in the orchard. {{hero}} and Elset the hare were sorting paper flowers beneath a deep roof. The orchard neighbors had promised painted pebbles, and the hill neighbors had made paper flowers. Soon they hoped to spread a shared picnic cloth and see all those bright little treasures together."
+              "text": "Larkfen's meadow smelled fresh after the spring rain. Two groups of woodland neighbors were preparing for a gathering, one near the hill and one in the orchard. A young fox named {{hero}}, who carried messages for them all, was with Elset the hare, sorting paper flowers beneath a deep roof. The orchard neighbors had promised painted pebbles, and the hill neighbors had made paper flowers. Soon they hoped to spread a shared picnic cloth and see all those bright little treasures together."
             },
             {
               "id": "opener#3",
-              "text": "The day of the Larkfen spring gathering began with birdsong and the smell of wet grass. {{hero}} held a paper flower up to the window while Elset the hare packed the signs. The hill group had made a whole basket of flowers; the orchard group had painted pebbles in bright colors. They planned to meet in the meadow beside the orchard, with enough room for everyone's picnic blanket."
+              "text": "The day of the Larkfen spring gathering began with birdsong and the smell of wet grass. A young fox called {{hero}}, the village messenger, held a paper flower up to the window while Elset the hare packed the signs. The hill group had made a whole basket of flowers; the orchard group had painted pebbles in bright colors. They planned to meet in the meadow beside the orchard, with enough room for everyone's picnic blanket."
             }
           ]
         }
@@ -207,7 +207,7 @@
             },
             {
               "id": "expansion:pattern-making-memories-a#2",
-              "text": "Patterns were among the little pleasures of Larkfen. The orchard leaves made a dappled pattern of light on the paths, and the well-worn quilts had squares in soft, different colors. {{hero}} remembered tracing simple shapes with a finger and imagining them marching from one edge to the other. A single bright square could change the whole arrangement. It was pleasant to remember how small details belonged to larger things."
+              "text": "Patterns were among the little pleasures of Larkfen. The orchard leaves made a dappled pattern of light on the paths, and the well-worn quilts had squares in soft, different colors. {{hero}} remembered tracing simple shapes with a paw and imagining them marching from one edge to the other. A single bright square could change the whole arrangement. It was pleasant to remember how small details belonged to larger things."
             },
             {
               "id": "expansion:pattern-making-memories-a#3",

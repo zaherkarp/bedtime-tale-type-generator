@@ -10,13 +10,20 @@ import { lengthsFor, LENGTH_ORDER } from "@/lib/length";
 import { motifsFor } from "@/lib/motifs";
 import { MAX_MOTIFS, type StorySource, type TaleRequest } from "@/lib/schema";
 import { isReady } from "@/components/ReadyBadge";
+import { hasMode } from "@/lib/corpus-store";
+import { getStoryArc } from "@/lib/story-arcs";
+import { storyModeFor } from "@/lib/story-mode";
 
 export default function StoryForm({
   source,
+  ageBand,
+  onAgeBandChange,
   onGenerate,
   onBack,
 }: {
   source: StorySource;
+  ageBand: AgeBand;
+  onAgeBandChange: (band: AgeBand) => void;
   onGenerate: (req: TaleRequest) => void;
   onBack: () => void;
 }) {
@@ -33,11 +40,20 @@ export default function StoryForm({
     : tale
       ? `ATU ${tale.atu} · ${tale.category}`
       : adventure ? "Original woodland adventure" : undefined;
-  const LENGTHS = lengthsFor(source.kind === "atu" ? "folktale" : source.kind);
+  // An arc has a fixed cast, place and plot, so the free-text details and the
+  // motifs have nothing to change. They are hidden rather than quietly ignored.
+  const arc =
+    storyModeFor(ageBand) === "arc" && hasMode(source.id, "arc")
+      ? getStoryArc(source.id)
+      : undefined;
+  const LENGTHS = lengthsFor(arc ? "arc" : source.kind === "atu" ? "folktale" : source.kind);
 
   const [heroName, setHeroName] = useState("");
-  const [ageBand, setAgeBand] = useState<AgeBand>("6-8");
-  const [length, setLength] = useState<TaleLength>("medium");
+  const [chosenLength, setLength] = useState<TaleLength>("medium");
+  // Arcs and woodland tales are written at one length only. The earlier choice
+  // is kept, so switching back to a calm folktale restores it.
+  const mediumOnly = !!arc || !!adventure;
+  const length: TaleLength = mediumOnly ? "medium" : chosenLength;
   const [companions, setCompanions] = useState("");
   const [setting, setSetting] = useState("");
   const [lesson, setLesson] = useState("");
@@ -81,9 +97,10 @@ export default function StoryForm({
       heroName: heroName.trim(),
       ageBand,
       length,
-      companions: companions.trim() || undefined,
-      setting: setting.trim() || undefined,
-      lesson: lesson.trim() || undefined,
+      // Typed for a calm telling and then switched to an arc: drop them here too.
+      companions: (!arc && companions.trim()) || undefined,
+      setting: (!arc && setting.trim()) || undefined,
+      lesson: (!arc && lesson.trim()) || undefined,
     };
     onGenerate(
       source.kind === "fable"
@@ -94,7 +111,7 @@ export default function StoryForm({
             kind: "atu",
             taleTypeId: source.id,
             ...common,
-            motifCodes: motifCodes.length ? motifCodes : undefined,
+            motifCodes: !arc && motifCodes.length ? motifCodes : undefined,
           },
     );
   }
@@ -147,10 +164,14 @@ export default function StoryForm({
         )}
       </div>
 
-      {adventure && (
+      {arc ? (
+        <p data-testid="arc-note" className="mb-6 rounded-xl border border-white/10 bg-surface/60 p-4 text-sm text-muted">
+          Your hero is {arc.protagonist}. This one is a full story with trouble, a
+          climax and a real ending, so it is not written to send anyone to sleep.
+        </p>
+      ) : adventure && (
         <p data-testid="woodland-pilot-note" className="mb-6 rounded-xl border border-white/10 bg-surface/60 p-4 text-sm text-muted">
-          This original adventure is written for ages 6–8 at medium length.
-          Its setting, companions and gentle lesson are part of the story; pick your hero&apos;s name.
+          Your hero is {adventure.protagonist}. This is the calm telling, and it ends in goodnight.
         </p>
       )}
       {/* Age band */}
@@ -168,9 +189,8 @@ export default function StoryForm({
                 type="button"
                 data-testid={`age-band-${id}`}
                 aria-pressed={active}
-                disabled={!!adventure && id !== "6-8"}
-                onClick={() => setAgeBand(id)}
-                className={`rounded-xl border px-3 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                onClick={() => onAgeBandChange(id)}
+                className={`rounded-xl border px-3 py-3 text-left transition ${
                   active
                     ? "border-amber/70 bg-surface-2"
                     : "border-white/12 bg-surface/60 hover:border-white/25"
@@ -199,7 +219,7 @@ export default function StoryForm({
                 type="button"
                 data-testid={`length-${id}`}
                 aria-pressed={active}
-                disabled={!!adventure && id !== "medium"}
+                disabled={mediumOnly && id !== "medium"}
                 onClick={() => setLength(id)}
                 className={`flex min-h-14 flex-row items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-40 sm:flex-col sm:justify-center sm:text-center ${
                   active
@@ -216,7 +236,7 @@ export default function StoryForm({
       </fieldset>
 
       {/* Folklore motifs — only where the knowledge base has some for this type */}
-      {motifs.length > 0 && (
+      {!arc && motifs.length > 0 && (
         <fieldset className="mb-6">
           <legend className="mb-1 font-medium text-starlight">
             Add a traditional twist?
@@ -254,7 +274,7 @@ export default function StoryForm({
       )}
 
       {/* Optional details */}
-      {!adventure && <details className="mb-6 rounded-xl border border-white/10 bg-surface/40 px-4 py-3">
+      {!adventure && !arc && <details className="mb-6 rounded-xl border border-white/10 bg-surface/40 px-4 py-3">
         <summary className="cursor-pointer font-medium text-starlight">
           Add a few details (optional)
         </summary>

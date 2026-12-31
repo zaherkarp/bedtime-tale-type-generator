@@ -111,6 +111,7 @@ export async function tell(
       served.length as TaleLength,
       makeRng(deriveSeed(seed, "plan")),
       settingId,
+      served.mode,
     );
     const telling = assemble({
       plan,

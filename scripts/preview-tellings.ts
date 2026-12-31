@@ -9,12 +9,14 @@
  *
  * Usage:
  *   npm run tellings:preview -- --id cinderella --age 6-8 --length medium --count 3
+ *   npm run tellings:preview -- --id cinderella --age 9-12 --mode arc
  *   npm run tellings:preview -- --id cinderella --hero Ada --seeds 1,2,3
  */
 
 import { readFileSync } from "node:fs";
 import type { AgeBand, TaleLength } from "../lib/tale-types.ts";
 
+import type { StoryMode } from "../lib/story-mode.ts";
 import { assemble } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
 import type { FragmentStore } from "../lib/fragments.ts";
@@ -36,7 +38,9 @@ const heroArg = arg("hero", "");
 const settingArg = arg("setting", "");
 const settingId = classifySetting(settingArg || undefined);
 
-const storePath = `data/fragments/${id}.${ageBand}.${length}.json`;
+// --mode arc reads the older groups' corpus; the default is the calm one.
+const mode = arg("mode", "wind-down") as StoryMode;
+const storePath = `data/fragments/${id}.${ageBand}.${length}${mode === "arc" ? ".arc" : ""}.json`;
 const store: FragmentStore = JSON.parse(readFileSync(storePath, "utf8"));
 
 const source = requireSource(id);
@@ -76,6 +80,7 @@ heroes.forEach((hero, i) => {
     length,
     makeRng(deriveSeed(seed, "plan")),
     settingId,
+    mode,
   );
   const telling = assemble({
     plan,

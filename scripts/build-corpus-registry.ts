@@ -28,29 +28,32 @@ import { CORPUS_FILE, corpusFiles } from "./corpus-files.ts";
 const OUT = "lib/corpus-registry.ts";
 
 /** `cinderella.6-8.medium.json` → the three parts of its key. */
-function parseName(file: string): { sourceId: string; ageBand: string; length: string } {
+function parseName(file: string): { sourceId: string; ageBand: string; length: string; mode: "wind-down" | "arc" } {
   if (!CORPUS_FILE.test(file)) throw new Error(`Not a corpus filename: ${file}`);
   const stem = file.replace(/\.json$/, "");
   // Split from the right: a source id may contain dots in principle, the age
   // band and length never do.
   const parts = stem.split(".");
+  // An optional last part names the story model; without it, the calm one.
+  const mode = parts.at(-1) === "arc" ? "arc" : "wind-down";
+  if (mode === "arc") parts.pop();
   const length = parts.pop()!;
   const ageBand = parts.pop()!;
-  return { sourceId: parts.join("."), ageBand, length };
+  return { sourceId: parts.join("."), ageBand, length, mode };
 }
 
 function render(files: readonly string[]): string {
   const entries = files.map((file) => {
-    const { sourceId, ageBand, length } = parseName(file);
-    const key = `${sourceId}.${ageBand}.${length}`;
-    return { key, sourceId, ageBand, length, file };
+    const { sourceId, ageBand, length, mode } = parseName(file);
+    const key = file.replace(/\.json$/, "");
+    return { key, sourceId, ageBand, length, mode, file };
   });
 
   const baked = entries
     .map(
       (e) =>
         `  { key: ${JSON.stringify(e.key)}, sourceId: ${JSON.stringify(e.sourceId)},` +
-        ` ageBand: ${JSON.stringify(e.ageBand)}, length: ${JSON.stringify(e.length)} },`,
+        ` ageBand: ${JSON.stringify(e.ageBand)}, length: ${JSON.stringify(e.length)}, mode: ${JSON.stringify(e.mode)} },`,
     )
     .join("\n");
 
@@ -74,14 +77,16 @@ function render(files: readonly string[]): string {
  */
 
 import type { FragmentStore } from "./fragments.ts";
+import type { StoryMode } from "./story-mode.ts";
 
 /** One baked corpus, identified without loading it. */
 export interface BakedCorpus {
-  /** \`<sourceId>.<ageBand>.<length>\`, the key into \`CORPUS_LOADERS\`. */
+  /** \`<sourceId>.<ageBand>.<length>\`, plus \`.arc\` for an arc corpus: the key into \`CORPUS_LOADERS\`. */
   key: string;
   sourceId: string;
   ageBand: string;
   length: string;
+  mode: StoryMode;
 }
 
 /** Every corpus in the repository, cheap to enumerate. */

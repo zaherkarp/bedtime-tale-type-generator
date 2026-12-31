@@ -9,9 +9,8 @@ test("original woodland pilot tells a complete story and saves it",async({page})
   await expect(page.getByRole("heading",{name:"Woodland adventures"})).toBeVisible();
   await expect(page.getByTestId("ready-woodland-lantern-ferry")).toHaveAttribute("data-ready","true");
   await page.getByTestId("adventure-woodland-lantern-ferry").click();
+  await page.getByTestId("age-band-3-5").click();
   await expect(page.getByTestId("woodland-pilot-note")).toBeVisible();
-  await expect(page.getByTestId("age-band-6-8")).toHaveAttribute("aria-pressed","true");
-  await expect(page.getByTestId("age-band-3-5")).toBeDisabled();
   await expect(page.getByTestId("length-medium")).toHaveAttribute("aria-pressed","true");
   await expect(page.getByTestId("length-long")).toBeDisabled();
   await page.getByTestId("hero-name").fill("Nim");
@@ -47,9 +46,8 @@ test("both original adventures remain distinct and saved stories reopen unchange
   await expect(page.getByTestId("ready-woodland-winter-pantry")).toHaveAttribute("data-ready","true");
   await expect(page.getByTestId("ready-woodland-lantern-ferry")).toHaveAttribute("data-ready","true");
   await page.getByTestId("adventure-woodland-winter-pantry").click();
-  await expect(page.getByTestId("age-band-6-8")).toHaveAttribute("aria-pressed","true");
+  await page.getByTestId("age-band-3-5").click();
   await expect(page.getByTestId("length-medium")).toHaveAttribute("aria-pressed","true");
-  await expect(page.getByTestId("age-band-3-5")).toBeDisabled();
   await expect(page.getByTestId("length-long")).toBeDisabled();
   await page.getByTestId("hero-name").fill("Lio");
   await page.getByTestId("generate-button").click();
@@ -65,7 +63,7 @@ test("both original adventures remain distinct and saved stories reopen unchange
   await expect(body).toContainText("Goodnight, Lio.",{timeout:20_000});
   await expect(page.getByTestId("save-button")).toBeVisible();
   expect(await body.innerText()).not.toEqual(pantry);
-  await page.getByRole("button",{name:"🌙 Bedtime Tales",exact:true}).click();
+  await page.getByTestId("home-button").click();
   await adventureTab.click();
   await page.getByTestId("adventure-woodland-lantern-ferry").click();
   await page.getByTestId("hero-name").fill("Nim");
@@ -93,9 +91,8 @@ test("the third original adventure is ready and survives regeneration and save",
     await expect(page.getByTestId("ready-"+id)).toHaveAttribute("data-ready","true");
   }
   await page.getByTestId("adventure-woodland-woven-bridge").click();
-  await expect(page.getByTestId("age-band-6-8")).toHaveAttribute("aria-pressed","true");
+  await page.getByTestId("age-band-3-5").click();
   await expect(page.getByTestId("length-medium")).toHaveAttribute("aria-pressed","true");
-  await expect(page.getByTestId("age-band-3-5")).toBeDisabled();
   await expect(page.getByTestId("length-long")).toBeDisabled();
   await page.getByTestId("hero-name").fill("Meli");
   await page.getByTestId("generate-button").click();

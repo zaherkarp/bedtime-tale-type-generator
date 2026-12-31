@@ -25,7 +25,8 @@ test("pick a tale, generate a streamed story, and save it to the library", async
 
   // Fill in the details.
   await page.getByTestId("hero-name").fill("Amara");
-  await page.getByTestId("age-band-6-8").click();
+  await page.getByTestId("age-band-3-5").click();
+  await expect(page.getByTestId("brand-title")).toHaveText("🌙 Bedtime Tales");
   await page.getByTestId("length-short").click();
   await shot(page, "02-form.png");
 
@@ -58,4 +59,35 @@ test("pick a tale, generate a streamed story, and save it to the library", async
   ).toBeVisible();
   await expect(page.getByText(/Amara and the Sleepy Cinderella/i)).toBeVisible();
   await shot(page, "04-library.png");
+});
+
+test("older listeners get a crossed-out Bedtime and a story with an arc", async ({ page }) => {
+  await page.goto("/");
+  const struck = page.getByTestId("brand-title").locator("s");
+  // Nobody has said who is listening yet, so the name is whole.
+  await expect(struck).toHaveCount(0);
+
+  await page.getByTestId("tale-type-cinderella").click();
+  for (const age of ["6-8", "9-12"]) {
+    await page.getByTestId(`age-band-${age}`).click();
+    await expect(struck).toHaveText("Bedtime");
+    await expect(page.getByTestId("arc-note")).toBeVisible();
+    await expect(page.getByTestId("length-long")).toBeDisabled();
+  }
+  await page.getByTestId("age-band-3-5").click();
+  await expect(struck).toHaveCount(0);
+  await expect(page.getByTestId("length-long")).toBeEnabled();
+
+  await page.getByTestId("age-band-9-12").click();
+  await page.getByTestId("hero-name").fill("Amara");
+  await page.getByTestId("generate-button").click();
+  await expect(page.getByTestId("save-button")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByTestId("story-title")).toHaveText("Amara and the Unfinished Tune");
+  await expect(page.getByTestId("story-body")).not.toContainText(/goodnight/i);
+  await expect(page.getByTestId("story-notice")).toHaveCount(0);
+  await expect(struck).toHaveText("Bedtime");
+
+  // Starting again asks the question afresh.
+  await page.getByTestId("new-tale-button").click();
+  await expect(struck).toHaveCount(0);
 });

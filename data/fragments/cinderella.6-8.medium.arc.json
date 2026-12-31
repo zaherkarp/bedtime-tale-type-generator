@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "atu",
+  "sourceId": "cinderella",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "846d600e4da37ccc",
+      "beats": "f776d8639815e115",
+      "safety": "4a9e13695ae67a5b"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "In the kitchen of a tall grey house lived {{hero}}, who swept the ashes, scrubbed the pots and played the fiddle. The fiddle was old, with string around its neck to hold it together. Aunt Verity said it sounded like a cat in a bucket. So {{hero}} played it late at night, very softly, when only the mice were listening. {{hero}} was making up a tune. It was a wonderful tune, except for one thing. It didn't have an ending yet."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "{{hero}} had ash on {{their}} nose, ash in {{their}} hair, and a secret under the kitchen stairs. The secret was a fiddle. All day long {{hero}} worked for Aunt Verity, sweeping and scrubbing. But at night {{they}} took out the fiddle and played. There was one special tune that {{hero}} had made up all alone. It danced, and it climbed, and then it stopped, because {{hero}} had never found out how it ended. \"One day,\" {{hero}} told the mice, \"I'll play it for real people.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "One morning a gold card came. OPEN NIGHT AT THE GREAT HALL, it said. ANYONE MAY PLAY. THE BEST PLAYER WILL JOIN THE ORCHESTRA. Anyone! {{hero}}'s heart went thump. \"May I go?\" \"You?\" said Aunt Verity. \"Like that? You may go when the floors are washed and the silver is polished and the lentils are sorted.\" There were a great many lentils. By the time {{hero}} looked up, the carriage was gone. Aunt Verity and cousin Odette were inside it, and the big front door was locked."
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "\"Tonight!\" said cousin Odette, reading from a shiny gold card. \"Anybody can play at the Great Hall! And the best one gets to join the orchestra!\" {{hero}} dropped the broom. \"Anybody?\" \"Anybody clean,\" said Aunt Verity, and gave {{hero}} a list of jobs as long as a scarf. {{hero}} worked like the wind. It was no use. When the last pot was shining, the house was empty, the carriage had rolled away, and {{hero}} was still covered in ash from top to toe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "Someone tapped at the kitchen window. It was the old woman who came by on cold days to warm her hands at the fire. {{hero}} always saved her the best chair. \"Now I'll do something for you,\" she said, and she clapped. The ash flew off {{hero}} and turned into a silver coat. On {{hero}}'s feet were two glass slippers. \"It lasts until twelve,\" said the old woman. \"Not one minute more.\" {{hero}} ran all the way to the Great Hall, stepped into the light, and began to play."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "\"You've been kind to me all winter,\" said a voice. It was the old woman who sat by the kitchen fire when it snowed. \"Hold out your arms.\" She blew, and the ashes whirled up and settled again as a long silver coat. Two slippers made of glass rang on the floor. \"At the last stroke of midnight, it's ashes again,\" she warned. {{hero}} promised to remember. Soon {{they}} stood on the stage of the Great Hall with a hundred faces looking up. {{hero}} lifted the old fiddle and played the tune."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "Oh, how it danced! People stopped whispering. The conductor put down his cup. The tune climbed higher and higher, up to the very place where it always stopped, and {{hero}} thought, now, now I'll find the ending. BONG, said the clock. Midnight! {{hero}} grabbed the fiddle and ran. BONG! Down the steps {{they}} went. BONG! One glass slipper came off and there was no time to go back. The silver coat fell away in a puff of ash. And nobody in the Great Hall even knew {{hero}}'s name."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "It was the best {{hero}} had ever played. The whole hall was holding its breath. Up went the tune, up and up, and the ending was so close that {{hero}} could almost hear it. Then the big clock began to strike. One. Two. \"Oh, no!\" {{hero}} jumped off the stage and ran for the doors. Seven. Eight. A slipper flew off on the stairs. Eleven. Twelve. And there in the dark street stood {{hero}}, in the old ashy clothes, with one bare foot and a tune with no ending."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "The next day the conductor came to the tall grey house, carrying the glass slipper on a cushion. \"Last night somebody played for us and ran away,\" he said. \"I am looking for the foot that fits this.\" \"Into the scullery,\" hissed Aunt Verity, and she shut the door on {{hero}}. Through the keyhole {{hero}} saw cousin Odette put out her foot. The slipper went on. It fitted! \"Well, there we are,\" said Aunt Verity. \"It was my Odette all along.\" {{hero}}'s eyes stung. Lots of people have feet that size."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "Knock, knock! It was the conductor from the Great Hall, and he had the glass slipper with him. \"Whoever this fits must be our mystery player,\" he said. {{hero}} started forward, but Aunt Verity was quicker. \"You have pots to do,\" she said, and pushed {{hero}} into the scullery and closed the door. {{hero}} listened. \"Try it, Odette. There! A perfect fit!\" \"Wonderful!\" said the conductor. {{hero}} leaned on the door in the dark. It was only a shoe. How could a shoe get it so wrong?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "\"Will you play us the end of that tune?\" the conductor asked. \"I have been humming it all night. La la, la la la, laaa... and then what?\" \"I don't know,\" whispered Odette. She sounded scared. And {{hero}} stood up straight. Of course! Any foot could fit a slipper. But there was only one person in the whole world who could finish that tune. The fiddle was right there, hidden behind the big pots. {{hero}} was covered in ash, and there was no silver coat this time."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "Then the conductor began to hum. It was {{hero}}'s tune! He hummed it up, and up, and then he stopped. \"That is where it broke off,\" he said. \"How does it end, my dear?\" Odette didn't answer. She couldn't. Nobody could, thought {{hero}}. Nobody but me. {{hero}} looked down at {{their}} ashy clothes and bare feet. There was no magic to help today. But the old woman hadn't made the tune. {{hero}} had. {{hero}} reached behind the big pots, where the fiddle was hidden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "The scullery door banged open. \"Get back in there!\" cried Aunt Verity. {{hero}} did not get back in there. {{hero}} tucked the old fiddle under {{their}} chin and played. The bow was shaking. The tune danced, and it climbed, up to the place where it always stopped, and this time no clock was striking. {{hero}} took a breath and stepped right over the edge. And there was the ending! It came tumbling down like bells, like running feet, like somebody coming home. When it was over, nobody made a sound. Then Odette took off the slipper. \"It was never me,\" she said."
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "{{hero}} walked out into the middle of the best carpet, leaving ashy footprints. \"Excuse me,\" {{hero}} said. \"It goes like this.\" Aunt Verity gasped. {{hero}} played. {{hero}} played the dancing part and the climbing part, and then came the edge, the scary place where there wasn't any more. {{hero}} shut both eyes and kept going. One note. Another. And the ending opened up like a door with the sun behind it. The conductor had tears on his cheeks. \"It fits,\" he said. And he wasn't talking about the shoe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "So {{hero}} went to live at the Great Hall, in a room with a window, and played in the orchestra every night in {{their}} own clothes. Odette came to listen, and clapped the loudest of all. The glass slipper stands on the shelf by {{hero}}'s bed. {{hero}} keeps pencils in it. And in the front row, on cold evenings, there is always one seat saved, close to the stove, for an old woman who likes to warm her hands."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "\"Will you join us?\" asked the conductor. \"Yes,\" said {{hero}}. \"But not in the silver coat. In this.\" And {{hero}} did. The fiddle still has string around its neck, and it still sounds just a tiny bit like a cat in a bucket, and people come from miles away to hear it. Odette is learning the drums. She is very good, and very loud. And when anyone asks {{hero}} how the tune got its ending, {{hero}} says, \"I had to stop running away first.\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

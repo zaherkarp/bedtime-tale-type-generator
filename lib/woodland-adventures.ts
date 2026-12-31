@@ -4,6 +4,8 @@ export interface WoodlandAdventure {
   title: string;
   emoji: string;
   setup: string;
+  /** Who {{hero}} is. Every opener must say so, or the tale has no protagonist. */
+  protagonist: string;
   themes: readonly string[];
   coreBeats: readonly string[];
   expansionBeats: readonly string[];
@@ -16,6 +18,7 @@ export const WOODLAND_ADVENTURES: readonly WoodlandAdventure[] = [
     title: "The lantern at the ferry",
     emoji: "🏮",
     setup: "A small courier and a friend help a missing lamplighter return a warm light to a rainy river crossing.",
+    protagonist: "a young otter, the village courier of Alderhook",
     themes: ["kindness", "noticing", "working together"],
     coreBeats: [
       "The little courier notices that the ferry lantern has gone dark and waits safely on the bank.",
@@ -41,6 +44,7 @@ export const WOODLAND_ADVENTURES: readonly WoodlandAdventure[] = [
     title: "The winter pantry",
     emoji: "🥣",
     setup: "A young pantry helper discovers that the village gathering needs more ingredients and brings neighbors together around a shared winter supper.",
+    protagonist: "a young red squirrel, Orvella's helper at the pantry",
     themes: ["generosity", "resourcefulness", "belonging"],
     coreBeats: [
       "The pantry helper and keeper notice that the shared soup ingredients will not stretch to every guest.",
@@ -66,6 +70,7 @@ export const WOODLAND_ADVENTURES: readonly WoodlandAdventure[] = [
     title: "The bridge of woven reeds",
     emoji: "🌾",
     setup: "Two groups preparing a spring gathering are separated by a swollen brook, and a young helper brings their ideas together for a safe reunion.",
+    protagonist: "a young fox who carries messages in Larkfen",
     themes: ["listening", "patience", "cooperation"],
     coreBeats: [
       "Spring rain makes a brook too high for the usual stepping stones; both groups stay on safe dry banks.",

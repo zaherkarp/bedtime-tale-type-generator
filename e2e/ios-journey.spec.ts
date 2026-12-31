@@ -55,7 +55,7 @@ async function choose(page: Page, family: "folktale" | "fable", startURL = "/") 
     await page.getByTestId("tale-type-cinderella").click();
   }
   await page.getByTestId("hero-name").fill("Amara");
-  await page.getByTestId("age-band-6-8").click();
+  await page.getByTestId("age-band-3-5").click();
   await page.getByTestId("length-long").click();
 }
 
@@ -183,6 +183,7 @@ test("a waiting update never covers generated or saved Woodland reading", async 
   await page.goto(offlineOrigin.url);
   await page.getByTestId("family-woodland-adventure").click();
   await page.getByTestId("adventure-woodland-lantern-ferry").click();
+  await page.getByTestId("age-band-3-5").click();
   await page.getByTestId("hero-name").fill("Nim");
   await page.getByTestId("generate-button").click();
   await expect(page.getByTestId("story-body")).toContainText("Goodnight, Nim.", { timeout: 20_000 });

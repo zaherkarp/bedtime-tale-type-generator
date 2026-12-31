@@ -12,7 +12,8 @@ describe("corpus registry", () => {
   it("lists every baked corpus with a loader", () => {
     expect(BAKED_CORPORA.length).toBeGreaterThan(0);
     for (const corpus of BAKED_CORPORA) {
-      expect(corpus.key).toBe(`${corpus.sourceId}.${corpus.ageBand}.${corpus.length}`);
+      const suffix = corpus.mode === "arc" ? ".arc" : "";
+      expect(corpus.key).toBe(`${corpus.sourceId}.${corpus.ageBand}.${corpus.length}${suffix}`);
     }
   });
 
@@ -38,6 +39,14 @@ describe("chooseCorpus", () => {
     const choice = chooseCorpus(sample.sourceId, "9-12", "long");
     expect(choice?.exact).toBe(false);
     expect(choice?.key.startsWith(`${sample.sourceId}.`)).toBe(true);
+  });
+
+  it("chooses the story model by age before anything else", () => {
+    expect(chooseCorpus("cinderella", "3-5", "medium")?.key).toBe("cinderella.6-8.medium");
+    expect(chooseCorpus("cinderella", "6-8", "medium")).toEqual({ key: "cinderella.6-8.medium.arc", exact: true });
+    expect(chooseCorpus("cinderella", "9-12", "medium")).toEqual({ key: "cinderella.9-12.medium.arc", exact: true });
+    // Asking for an unwritten length must not hand over the younger band.
+    expect(chooseCorpus("cinderella", "9-12", "long")).toEqual({ key: "cinderella.9-12.medium.arc", exact: false });
   });
 
   it("never falls back across tales", () => {
