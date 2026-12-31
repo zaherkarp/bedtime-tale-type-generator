@@ -49,6 +49,7 @@ export interface StoryArc {
   /** Who {{hero}} is in this story. */
   protagonist: string;
   beats: Readonly<Record<ArcStep, string>>;
+  /** Shown to parents under fables, so write them as plain sentences. */
   safetyNotes: readonly string[];
 }
 
@@ -146,8 +147,8 @@ export const STORY_ARCS: readonly StoryArc[] = [
       resolution: "The hero came without owing it, and no longer needs to be loud about being small.",
     },
     safetyNotes: [
-      "As in lib/fables.ts: no hunters, nobody set the ropes, and the lion never suggests eating the mouse.",
-      "Rising water is new here. The curated fable removes any fear for the trapped lion; the arc needs a deadline, and both get clear.",
+      "There are no hunters, nobody set the ropes, and the lion never suggests eating the mouse.",
+      "Unlike our bedtime telling, this one has real danger: water rises around the trapped lion. Both of them get clear.",
     ],
   },
   {

@@ -79,3 +79,17 @@ test("the folktale path is unchanged by the second door", async ({ page }) => {
   await expect(page.getByTestId("length-medium")).toContainText(/medium/i);
   await expect(page.getByTestId("behind-the-story")).toHaveCount(0);
 });
+
+test("the provenance panel describes the arc that was told, not the calm telling", async ({ page }) => {
+  await page.goto("/?fable=lion-and-the-mouse");
+  await page.getByTestId("age-band-9-12").click();
+  await page.getByTestId("hero-name").fill("Amara");
+  await page.getByTestId("generate-button").click();
+  const behind = page.getByTestId("behind-the-story");
+  await expect(behind).toBeVisible({ timeout: 20_000 });
+  await behind.getByText("Behind the story").click();
+  await expect(behind).toContainText(/water rises around the trapped lion/i);
+  await expect(behind).toContainText("Perry 150");
+  // True of the bedtime version only.
+  await expect(behind).not.toContainText(/any fear of what would happen/i);
+});

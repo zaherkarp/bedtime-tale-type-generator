@@ -13,6 +13,7 @@ import { sourceIdOf } from "@/lib/schema";
 import { getFable, FABLE_IDS } from "@/lib/fables";
 import { getWoodlandAdventure, WOODLAND_ADVENTURE_IDS } from "@/lib/woodland-adventures";
 import { getAtuEntry, ATU_TYPE_IDS } from "@/lib/atu-index";
+import { getStoryArc } from "@/lib/story-arcs";
 import { storyModeFor, type StoryMode } from "@/lib/story-mode";
 import type { AgeBand } from "@/lib/tale-types";
 import { parseStory } from "@/lib/story";
@@ -278,6 +279,9 @@ export default function Home() {
             /* Provenance is for the parent, after the tale — never part of it. */
             behindTheStory={
               request?.kind === "fable" ? getFable(request.fableId) : undefined
+            }
+            arcNotes={
+              request && mode === "arc" ? getStoryArc(sourceIdOf(request))?.safetyNotes : undefined
             }
           />
         )}
