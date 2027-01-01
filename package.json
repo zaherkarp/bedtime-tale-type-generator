@@ -27,7 +27,8 @@
     "fragments:fingerprint": "node --experimental-strip-types scripts/fingerprint-fragments.ts",
     "corpus-registry:build": "node --experimental-strip-types scripts/build-corpus-registry.ts",
     "corpus-registry:check": "node --experimental-strip-types scripts/build-corpus-registry.ts --check",
-    "serve:export": "node --experimental-strip-types scripts/serve-export.ts"
+    "serve:export": "node --experimental-strip-types scripts/serve-export.ts",
+    "vet:settings": "node --experimental-strip-types scripts/vet-settings.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.113.0",
