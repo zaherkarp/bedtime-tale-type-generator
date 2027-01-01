@@ -61,6 +61,7 @@ import { z } from "zod";
 import { getAgeBand } from "../lib/age-bands.ts";
 import type { FragmentGroup, FragmentStore, SlotFragments } from "../lib/fragments.ts";
 import { getLength } from "../lib/length.ts";
+import { compareFingerprint } from "../lib/fingerprint.ts";
 import { slotSpace, slotTag } from "../lib/narration-plan.ts";
 import { SETTING_IDS, type SettingId } from "../lib/settings.ts";
 import {
@@ -174,6 +175,41 @@ if (onlySlot && !existing && !dryRun) {
 
 const binds = readBinds(id);
 const bindKeys = castKeys(binds);
+
+/**
+ * A partial re-bake must not be a way to silence the drift gate.
+ *
+ * `fragments:fingerprint` exists because the registry can move under a corpus:
+ * a beat is rewritten and the committed paragraphs still describe the old one,
+ * which the audit cannot see because slot ids are positional. Its `--write`
+ * is documented as a claim a person makes after reading the prose, not a way
+ * to make the check stop complaining.
+ *
+ * A --slot run regenerates one slot against the *current* registry while every
+ * other slot still answers the old one. Stamping a fresh fingerprint on that
+ * would make exactly the claim `--write` reserves for a person, silently, for
+ * prose nobody re-read. So: refuse, and name the full re-bake as the fix. The
+ * check is here rather than after the bake because the point is not to spend
+ * the calls.
+ */
+if (onlySlot && !dryRun && existing) {
+  const drift = compareFingerprint(
+    existing.fingerprint,
+    fingerprintForSource(source, ageBand, length, bindKeys),
+  );
+  if (drift.kind === "drift") {
+    throw new Error(
+      `${outPath} was baked before ${drift.changed.join(", ")} changed in the registry, so its other slots are already stale. ` +
+        `Re-baking "${onlySlot}" alone would stamp a current fingerprint onto prose written for the old registry and hide that. ` +
+        `Re-bake the whole corpus, or re-stamp with \`npm run fragments:fingerprint -- --write\` first if you have read the prose and it still fits.`,
+    );
+  }
+  if (drift.kind === "algorithm") {
+    throw new Error(
+      `${outPath} carries fingerprint algorithm ${drift.found} and this build expects ${drift.expected}. Re-stamp or re-bake the whole corpus before a partial re-bake.`,
+    );
+  }
+}
 
 // One plan, only to learn the per-slot word target: it is a function of slot
 // count, which is a function of length, so any seed gives the same answer.
@@ -351,11 +387,20 @@ const store: FragmentStore = {
   ageBand,
   length,
   provenance,
-  // Stamped here rather than by a separate pass, so a bake can never produce a
-  // corpus whose fingerprint is absent or already stale. A slot re-bake
-  // recomputes it from the same inputs, so it is unchanged unless the registry
-  // moved underneath the corpus — in which case the audit should say so.
-  fingerprint: fingerprintForSource(source, ageBand, length, bindKeys),
+  // Stamped here rather than by a separate pass, so a full bake can never
+  // produce a corpus whose fingerprint is absent or already stale.
+  //
+  // A partial re-bake carries the existing one through untouched instead. The
+  // guard above has already established that it matches, so recomputing would
+  // give the same value where one is present; the case that matters is a
+  // corpus that has none. There, writing a fresh fingerprint would turn a
+  // corpus the gate currently fails as unverified into one it passes, on the
+  // strength of regenerating a single slot. Absent stays absent.
+  ...(onlySlot
+    ? existing!.fingerprint
+      ? { fingerprint: existing!.fingerprint }
+      : {}
+    : { fingerprint: fingerprintForSource(source, ageBand, length, bindKeys) }),
   slots: mergedSlots,
 };
 
