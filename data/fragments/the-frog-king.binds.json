@@ -1,0 +1,49 @@
+{
+  "introducedAt": "spine:0",
+  "bundles": [
+    {
+      "treasure": {
+        "a": "a golden ball that caught the last of the light",
+        "the": "the golden ball"
+      },
+      "companion": {
+        "a": "a small green frog with patient eyes",
+        "the": "the little frog"
+      },
+      "water": "the old stone well behind the garden"
+    },
+    {
+      "treasure": {
+        "a": "a glass marble as big as a plum",
+        "the": "the glass marble"
+      },
+      "companion": {
+        "a": "a speckled frog no bigger than a spoon",
+        "the": "the speckled frog"
+      },
+      "water": "the deep green well by the gate"
+    },
+    {
+      "treasure": {
+        "a": "a little brass bell on a blue ribbon",
+        "the": "the brass bell"
+      },
+      "companion": {
+        "a": "a round little frog with a voice like a creaking door",
+        "the": "the round little frog"
+      },
+      "water": "the mossy well at the end of the path"
+    },
+    {
+      "treasure": {
+        "a": "a smooth white pebble with a gold stripe",
+        "the": "the white pebble"
+      },
+      "companion": {
+        "a": "a thoughtful frog who blinked very slowly",
+        "the": "the thoughtful frog"
+      },
+      "water": "the quiet well under the willow"
+    }
+  ]
+}
