@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "fable",
+  "sourceId": "lion-and-the-mouse",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "186d2c469ccfa750",
+      "beats": "f19f6920031ead9a",
+      "safety": "3ec68737dfa52171"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "{{hero}} was the smallest mouse in the whole burrow, and was very tired of hearing about it. \"Too small to carry that,\" said the big brothers. \"Too small to come with us,\" said the big sisters. {{hero}} stamped a foot. It didn't make any noise. \"One day,\" said {{hero}}, \"I'm going to do something so big that you'll all have to look UP at me.\" Everybody laughed. So {{hero}} marched out of the front door, all alone, to find something big to do."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "Under a flat stone in the wide yellow grass lived a mouse called {{hero}}. {{hero}} had nine brothers and sisters, and every single one of them was bigger. When there was a seed to be carried, somebody else carried it. When there was a story to be told, somebody else was in it. \"I'm small on the outside,\" {{hero}} told them. \"I'm ENORMOUS on the inside.\" They patted {{hero}} on the head. That did it. {{hero}} set off across the grass to prove it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "There was a hill in the way. It was warm and golden, and {{hero}} ran right up it to get a better view. Then the hill opened one eye. \"Who,\" it said, \"is standing on my nose?\" It was a lion! Down came a paw as big as a table, and there was {{hero}}, stuck underneath. \"Let me go!\" squeaked {{hero}}. \"And one day I'll help you! I promise!\" The lion laughed so hard that the birds flew up. \"You? Help me?\" But he lifted his paw. \"Off you go, little one,\" he said."
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "{{hero}} climbed a soft yellow hill, and was halfway through shouting \"I'm the king of the...\" when the hill sneezed. It was not a hill. It was a sleeping lion, and now he was awake and grumpy, with one great paw resting on {{hero}}'s tail. {{hero}} was too scared to be polite. \"If you let me go, I'll pay you back! I'll help you one day! It's a promise!\" The lion's whiskers twitched. Then he roared with laughter. \"What a thing to say!\" he said, and he let {{hero}} go."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "A promise is a promise. The very next morning {{hero}} was back. \"I've come to help!\" {{hero}} brought the lion a seed for his breakfast. He looked at it sadly. {{hero}} tried to brush his mane, and got lost in it. Then {{hero}} said, \"I'll be your guard while you nap!\" So the lion lay down and shut his eyes. \"WATCH OUT!\" yelled {{hero}}. It was a moth. \"WATCH OUT!\" It was a leaf. \"WATCH OUT!\" It was the lion's own tail."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "{{hero}} wanted to keep that promise as fast as possible. \"What can I do?\" {{hero}} asked the lion, first thing in the morning. \"Can I fetch something? Can I fight someone?\" The lion only wanted a nap. \"Then I'll keep watch!\" said {{hero}}, and stood on a pebble, being fierce. A beetle walked by. \"DANGER!\" shouted {{hero}}. The lion leaped up. A petal fell. \"DANGER!\" The lion leaped up again. By lunchtime he had been saved from eleven things, and he had not slept one wink."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "\"Little one,\" said the lion, with his eyes half shut, \"do you know what would help me most of all? Go home.\" He didn't say it in a mean way. But the zebras heard, and they giggled, and the giraffes bent down to see what was so funny. {{hero}}'s ears burned. \"Fine!\" shouted {{hero}}. \"Then I take my promise back! I don't owe you anything!\" And {{hero}} ran all the way home and wouldn't talk to anybody, not even at supper."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "At last the lion sighed a sigh that blew {{hero}} right off the pebble. \"Please,\" he said. \"No more help. You are just too small for it.\" Too small! It was the very worst thing that he could have said. All around the water hole, animals were laughing. {{hero}} blinked hard. \"I'm not your friend, then,\" said {{hero}}. \"And I take back my promise. All of it!\" It was a long walk home, and the grass had never seemed so tall."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "That night there was thunder a long way off. Then came another sound. It was a roar, but it was a strange one, all cracked in the middle. \"The lion's in trouble,\" whispered the biggest brother. \"He's in the dry gully, tangled up in those old ropes and vines. The elephants pulled, and it only got tighter. And when the rain comes, that gully will fill up with water.\" Everyone shivered. {{hero}} lay in the dark and listened. There was no promise any more. {{hero}} had taken it back."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "Rain was coming. {{hero}} could smell it. Then a zebra galloped past, and all the mice heard what she was shouting. \"The lion is stuck! He fell in the gully, in the old ropes! Nobody can get him out!\" Everybody big had tried. They had pulled and pulled, and the ropes had pulled right back. And if the rain filled the gully before morning... The zebra didn't finish. {{hero}} pulled the blanket up. \"I don't owe him anything,\" {{hero}} said, very quietly. It didn't help at all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "{{hero}} got up. It wasn't because of the promise. The lion was stuck and scared, and {{hero}} knew just how that felt. So out {{they}} went, through the black grass, all the way to the gully. The lion was wrapped up like a parcel. {{hero}} looked at the ropes, the way only somebody very small can look, from right up close. They all twisted and turned, and they all went to the same place. It was one fat knot, deep inside, where no big paw could ever reach."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "\"Oh, whiskers,\" said {{hero}}, and threw off the blanket, and ran. It was a long way in the dark. Down in the gully lay the lion, with ropes and creepers all around him. \"Go home, little one,\" he said. \"It's going to rain.\" \"No,\" said {{hero}}. {{they}} crawled in among the ropes, under this one and over that one. The elephants had pulled from the outside. But on the inside there was a gap just as big as a mouse, and at the end of it was the knot that held up all the rest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "\"Don't move,\" said {{hero}}. \"If you pull, it squeezes. You have to trust me.\" The lion held as still as a stone. {{hero}} began to chew. The rope tasted of dust and old mud. Crunch. Crunch. Boom! went the thunder, right overhead. Rain came down. A little stream ran along the gully, and then a bigger one, cold around the lion's paws. {{hero}}'s teeth hurt. {{hero}}'s whole face hurt. One more thread. One more. SNAP! The knot flew open, all the ropes fell down like spaghetti, and the lion jumped free with {{hero}} holding on to his ear."
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "Nibble, nibble, nibble. {{hero}} had never bitten anything so tough. Drip, went the rain. Then it wasn't drip any more, it was pour. \"The water's coming,\" said the lion. His voice shook. \"Hold still!\" said {{hero}}, with a mouth full of rope. Half the knot was gone. {{hero}}'s teeth ached and the water was up to {{their}} tail. {{hero}} shut both eyes and bit down with every bit of that enormous inside. TWANG! The ropes let go. \"Climb on!\" shouted the lion, and up the bank they went, in one huge leap, with the flood roaring by behind them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "They sat on top of the hill and watched the water rush past. The lion was quiet for a while. \"I thought that you took your promise back,\" he said. \"I did,\" said {{hero}}. \"I didn't come because of that. I just came.\" The lion lay down flat, with his chin on the ground, until his eyes were lower than {{hero}}'s. He had to look UP. \"Thank you,\" he said. In the morning, he walked {{hero}} home. You should have seen the faces of those nine big mice."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "\"I said you were too small,\" said the lion, when they had both got their breath back. \"I was wrong. You were the only one who was small enough.\" {{hero}} thought that was the best thing anybody had ever said. The next day the lion had his nap, and {{hero}} kept watch, sitting between his ears. A moth went by. {{hero}} looked at it. {{hero}} let it go. When you've really saved somebody once, you don't need to shout about moths."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

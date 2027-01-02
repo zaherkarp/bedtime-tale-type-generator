@@ -27,6 +27,7 @@
 
 import { BAKED_CORPORA, CORPUS_LOADERS } from "./corpus-registry.ts";
 import type { FragmentStore } from "./fragments.ts";
+import { storyModeFor, type StoryMode } from "./story-mode.ts";
 
 /** Which corpus answered, and whether it is the one that was asked for. */
 export interface CorpusMatch {
@@ -48,6 +49,11 @@ export const BAKED_SOURCE_IDS: ReadonlySet<string> = new Set(
   BAKED_CORPORA.map((c) => c.sourceId),
 );
 
+/** Whether this tale is written in a given story model. */
+export function hasMode(sourceId: string, mode: StoryMode): boolean {
+  return BAKED_CORPORA.some((c) => c.sourceId === sourceId && c.mode === mode);
+}
+
 /** Whether this tale has any corpus at all, at any age band or length. */
 export function hasCorpus(sourceId: string): boolean {
   return BAKED_SOURCE_IDS.has(sourceId);
@@ -67,17 +73,24 @@ export function chooseCorpus(
   ageBand: string,
   length: string,
 ): { key: string; exact: boolean } | undefined {
-  const forSource = BAKED_CORPORA.filter((c) => c.sourceId === sourceId);
+  // The story model comes first: a calm telling at the right length is still
+  // the wrong kind of story for a ten year old, and an arc is the wrong kind
+  // for a four year old. Only a tale with nothing in the wanted model crosses.
+  const mode = storyModeFor(ageBand);
+  const all = BAKED_CORPORA.filter((c) => c.sourceId === sourceId);
+  const inMode = all.filter((c) => c.mode === mode);
+  const forSource = inMode.length > 0 ? inMode : all;
   if (forSource.length === 0) return undefined;
 
-  const exact = forSource.find((c) => c.ageBand === ageBand && c.length === length);
+  const exact = inMode.find((c) => c.ageBand === ageBand && c.length === length);
   if (exact) return { key: exact.key, exact: true };
 
+  // Arcs are written separately for each older band, so the listener's own band
+  // wins there: a 9-12 reader asking for "long" must not be handed the 6-8 one.
   const sameLength = forSource.find((c) => c.length === length);
-  if (sameLength) return { key: sameLength.key, exact: false };
-
   const sameAge = forSource.find((c) => c.ageBand === ageBand);
-  if (sameAge) return { key: sameAge.key, exact: false };
+  const nearest = mode === "arc" ? (sameAge ?? sameLength) : (sameLength ?? sameAge);
+  if (nearest) return { key: nearest.key, exact: false };
 
   return { key: forSource[0].key, exact: false };
 }

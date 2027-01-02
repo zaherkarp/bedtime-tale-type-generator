@@ -24,7 +24,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Bedtime Tale Generator",
     short_name: "Bedtime Tales",
     description:
-      "Pick a tale type, add a hero, and drift off to a custom bedtime story that always ends in sleep.",
+      "Pick a tale type, add a hero, and get a calm bedtime story for little ones or a full adventure for ages six and up.",
     start_url: "/",
     scope: "/",
     display: "standalone",

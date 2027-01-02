@@ -53,9 +53,8 @@
  */
 
 import { corpusFiles, readCorpus } from "./corpus-files.ts";
-import { findSource, planForSource, sourceExpansions, sourceSpine } from "../lib/corpus-source.ts";
+import { findSource, planForSource, slotSpaceForSource } from "../lib/corpus-source.ts";
 import { BIND_FORM_NAMES, UNIVERSAL_SLOTS, type FragmentStore } from "../lib/fragments.ts";
-import { slotSpace } from "../lib/narration-plan.ts";
 import { getLength } from "../lib/length.ts";
 import { assemble, placeholderRefsIn } from "../lib/assemble.ts";
 import { deriveSeed, makeRng, tellingSeed } from "../lib/seed.ts";
@@ -116,10 +115,8 @@ for (const file of corpusFiles()) {
   // 1. Coverage. Optional slots are reported rather than failed: a corpus baked
   // before the place slot existed is incomplete, not broken, and assembly skips
   // an optional slot it has no pool for.
-  const space = slotSpace({
-    spine: sourceSpine(source),
-    expansions: sourceExpansions(source),
-  });
+  const mode = store.mode ?? "wind-down";
+  const space = slotSpaceForSource(source, mode);
   const optional = new Set(space.optionalSlotIds);
   const present = new Set(store.slots.map((s) => s.slotId));
   const missing = space.slotIds.filter((id) => !present.has(id));
@@ -176,7 +173,11 @@ for (const file of corpusFiles()) {
   const texts: string[] = [];
   const wordCounts: number[] = [];
 
-  for (let i = 0; i < TELLINGS; i++) {
+  // Arc slots hold two wordings, so an even draw already sits at 50% against a
+  // 60% limit. At 120 tellings chance alone crosses it now and then; more
+  // tellings narrow the noise without loosening the limit.
+  const tellings = mode === "arc" ? TELLINGS * 4 : TELLINGS;
+  for (let i = 0; i < tellings; i++) {
     const heroName = `Hero${i}`;
     const settingText = SETTING_SAMPLES[i % SETTING_SAMPLES.length];
     const settingId = classifySetting(settingText);
@@ -193,6 +194,7 @@ for (const file of corpusFiles()) {
       store.length as TaleLength,
       makeRng(deriveSeed(seed, "plan")),
       settingId,
+      mode,
     );
 
     // No `used` set: each telling is an independent reader, which is the case
@@ -224,7 +226,7 @@ for (const file of corpusFiles()) {
     for (const group of slot.groups)
       for (const fragment of group.fragments)
         if (!uses.has(fragment.id)) dead.push(fragment.id);
-  if (dead.length) failures.push(`${file}: never chosen in ${TELLINGS} tellings: ${dead.join(", ")}`);
+  if (dead.length) failures.push(`${file}: never chosen in ${tellings} tellings: ${dead.join(", ")}`);
 
   // 5. Dominant fragments, measured against how often their slot was reached
   // rather than against the telling count — an expansion slot that only appears
@@ -242,7 +244,7 @@ for (const file of corpusFiles()) {
   console.log(`  fragments: ${uses.size} used, ${dead.length} dead`);
 
   // 6. Length band, where the family declares one.
-  const band = getLength(store.length as TaleLength, source.family);
+  const band = getLength(store.length as TaleLength, mode === "arc" ? "arc" : source.family);
   const lo = Math.min(...wordCounts);
   const hi = Math.max(...wordCounts);
   const meanWords = Math.round(

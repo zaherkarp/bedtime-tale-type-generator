@@ -22,13 +22,17 @@
  */
 
 import type { CorpusFingerprint } from "./fingerprint.ts";
-import { fingerprintAtu, fingerprintFable, fingerprintWoodlandAdventure } from "./fingerprint.ts";
+import { fingerprintArc, fingerprintAtu, fingerprintFable, fingerprintWoodlandAdventure } from "./fingerprint.ts";
 import type { StoryFamily } from "./length.ts";
+import { ARC_STEPS, getStoryArc, type StoryArc } from "./story-arcs.ts";
+import type { StoryMode } from "./story-mode.ts";
 import {
+  planArc,
   planAtu,
   planFable,
   planWoodlandAdventure,
   slotIntent,
+  slotSpace,
   type NarrationPlan,
 } from "./narration-plan.ts";
 import type { Rng } from "./seed.ts";
@@ -44,9 +48,9 @@ import {
 } from "./tale-types.ts";
 
 export type CorpusSource =
-  | { kind: "atu"; family: StoryFamily; taleType: TaleType }
-  | { kind: "fable"; family: StoryFamily; fable: Fable }
-  | { kind: "woodland-adventure"; family: StoryFamily; adventure: WoodlandAdventure };
+  | { kind: "atu"; family: Exclude<StoryFamily, "arc">; taleType: TaleType }
+  | { kind: "fable"; family: Exclude<StoryFamily, "arc">; fable: Fable }
+  | { kind: "woodland-adventure"; family: Exclude<StoryFamily, "arc">; adventure: WoodlandAdventure };
 
 /**
  * Look a source up by id, across all three registries.
@@ -104,13 +108,39 @@ export function sourceExpansions(source: CorpusSource): "positional" | readonly 
   return source.kind === "atu" ? "positional" : source.kind === "fable" ? (source.fable.expansionBeats ?? []) : source.adventure.expansionBeats;
 }
 
+/** The id every registry agrees on, whichever family the source is from. */
+function idOf(source: CorpusSource): string {
+  return source.kind === "atu" ? source.taleType.id : source.kind === "fable" ? source.fable.id : source.adventure.id;
+}
+
+/** An arc corpus with no arc beside it has nothing to be planned from. */
+function requireArc(source: CorpusSource): StoryArc {
+  const arc = getStoryArc(idOf(source));
+  if (!arc) throw new Error(`No story arc for ${idOf(source)} in lib/story-arcs.ts`);
+  return arc;
+}
+
+/** Every slot a corpus must fill, for whichever model it was written for. */
+export function slotSpaceForSource(
+  source: CorpusSource,
+  mode: StoryMode,
+): { slotIds: string[]; optionalSlotIds: string[] } {
+  return mode === "arc"
+    ? { slotIds: ARC_STEPS.map((step) => `arc:${step}`), optionalSlotIds: [] }
+    : slotSpace({ spine: sourceSpine(source), expansions: sourceExpansions(source) });
+}
+
 export function planForSource(
   source: CorpusSource,
   ageBand: AgeBand,
   length: TaleLength,
   rng: Rng,
   settingId: SettingId | null = null,
+  // The mode of the corpus being told, not of the age asked for: a tale whose
+  // arc is unwritten falls back to its calm corpus and needs the calm plan.
+  mode: StoryMode = "wind-down",
 ): NarrationPlan {
+  if (mode === "arc") return planArc(requireArc(source), source.kind, ageBand, length);
   return source.kind === "atu"
     ? planAtu(source.taleType, ageBand, length, rng, settingId)
     : source.kind === "fable"
@@ -139,7 +169,9 @@ export function fingerprintForSource(
   ageBand: AgeBand,
   length: TaleLength,
   castKeys: readonly string[],
+  mode: StoryMode = "wind-down",
 ): CorpusFingerprint {
+  if (mode === "arc") return fingerprintArc({ arc: requireArc(source), ageBand, length });
   return source.kind === "atu"
     ? fingerprintAtu({ taleType: source.taleType, ageBand, length, castKeys })
     : source.kind === "fable"

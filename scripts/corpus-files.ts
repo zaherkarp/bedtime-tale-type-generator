@@ -19,7 +19,7 @@ export const DIR = "data/fragments";
  * companion file added to this directory is skipped without anyone having to
  * remember to exclude it.
  */
-export const CORPUS_FILE = /^[a-z0-9-]+\.\d+-\d+\.(short|medium|long)\.json$/;
+export const CORPUS_FILE = /^[a-z0-9-]+\.\d+-\d+\.(short|medium|long)(\.arc)?\.json$/;
 
 export function corpusFiles(): string[] {
   return readdirSync(DIR).filter((f) => CORPUS_FILE.test(f)).sort();

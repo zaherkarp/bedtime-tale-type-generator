@@ -39,7 +39,7 @@ test("generated and saved stories recover from read-aloud errors", async ({ page
   await page.goto("/");
   await page.getByTestId("tale-type-cinderella").click();
   await page.getByTestId("hero-name").fill("Amara");
-  await page.getByTestId("age-band-6-8").click();
+  await page.getByTestId("age-band-3-5").click();
   await page.getByTestId("length-long").click();
   await page.getByTestId("generate-button").click();
   await expect(page.getByTestId("save-button")).toBeVisible();

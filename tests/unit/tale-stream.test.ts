@@ -89,7 +89,7 @@ describe("streamTale", () => {
       undefined,
       instant,
     );
-    expect(cb.onInexact).toHaveBeenCalledWith({ ageBand: "6-8", length: "medium" });
+    expect(cb.onInexact).toHaveBeenCalledWith({ ageBand: "9-12", length: "medium", mode: "arc" });
     expect(cb.onDone).toHaveBeenCalledTimes(1);
   });
 
@@ -131,10 +131,10 @@ describe("streamTale", () => {
     installStorage();
     await streamTale(request(), callbacks(), undefined, instant);
 
-    expect(loadSeenFragments("cinderella.6-8.medium").size).toBeGreaterThan(0);
+    expect(loadSeenFragments("cinderella.6-8.medium.arc").size).toBeGreaterThan(0);
     // Not against another tale's corpus: the ids overlap heavily between the
     // shipped corpora, so a flat history would mark this one read too.
-    expect(loadSeenFragments("the-gingerbread-man.6-8.medium").size).toBe(0);
+    expect(loadSeenFragments("the-gingerbread-man.6-8.medium.arc").size).toBe(0);
   });
 
   it("records against the corpus served, not the one requested", async () => {
@@ -146,10 +146,10 @@ describe("streamTale", () => {
       instant,
     );
 
-    // The fallback served 6-8/medium, so that is what must be remembered —
+    // The fallback served the 9-12/medium arc, so that is what must be remembered —
     // keying by the request would build a history no telling ever reads.
-    expect(loadSeenFragments("cinderella.6-8.medium").size).toBeGreaterThan(0);
-    expect(loadSeenFragments("cinderella.9-12.long").size).toBe(0);
+    expect(loadSeenFragments("cinderella.9-12.medium.arc").size).toBeGreaterThan(0);
+    expect(loadSeenFragments("cinderella.9-12.long.arc").size).toBe(0);
   });
 
   it("still tells a story when storage is blocked", async () => {

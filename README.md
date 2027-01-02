@@ -1,8 +1,11 @@
 # 🌙 Bedtime Tale Generator
 
 Pick a real folktale **tale type** — a pattern from the Aarne–Thompson–Uther
-(ATU) index — name a hero, and get a custom bedtime story that is _engineered to
-end in sleep_. Whatever happens earlier — magic, mischief, a quest, a giggle —
+(ATU) index — name a hero, and get a story. For ages 3–5 it is _engineered to end
+in sleep_. For ages 6 and up the app crosses out "Bedtime" and tells a story with
+a real dramatic arc instead; see [Two story models](#two-story-models).
+
+In the bedtime model, whatever happens earlier — magic, mischief, a quest, a giggle —
 every tale decelerates into a soft "goodnight" cadence, so the last line lands
 like a held breath before sleep.
 
@@ -19,7 +22,7 @@ plans and Bruno Dias's Improv.
 
 ### Original Woodland adventures pilot
 
-The separate **Woodland adventures** choice contains original, fictional story patterns, not a traditional tale type or an adaptation of a published novel. *The lantern at the ferry*, *The winter pantry*, and *The bridge of woven reeds* are explicitly bounded ages 6–8 medium pilots. Each uses the same deterministic local planner and assembler, with a dedicated source ID, age/length corpus key, safety notes and source fingerprint. Each story’s 30 directly authored original paragraphs require no model key or live inference. The fixed setting and cast keep every variant narratively consistent; only the hero's name is personalized in these pilots. The age and duration controls show what is genuinely available. Existing saved tales and the original two families are unchanged. Independent editorial review is required before publication.
+The separate **Woodland adventures** choice contains original, fictional story patterns, not a traditional tale type or an adaptation of a published novel. *The lantern at the ferry*, *The winter pantry*, and *The bridge of woven reeds* are medium-length pilots. The calm tellings described here now serve ages 3–5; ages 6 and up get the arc versions. Each uses the same deterministic local planner and assembler, with a dedicated source ID, age/length corpus key, safety notes and source fingerprint. Each story’s 30 directly authored original paragraphs require no model key or live inference. The fixed setting and cast keep every variant narratively consistent; only the hero's name is personalized in these pilots. The age and duration controls show what is genuinely available. Existing saved tales and the original two families are unchanged. Independent editorial review is required before publication.
 
 ![A generated story ending in sleep](docs/screenshots/story.png)
 
@@ -40,10 +43,10 @@ The separate **Woodland adventures** choice contains original, fictional story p
   Hitopadesha, Kalīla wa Dimna, Akan, and Chinese, Japanese and Korean
   tradition), each grown from a 200-word kernel into a 600–1,600-word bedtime
   story, with parent-facing provenance and per-fable child-adaptation metadata.
-- **The wind-down arc** — every tale type's beats end in a wind-down, and the
+- **The wind-down, for ages 3–5** — every tale type's beats end in a wind-down, and the
   final paragraph pool is written to land on sleep, so every story softens
   toward "goodnight" by construction rather than by instruction.
-- **Age-aware** — 3–5, 6–8, and 9–12 bands tune vocabulary and gentleness.
+- **Age-aware** — 3–5 gets the wind-down; 6–8 and 9–12 each get their own arc.
 - **A paced reveal** — the story arrives a paragraph at a time, at reading
   pace. It is assembled instantly; the pacing is presentational, and it is what
   the stop control and the reading view were built around.
@@ -141,6 +144,31 @@ only the story it is telling. `lib/corpus-registry.ts` is generated from
 > (Cinderella, The Lion and the Mouse, The Gingerbread Man — all 6-8/medium).
 > Every other pick reaches a "not written yet" message. The picker shows the
 > full catalogue rather than hiding the gap.
+
+### Two story models
+
+A ten year old reader said the stories had no dramatic arc. That is what a
+wind-down is, so the older groups now get a different model rather than a
+livelier version of the same one. `lib/story-mode.ts` decides which applies.
+
+|  | **Wind-down** (3–5) | **Arc** (6–8, 9–12) |
+|---|---|---|
+| Plan | the tale's beats plus atmospheric pauses | eight fixed steps: hook, trouble, attempt, setback, low, turn, climax, resolution |
+| The typed name | the hero, or sometimes the listener | always the protagonist, with a role and a flaw |
+| Ending | goodnight | resolved, and not asleep |
+| Header | Bedtime Tales | ~~Bedtime~~ Tales |
+| Defined in | the three registries | `lib/story-arcs.ts` |
+| Prose | `data/fragments/<id>.6-8.medium.json` | `data/fragments/<id>.<age>.medium.arc.json` |
+
+The calm prose keeps its original `6-8` filename because that is the reading
+level it was written at. Arcs are one length and have a fixed cast and setting,
+so the form hides the optional details for them. All six tellable tales have an
+arc at both ages, with two wordings per step.
+
+To add one: append a `StoryArc`, write both corpora, then run
+`npm run corpus-registry:build` and `npm run fragments:fingerprint -- --write`.
+Read it with `npm run tellings:preview -- --id cinderella --age 9-12 --mode arc`.
+`fragments:bake` writes only wind-down corpora.
 
 ### Two story families
 

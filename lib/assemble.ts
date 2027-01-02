@@ -211,7 +211,10 @@ export function assemble(input: AssembleInput): Telling {
   }
 
   const text = [
-    `# ${titleFor(plan.title, details.heroName, plan.sourceKind)}`,
+    // An arc brings its own title. "Sleepy" belongs to the wind-down model.
+    plan.arcTitle
+      ? `# ${details.heroName.trim()} and ${plan.arcTitle}`
+      : `# ${titleFor(plan.title, details.heroName, plan.sourceKind)}`,
     "",
     ...paragraphs.flatMap((p) => [p, ""]),
   ]

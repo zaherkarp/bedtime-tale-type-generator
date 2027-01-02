@@ -40,6 +40,7 @@ import { SETTING_IDS } from "./settings.ts";
 import type { AgeBand, TaleLength, TaleType } from "./tale-types.ts";
 import type { Fable } from "./fables.ts";
 import type { WoodlandAdventure } from "./woodland-adventures.ts";
+import { ARC_STEPS, type StoryArc } from "./story-arcs.ts";
 
 /**
  * Bumped when the set of inputs or the digest function changes, so a format
@@ -149,6 +150,25 @@ export function fingerprintFable(input: {
   };
 }
 
+/** An arc corpus: who the hero is, all eight beats, and the safety decisions. */
+export function fingerprintArc(input: {
+  arc: StoryArc;
+  ageBand: AgeBand;
+  length: TaleLength;
+}): CorpusFingerprint {
+  const { arc } = input;
+  return {
+    algorithm: FINGERPRINT_ALGORITHM,
+    parts: {
+      audience: digest(input.ageBand),
+      length: digest(`arc\u0001${input.length}\u0001${getLength(input.length, "arc").targetWords}`),
+      identity: digest(ordered([arc.sourceId, arc.title, arc.protagonist])),
+      beats: digest(ordered(ARC_STEPS.map((step) => arc.beats[step]))),
+      safety: digest(ordered(arc.safetyNotes)),
+    },
+  };
+}
+
 /** Original adventure source contract: both fixed plot and safety notes matter. */
 export function fingerprintWoodlandAdventure(input: {
   adventure: WoodlandAdventure;
@@ -161,7 +181,7 @@ export function fingerprintWoodlandAdventure(input: {
     algorithm: FINGERPRINT_ALGORITHM,
     parts: {
       ...sharedParts(input.ageBand, input.length, "woodland-adventure", input.castKeys),
-      identity: digest(ordered([adventure.id, adventure.title, adventure.setup])),
+      identity: digest(ordered([adventure.id, adventure.title, adventure.setup, adventure.protagonist])),
       beats: digest(ordered(adventure.coreBeats)),
       expansions: digest(ordered(adventure.expansionBeats)),
       themes: digest(ordered(adventure.themes)),

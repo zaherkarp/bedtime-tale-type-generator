@@ -5,6 +5,7 @@ import Link from "next/link";
 import TaleTypePicker from "@/components/TaleTypePicker";
 import FablePicker from "@/components/FablePicker";
 import WoodlandAdventurePicker from "@/components/WoodlandAdventurePicker";
+import BrandTitle from "@/components/BrandTitle";
 import StoryForm from "@/components/StoryForm";
 import StoryView, { type StoryStatus } from "@/components/StoryView";
 import type { StorySource, TaleRequest } from "@/lib/schema";
@@ -12,6 +13,9 @@ import { sourceIdOf } from "@/lib/schema";
 import { getFable, FABLE_IDS } from "@/lib/fables";
 import { getWoodlandAdventure, WOODLAND_ADVENTURE_IDS } from "@/lib/woodland-adventures";
 import { getAtuEntry, ATU_TYPE_IDS } from "@/lib/atu-index";
+import { getStoryArc } from "@/lib/story-arcs";
+import { storyModeFor, type StoryMode } from "@/lib/story-mode";
+import type { AgeBand } from "@/lib/tale-types";
 import { parseStory } from "@/lib/story";
 import { saveTale } from "@/lib/library";
 import {
@@ -31,6 +35,12 @@ export default function Home() {
   const [source, setSource] = useState<StorySource | null>(null);
   const [request, setRequest] = useState<TaleRequest | null>(null);
 
+  /**
+   * Who is listening. It lives here rather than in the form because the header
+   * depends on it too, and so that going back to pick another tale keeps it.
+   */
+  const [ageBand, setAgeBand] = useState<AgeBand>("6-8");
+
   const [raw, setRaw] = useState("");
   const [status, setStatus] = useState<StoryStatus>("streaming");
   const [errorCode, setErrorCode] = useState<TaleErrorCode | null>(null);
@@ -39,7 +49,7 @@ export default function Home() {
    * length. Said out loud rather than hidden: the tale is right, its size is
    * not. See `lib/corpus-store.ts`.
    */
-  const [inexact, setInexact] = useState<{ ageBand: string; length: string } | null>(
+  const [inexact, setInexact] = useState<{ ageBand: string; length: string; mode: StoryMode } | null>(
     null,
   );
   const [saved, setSaved] = useState(false);
@@ -149,15 +159,22 @@ export default function Home() {
     setSaved(false);
   }
 
+  // On the first screen nobody has said who is listening, so the name stays
+  // whole. After that it follows the story actually on screen: a tale that had
+  // to fall back to its calm telling is a bedtime story and must not deny it.
+  const mode: StoryMode =
+    step === "pick" ? "wind-down" : step === "story" && inexact ? inexact.mode : storyModeFor(ageBand);
+
   return (
     <div className="page-shell mx-auto flex min-h-dvh max-w-5xl flex-col">
       <header className="no-print mb-8 flex items-center justify-between gap-3">
         <button
           type="button"
+          data-testid="home-button"
           onClick={handleNew}
           className="font-serif text-lg text-starlight transition hover:text-amber-soft sm:text-xl"
         >
-          🌙 Bedtime Tales
+          <BrandTitle mode={mode} />
         </button>
         <Link
           href="/library"
@@ -176,7 +193,7 @@ export default function Home() {
               <span aria-hidden className="text-lavender">›</span>
             </Link>
             {/*
-              One door per family, all leading to the same form and the same wind-down;
+              One door per family, all leading to the same form;
               each uses its own distinct source catalogue.
             */}
             <div
@@ -235,6 +252,8 @@ export default function Home() {
         {step === "form" && source && (
           <StoryForm
             source={source}
+            ageBand={ageBand}
+            onAgeBandChange={setAgeBand}
             onGenerate={generate}
             onBack={() => setStep("pick")}
           />
@@ -246,8 +265,10 @@ export default function Home() {
             status={status}
             errorMessage={errorCode ? ERROR_MESSAGES[errorCode] : undefined}
             notice={
-              inexact
-                ? `This tale's storybook is written for ages ${inexact.ageBand} at ${inexact.length} length, so tonight's telling is that size.`
+              inexact && inexact.mode !== storyModeFor(ageBand)
+                ? "This tale has only been written as a calm bedtime telling so far, so that is what you have here."
+                : inexact
+                ? `This tale's storybook is written for ages ${inexact.ageBand} at ${inexact.length} length, so this telling is that size.`
                 : undefined
             }
             saved={saved}
@@ -259,6 +280,9 @@ export default function Home() {
             behindTheStory={
               request?.kind === "fable" ? getFable(request.fableId) : undefined
             }
+            arcNotes={
+              request && mode === "arc" ? getStoryArc(sourceIdOf(request))?.safetyNotes : undefined
+            }
           />
         )}
       </main>
@@ -268,7 +292,7 @@ export default function Home() {
           Sources &amp; credits
         </Link>
         <span className="mx-2">·</span>
-        Sweet dreams. Every tale ends in sleep. 💫
+        {mode === "arc" ? "Every tale gets its ending." : "Sweet dreams. Every tale ends in sleep. 💫"}
       </footer>
     </div>
   );

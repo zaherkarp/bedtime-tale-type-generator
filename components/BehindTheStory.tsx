@@ -18,7 +18,17 @@ import type { Fable } from "@/lib/fables";
  * It is a collapsed `<details>` and it never interrupts the story: a child
  * being read to should not have to sit through a bibliography.
  */
-export default function BehindTheStory({ fable }: { fable: Fable }) {
+export default function BehindTheStory({
+  fable,
+  arcNotes,
+}: {
+  fable: Fable;
+  /**
+   * Set when the arc was told. `fable.adaptation` describes the calm telling
+   * only, and parts of it are untrue of the arc, so these replace it.
+   */
+  arcNotes?: readonly string[];
+}) {
   const a = fable.adaptation;
   const src = fable.source;
 
@@ -33,7 +43,7 @@ export default function BehindTheStory({ fable }: { fable: Fable }) {
 
       <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted">
         <p>
-          This bedtime story is <strong className="text-starlight">original</strong>,
+          This {arcNotes ? "story" : "bedtime story"} is <strong className="text-starlight">original</strong>,
           written fresh tonight. It was inspired by the traditional fable pattern
           known as{" "}
           <span className="text-starlight">&ldquo;{fable.title}&rdquo;</span>, from
@@ -86,6 +96,14 @@ export default function BehindTheStory({ fable }: { fable: Fable }) {
           </div>
         )}
 
+        {arcNotes ? (
+        <div>
+          <p className="text-starlight">Our adventure adaptation</p>
+          <ul className="mt-2 list-disc space-y-1 pl-8">
+            {arcNotes.map((note) => <li key={note}>{note}</li>)}
+          </ul>
+        </div>
+        ) : (
         <div>
           <p className="text-starlight">Our bedtime adaptation</p>
           {a.concerns.length > 0 && (
@@ -106,6 +124,7 @@ export default function BehindTheStory({ fable }: { fable: Fable }) {
             </p>
           )}
         </div>
+        )}
       </div>
     </details>
   );

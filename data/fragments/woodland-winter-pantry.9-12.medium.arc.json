@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-winter-pantry",
+  "ageBand": "9-12",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "2ae7db0426309066",
+      "length": "3f0324c40fe84c96",
+      "identity": "ad56fda2fc3e2800",
+      "beats": "511f4598da49c032",
+      "safety": "b8d32d55b9474237"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "For three winters {{hero}} had been the pantry's apprentice, which in Brindlewick meant a red squirrel with inky paws who counted things other people were trusted with. Orvella the hedgehog checked every number {{hero}} wrote. She did it kindly, which made it worse. So on the evening before the Winter Supper, with the shelves full to the ceiling, {{hero}} asked for the key. \"By myself,\" {{hero}} said. \"No checking.\" Orvella looked at the key for some time before she let go of it. \"It sticks in the cold,\" she said. \"Turn it, then lean on it.\" {{hero}} was already not listening."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "{{hero}} could tell you, without looking, how many beans there were in the Brindlewick pantry. The young red squirrel had counted every sack for the Winter Supper, stacked it, labelled it and entered it in the ledger, and all of Brindlewick was going to thank Orvella for it. That was how apprenticeships worked. \"Let me close up tonight,\" said {{hero}}. \"Just me. You never let me finish anything.\" It was not quite fair, and they both knew it. The old hedgehog put the brass key into {{hero}}'s paw. {{hero}} turned it, heard the click, and walked home feeling a full inch taller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "The blue door was open in the morning. It was not broken. It stood wide, as a door does when the lock has been turned on nothing, and the night's snow had walked straight in. {{hero}} went from shelf to shelf, touching things. The flour had set like plaster. The beans rattled in blocks of ice. The potatoes had frozen, thawed and collapsed. It was a year of saving, and forty neighbors were expected at six o'clock. On the back of the door hung Orvella's little sign, which {{hero}} had read so often that {{they}} no longer saw it. TURN IT, it said. THEN LEAN."
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "{{hero}} arrived early to admire {{their}} own work, and found a snowdrift with shelves in it. For a moment it was almost pretty. Then {{hero}} saw the bean jars, split by the ice, and the flour sacks slumped and weeping paste, and the potatoes, a whole autumn of potatoes, turned to black sponge. The lock had been turned. The bolt stuck out neatly into the empty air. It had simply never been leaned into its hole. By six that evening all of Brindlewick would be sitting at long tables with their spoons in their paws."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "Here is what {{hero}} meant to do: go straight to Orvella. Here is what {{hero}} did: shut the door, brush away the tracks, and start knocking on doors. Aunt Peren the badger heard that Orvella was poorly and must not be worried. The moles heard it was a competition. The shrews heard something about a visiting cousin. \"One basket,\" {{hero}} told each of them. \"Something plain that keeps. And not a word to the others.\" Every story was small and quite reasonable. By noon there were eleven of them, and {{hero}} had begun writing them down so as not to mix them up."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "A good apprentice solves problems, and {{hero}} was a very good apprentice. The sum was simple. Forty bowls, eleven households, one basket from each. All it needed was for nobody to ask why. So {{hero}} gave each house a different reason, fitted as neatly as a key, and swore every one of them to secrecy. It was alarming how easy it was. People liked {{hero}}. They did not even check. Walking home between the snowbanks, with the last promise collected, {{hero}} noticed that being trusted without any checking did not feel at all the way {{they}} had imagined."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "A secret has one great weakness, which is that nobody can compare notes. Eleven households had been asked for something plain that keeps. Eleven households, each quite alone, had thought: turnips. {{hero}} was standing in front of the baskets, doing hopeless arithmetic, when the shouting started. Someone had looked into the pantry. Someone else remembered seeing Felwick, the shy dormouse, in the lane late last night. \"I always walk there,\" Felwick was saying. \"I like the snow.\" It sounded thin. True things sometimes do. He looked round for one friendly face, and found {{hero}}'s, and {{hero}} heard {{themself}} say nothing at all."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "\"Turnips,\" said {{hero}}, lifting a cloth. \"Turnips. Turnips. Oh, no.\" If the neighbors had been allowed to speak to each other, one would have brought leeks and another barley. {{hero}} had made quite sure that they couldn't. And now there was a crowd at the pantry door. They had found the ruin, and because people cannot bear a ruin with nobody to blame for it, they had found Felwick as well. The little dormouse had been out late. He was odd, and quiet, and he stammered when he was frightened. \"Well?\" somebody demanded. {{hero}} could have ended it with three words. {{hero}} counted turnips."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "Felwick did not argue for long. He went home, and his lamp went out, and the crowd broke up muttering. {{hero}} sat on the pantry floor with {{their}} back against a basket and tried to feel relieved. Nobody suspected. The plan, in its way, was working. {{hero}} thought about the door, which had been a mistake: five seconds of carelessness, the sort of thing that could happen to anyone. Then {{hero}} thought about the dormouse in the dark. That was not a mistake. A mistake is something you do once. This one {{hero}} was still doing."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "There is a kind of cold that has nothing to do with snow. {{hero}} sat in the wrecked pantry and went back over the day as if it were a column of figures, looking for the place where it had gone wrong. It was not the door. That was bad, but it was only bad. No, it was here, and here, and here, each neat little story, and at the bottom, where the total went, was Felwick, who had once walked two miles in the sleet to return a borrowed pencil. {{hero}} had wanted so much to be trusted. This was what {{they}} had done with it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "{{hero}} opened the ledger, out of habit, to write down the turnips. It fell open much too far back, at a page {{they}} had never been shown. The writing was Orvella's, but young and blotted. First winter as keeper. Left the door. Lost everything. Let them think it was the wind for two whole days, and those were the worst two days of my life. Then I told them. Below it, in different ink, was one more line. That was the day they began to trust me. So she had known. She had seen the door this morning, and she had known, and she was waiting."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "The key was still in {{hero}}'s pocket. {{hero}} took it out, and for the first time read the tiny words scratched along its stem, worn almost smooth. LEAN ON IT. O., FIRST WINTER. You do not scratch a warning into brass unless you have needed it. {{hero}} pulled the oldest ledger off the shelf, and there it was in faded ink: the same door, the same snow, the same mistake, and a young hedgehog who had stood up in front of everybody and said so. Six o'clock was striking. {{hero}} did not have a plan. It was rather a relief. {{hero}} picked up the ledger and went."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "Forty faces turned as {{hero}} climbed onto the table. \"Felwick didn't leave the door open,\" {{hero}} said. \"I did. I had the key, and I had been told, and I didn't listen. Then I lied to every one of you. You'll find they were all different lies, if you compare them.\" There was a dreadful pause in which, one by one, they did. {{hero}} made {{themself}} go on looking at them. \"I've got eleven baskets of turnips, because I made you all keep secrets. So I'm asking properly, in front of everybody. What have you got too much of?\" Nothing. A spoon clinked. Then old Aunt Peren heaved herself up. \"Onions,\" she growled. \"And I'm still cross. But onions.\""
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "\"Before you sit,\" said {{hero}}. It was not loud, but it carried. {{hero}} opened the ledger and read out the day as if it were stock. One door, not leaned on. One supper, spoiled. Eleven lies, and who had been told which. One dormouse, blamed, who was innocent; one squirrel, who knew it, and kept quiet. The silence afterwards had weight. Somebody at the back walked out, and {{hero}} watched them go, and did not step down. \"I can't feed you,\" {{hero}} said. \"But I know this village's cupboards better than anyone, and I think that all together, out loud, we can.\" {{they}} picked up the pencil. \"Moles. You've too much cheese. You always do.\" Slowly, somebody laughed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "The soup was peculiar and there was plenty of it. {{hero}} did not get any until late, because there was a call to make first. \"I'm not here to be forgiven,\" {{hero}} said to the crack in Felwick's door. \"I'm here to say it to your face.\" The dormouse considered this. \"I'm quite angry,\" he said, trying it out. \"I think I'll be angry until about Thursday.\" And he put on his scarf and came to supper anyway. At the end of the night {{hero}} tried to give the key back to Orvella. The old hedgehog would not take it. \"Then come and check me,\" said {{hero}}. They leaned on the door together."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "They ate at eight instead of six, and they ate turnips in every form known to science. Felwick had a chair by the fire, and people kept bringing him things, rather red in the face. He let them. When {{hero}} came to sit beside him he moved over exactly halfway. \"Friday,\" said Felwick. \"Ask me again on Friday.\" It was fair. {{hero}} did ask, on Friday, and on a good many days after that. And in the front of the ledger, where the next apprentice would be sure to see it, there is a new page in inky squirrel writing. My first winter, it begins. I forgot the door."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

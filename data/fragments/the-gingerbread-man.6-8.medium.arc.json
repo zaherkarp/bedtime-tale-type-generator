@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "atu",
+  "sourceId": "the-gingerbread-man",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "388dda21878135e7",
+      "beats": "7ee7d9e960194a07",
+      "safety": "e9990a2eab18e2fc"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "The oven door opened, and out jumped {{hero}}. {{hero}} was made of gingerbread, with two currant eyes and a crooked icing smile, and {{hero}} was FAST. Once around the table! Twice around the cat! \"Look at me go!\" shouted {{hero}}. \"Quick as a wink and gone like a spark! You won't catch {{hero}} before it gets dark!\" The baker came running with her icing bag. \"Wait!\" she called. \"You're not finished!\" But {{hero}} was already out of the door."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "Ding! went the timer, and before the baker could pick up her oven gloves, somebody had hopped off the baking tray. It was {{hero}}, a brand-new gingerbread runner, still warm, with three icing buttons and very speedy feet. \"I'm the fastest thing in the world!\" said {{hero}}, who had been in the world for one minute. \"Come back!\" cried the baker, waving her icing brush. \"I haven't finished you!\" \"Quick as a wink and gone like a spark!\" sang {{hero}}. \"You won't catch {{hero}} before it gets dark!\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "The baker ran after {{hero}}. The cat ran after the baker. \"Stop!\" they shouted. \"Never!\" laughed {{hero}}, and ran right between the legs of a cow. The cow was so surprised that she started running, too. Then came a big shaggy dog. Now there were four of them, puffing down the lane, and all of them were yelling \"Wait!\" {{hero}} had been alive for ten minutes, and the whole world was trying to catch {{them}}. It was the best game ever. But why did they want to so much?"
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "Down the garden path went {{hero}}, and behind came the baker, with her apron flapping. \"Stop that biscuit!\" The cat jumped off the wall and joined in. The cow jumped over the gate. The dog didn't know what was going on, but he liked running. \"Wait! Please wait!\" they all called. {{hero}} looked back and gulped. That was a lot of people. They must be really, really hungry. There was only one thing to do, and that was to run even faster."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "And could {{hero}} run! {{hero}} zoomed up the hill and rolled down the other side. {{hero}} ran along the top of a wall, just to show off. Every time the others got close, {{hero}} stuck out {{their}} tongue. \"Is that all you can do? Slowpokes! Snails!\" sang {{hero}}. The cat sat down in a huff. The cow got a stitch. The dog stopped to lie in a puddle. The baker's voice got smaller and smaller. {{hero}} had beaten everybody! {{hero}} ran on, all alone, with nobody left to show."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "{{hero}} had a plan, and the plan was: be faster than everyone. It worked very well. \"Too slow!\" {{hero}} shouted to the cat, and left her in the hedge. \"Too big!\" {{hero}} shouted to the cow, and left her in the mud. \"Too silly!\" {{hero}} shouted to the dog, and he put his ears down sadly. Only the baker was still calling, far, far away. Then {{hero}} couldn't hear her any more. \"I won!\" said {{hero}}. Nobody answered. It was a bit quiet, winning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "Then {{hero}} came to the river. It was wide and brown, and there was no bridge. {{hero}} dipped in one toe, and pulled it out again quickly. The toe had gone soft! Gingerbread and water do not mix. \"I'll go round,\" said {{hero}}. Plip. Something wet landed on {{hero}}'s head. Plop. It was starting to rain. One icing button slid slowly down {{hero}}'s tummy and fell off into the grass. For the first time ever, {{hero}} couldn't run away from something."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "The lane stopped, and so did {{hero}}, right at the edge of a river. {{hero}} could run faster than a cat and a cow and a dog. But you can't run on a river. Then a raindrop hit {{hero}} on the arm, and it left a dent. Another one splashed onto a button, and the button began to melt. {{hero}} looked for somewhere dry. There was only grass and sky and water. \"Help,\" said {{hero}}. But there wasn't anyone to hear. {{hero}} had made very sure of that."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "\"My, my,\" said a voice. \"You look a little damp.\" It was a fox, with a coat as red as jam. \"Hop onto my tail, and I'll swim you over.\" {{hero}} hopped on. What else was there to do? In the middle of the river the fox said, \"My tail is sinking. Climb onto my back.\" Then he said, \"My back is getting wet. Climb onto my nose.\" So there stood {{hero}}, soggy and wobbly, on the very tip of the fox's nose, with water on every side. And the fox began to smile."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "A fox was sitting under the willow tree, nice and dry. \"I could take you across,\" he said. \"I'm a very good swimmer.\" His voice was as smooth as butter. {{hero}} didn't like it much, but the rain was coming down harder. So {{hero}} stood on the fox's tail, and when that got wet, {{they}} moved up to his back, and when that got wet, {{they}} moved up to his nose. Now there was nowhere else to go. \"Well, well,\" said the fox softly. \"Who's the fastest now?\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "\"I'm going to tell everybody,\" said the fox, \"that I'm the one who caught {{hero}}.\" Just then {{hero}} heard something, far away on the bank. It was the baker! She was still coming, all wet, with the cat and the cow and the dog behind her. \"You're not FINISHED!\" she was calling. \"You need your glaze! It keeps out the rain!\" {{hero}}'s mouth fell open. They hadn't wanted to eat {{them}}. They had been trying to help the whole time. And {{hero}} had never once stopped to listen."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "{{hero}} looked back at the bank. There they all were in the pouring rain: the dog, the cow, the cat, and the baker. She was holding up a little pot and a brush. \"It's your glaze!\" she shouted. \"I hadn't put on your glaze! You'll melt without it!\" So THAT was what she'd been trying to say. All that running, and nobody had been chasing {{hero}} to be mean. They'd been worried. {{hero}} was so fast that {{they}} had run away from every friend {{they}} had."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "{{hero}} took a big breath and shouted the hardest word there was. \"HELP!\" Everybody on the bank moved at once. The baker held out her long wooden oven paddle. The dog held the baker, the cow held the dog, and the cat held on to the cow. It was still too far. {{hero}} had to think, quick as a wink. \"Mr. Fox,\" said {{hero}}, \"I bet you can't sing my song.\" \"Of course I can,\" said the fox, and he threw back his head to sing. \"QUICK AS A...\" Up went his nose, and up went {{hero}}, flying through the rain, over the water, and smack onto the paddle!"
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "\"I'm sorry I called you slow!\" {{hero}} yelled across the water. \"Please help me!\" \"Hold on!\" shouted the baker. She stretched out her long bread paddle, with the cow and the dog and the cat all hanging on to her apron. But there was a big gap. \"They'll never reach you,\" said the fox. \"No,\" said {{hero}}. \"You win. You'd better sing the winner's song. Nice and loud, so they can hear.\" The fox did love to be heard. He tossed his head up high for the first note, and {{hero}} ran up his nose like a ramp and jumped. It was the best jump in the world. And they caught {{them}}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "Back in the warm kitchen, the baker painted on the glaze, and it dried as hard and shiny as glass. She put on a new button, too. \"There,\" she said. \"Now you're finished.\" {{hero}} still runs every morning. {{hero}} runs the hot rolls to every house in the village, rain or shine, and the dog comes, too. And there is a new song. \"Quick as a wink and gone like a spark! Come and run with {{hero}} until it gets dark!\""
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "\"I thought you wanted to eat me,\" said {{hero}}, wrapped in a warm tea towel by the oven. \"Eat you?\" said the baker. \"I only just made you!\" The cat got cream and the cow got clover, and the dog got a big hug around the neck and an extra sorry. Then there was a knock. It was the fox, dripping wet. \"I never got to finish the song,\" he said. Everybody looked at {{hero}}. {{hero}} thought about it. Then {{hero}} opened the door. \"Come in,\" {{hero}} said. \"I'll teach you the end.\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

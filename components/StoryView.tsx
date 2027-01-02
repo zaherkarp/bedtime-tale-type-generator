@@ -23,6 +23,7 @@ export default function StoryView({
   onNew,
   onStop,
   behindTheStory,
+  arcNotes,
 }: {
   raw: string;
   status: StoryStatus;
@@ -40,6 +41,8 @@ export default function StoryView({
   onStop: () => void;
   /** The curated fable this story was grown from, when there is one. */
   behindTheStory?: Fable;
+  /** What an arc telling kept and changed; absent for calm tellings. */
+  arcNotes?: readonly string[];
 }) {
   const { speaking, toggleNarration, stopNarration } = useNarration();
   const { title, body } = parseStory(raw);
@@ -201,7 +204,7 @@ export default function StoryView({
         where a curious parent looks.
       */}
       {behindTheStory && status !== "streaming" && (
-        <BehindTheStory fable={behindTheStory} />
+        <BehindTheStory fable={behindTheStory} arcNotes={arcNotes} />
       )}
     </div>
   );

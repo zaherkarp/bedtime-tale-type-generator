@@ -33,7 +33,5 @@ test("a tale with no corpus yet fails gently and recoverably", async ({ page }) 
   await page.getByTestId("tale-type-cinderella").click();
   await page.getByTestId("hero-name").fill("Milo");
   await page.getByTestId("generate-button").click();
-  await expect(page.getByTestId("story-body")).toContainText(/goodnight/i, {
-    timeout: 20_000,
-  });
+  await expect(page.getByTestId("save-button")).toBeVisible({ timeout: 20_000 });
 });

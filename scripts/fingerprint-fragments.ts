@@ -42,7 +42,7 @@ for (const file of corpusFiles()) {
     failures.push(`${file}: unknown source ${store.sourceId} in either registry`);
     continue;
   }
-  const expected = fingerprintForSource(source, ageBand, length, keys);
+  const expected = fingerprintForSource(source, ageBand, length, keys, store.mode);
 
   if (write) {
     // Key order matters only for the diff a reviewer reads, so the fingerprint

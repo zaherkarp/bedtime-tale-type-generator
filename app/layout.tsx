@@ -21,7 +21,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Bedtime Tale Generator",
   description:
-    "Pick a tale type, add a hero, and drift off to a custom bedtime story that always ends in sleep.",
+    "Pick a tale type, add a hero, and get a calm bedtime story for little ones or a full adventure for ages six and up.",
   appleWebApp: {
     capable: true,
     title: "Bedtime Tales",

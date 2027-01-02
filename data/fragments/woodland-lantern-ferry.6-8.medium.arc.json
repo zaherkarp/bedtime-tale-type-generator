@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-lantern-ferry",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude-opus-5-6",
+    "via": "session",
+    "at": "2026-12-31",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "4700362c98abf95e",
+      "beats": "f6edf6e9f5a96c83",
+      "safety": "9995fdd7578c0fe5"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "{{hero}} was a young otter with quick paws, a blue courier's pouch, and one big wish: to be trusted with the night letters. Only the best courier in Alderhook carried those. All day {{hero}} had raced up and down the riverbank, and now a single note was left. It was for Mavren the beaver, who lit the ferry lantern. \"It can wait,\" {{hero}} decided. The ferry was just pushing off, and watching it go was much more fun."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "Every letter in Alderhook travelled in the blue pouch of {{hero}}, a young otter who was the newest courier in the village and meant to be the best. The best courier got to carry the night letters. {{hero}} wanted that job so much it tickled. By evening only one note was left, addressed to Mavren the beaver, the lamplighter. {{hero}} looked at the note. {{hero}} looked at the ferry, just setting out. The note went back in the pouch. \"Later,\" said {{hero}}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "Then the fog came. It rolled down the river, thick as porridge, and swallowed the far bank whole. Above the landing the big ferry lantern gave a flicker, and a cough, and went out. {{hero}} stopped smiling. The ferry was right in the middle of the river, and Tessil the vole was on it, {{hero}}'s very best friend. Without the lantern, the ferry guide could not see where the landing was. And near the landing stood the old posts, hard and black and just under the water."
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "Fog slid over the water so fast that {{hero}} saw the ferry one moment and nothing at all the next. Then the ferry lantern, the great round light that showed every boat the way home, went dark. Somewhere out in all that grey was the ferry. On the ferry was Tessil the vole, who was {{hero}}'s best friend and could not swim a stroke. And between the ferry and home stood a row of old broken posts that could put a hole in a boat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "\"I'll fix it,\" said {{hero}}, all alone on the landing. There was a little hand lamp by the gate. {{hero}} grabbed it, ran along the bank to the highest rock, and swung the lamp high. Left, right, left, right! \"Over here!\" {{hero}} shouted. \"Come this way!\" For a moment it felt wonderful. A real courier would do exactly this. A real hero would, too. And out in the fog, very slowly, the dark shape of the ferry began to turn."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "{{hero}} did not call for help. Calling for help was what little otters did. Instead {{hero}} snatched up the hand lamp from the gate and scrambled onto a tall rock, a good way down the bank. \"This way!\" {{hero}} yelled, waving the lamp until both arms ached. \"Follow my light!\" It worked! A shadow moved in the fog. The ferry had seen the lamp, and it was coming. {{hero}} was already imagining how Tessil would tell the story."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "But the lamp was in the wrong place. The ferry guide saw a light and thought it was the ferry lantern. So the boat was not heading for the landing at all. It was heading straight for the old posts! \"No! Not here!\" cried {{hero}}, and threw a scarf over the lamp. The light vanished. The ferry stopped turning. Now it drifted, with no light to follow, right or wrong. From the fog came Tessil's voice, small and wobbly. \"{{hero}}? Is that you?\""
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "Scrape. It was a tiny sound, and it made {{hero}}'s fur stand up. The ferry had brushed the first of the old posts. Of course it had. The guide had steered for the only light there was, and {{hero}} had put that light in the most dangerous spot on the river. {{hero}} blew the lamp out. The guide pushed the boat back just in time, but now there was nothing to steer by, and the river was pulling. \"{{hero}}!\" called Tessil. \"I can't see you!\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "{{hero}} sat down hard on the wet stones. Something crackled in the pouch. It was the last note, the one that could wait. With shaking paws {{hero}} opened it. LANTERN OIL NEARLY GONE, it said. PLEASE BRING MORE BEFORE DARK. {{hero}} read it twice. The fog had not put out the lantern. {{hero}} had, hours ago, by saying \"later.\" And if anyone found out, there would be no night letters. Not ever."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "The note for Mavren was sticking out of the pouch, and one corner had come open in the damp. {{hero}} could see the words. THE LANTERN NEEDS OIL TONIGHT. HURRY, PLEASE. All the noise seemed to go out of the world. Tessil was lost on the river because of a note, and the note was here, dry and safe and late. {{hero}} could hide it. Nobody would ever know. {{hero}} held it over the water for one long breath."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "Then {{hero}} put the note back in the pouch and thought hard. Fog could swallow a light. Could it swallow a sound? Tessil's voice had come through just fine! Beside the landing hung the great ferry bell. On its board were the old fog rules: ONE RING, STEER LEFT. TWO RINGS, STEER RIGHT. Ringing it would wake the whole village, and everyone would ask what had happened. {{hero}} would have to tell them. {{hero}} ran for the rope anyway."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "\"No,\" said {{hero}} out loud, and tucked the note away safely. Hiding it would not bring Tessil home. What would? The light was no good, but every one of Tessil's words had come clear through the fog. Sound! {{hero}} raced to the landing, where the big bell hung beside a painted board. FOR FOG: ONE RING MEANS LEFT. TWO RINGS MEAN RIGHT. Every door in Alderhook would open. Everybody would hear about the note. {{hero}} took hold of the rope with both paws."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "BONG! Doors flew open all along the river. \"Mavren!\" shouted {{hero}}. \"The lantern has no oil! It's my fault! Hurry!\" Then {{hero}} shut both eyes and listened. There was the splash of the guide's pole, too far to the right. One ring. BONG! The splash moved left. Too far! Two rings. BONG! BONG! Closer it came, and closer. {{hero}}'s arms burned, but the bell kept calling. Behind {{hero}}, Mavren poured the oil and struck the light. The lantern blazed gold, and out of the fog slid the ferry, one whisker away from the last post."
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "The first ring nearly lifted {{hero}} off the ground. Mavren came running in slippers. \"I had a note for you and I didn't bring it!\" cried {{hero}}. \"It's the oil!\" Mavren ran for the oil can, and {{hero}} rang on. Listen for the pole. Splash, on the right. One ring! Listen again. Splash, too far left. Two rings! The rope burned and the fog pressed close and {{hero}} did not stop. The nose of the ferry came out of the grey just as the lantern roared alight. \"Rope!\" shouted the guide, and ten neighbors caught it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "Tessil jumped off the boat and hugged {{hero}} so hard they both fell over. Then it got quiet, because everyone was waiting. {{hero}} took out the note and told the whole story, even the part about wanting to keep quiet. Nobody laughed. Mavren read the note and folded it up small. \"You were late,\" said the old beaver. \"And then you were brave twice, once with the bell and once just now.\" The next evening a black pouch was hanging on {{hero}}'s door. On it was one word: NIGHT."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "\"It was me,\" said {{hero}}, before anyone could ask, and held out the note. It was the hardest delivery of the whole day. Tessil, wrapped in three blankets, squeezed {{hero}}'s paw. The ferry guide looked at the note, and the bell, and the young otter with rope burns on both paws. \"I can teach anyone to run fast,\" the guide said. \"Telling the truth is harder to teach.\" So {{hero}} did get the night letters in the end. And not one of them, not ever, was delivered later."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export default function WoodlandAdventurePicker({ onSelect }: { onSelect: (id: s
         Woodland adventures
       </h2>
       <p className="mb-6 text-center text-muted">
-        Original, gentle mysteries about woodland neighbors helping one another. These adventures are written for ages 6–8.
+        Original stories about woodland neighbors. Calm for the youngest listeners, and a proper adventure from age 6 up.
       </p>
       <ul className="mx-auto grid max-w-xl grid-cols-1 gap-4">
         {WOODLAND_ADVENTURES.map((story) => (

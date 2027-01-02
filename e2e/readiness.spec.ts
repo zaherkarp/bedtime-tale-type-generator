@@ -67,9 +67,7 @@ test("the browse page can collapse the index to what works tonight", async ({
   await page.getByTestId("hero-name").fill("Rosa");
   await expect(page.getByTestId("unbaked-warning")).toHaveCount(0);
   await page.getByTestId("generate-button").click();
-  await expect(page.getByTestId("story-body")).toContainText(/goodnight/i, {
-    timeout: 20_000,
-  });
+  await expect(page.getByTestId("save-button")).toBeVisible({ timeout: 20_000 });
 });
 
 test("the form warns before a parent spends a name on an unbaked tale", async ({
