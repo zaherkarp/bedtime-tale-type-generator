@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "atu",
+  "sourceId": "the-frog-king",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude",
+    "via": "session",
+    "at": "2027-01-01",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "1087013e39669b28",
+      "beats": "ad5c78fe42765870",
+      "safety": "1b84548c391e0f4e"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "{{hero}} was the youngest person in the palace, and the best at throwing. Tonight that was going to matter. Tonight was the Midsummer Feast. High up in the roof of the feast hall hung a bell, and nobody was allowed one bite of supper until somebody hit it with the golden ball. This year, at last, the somebody was {{hero}}! \"The ball stays indoors until then,\" said Grandmother, who was also the Queen. \"Do you promise?\" \"I promise!\" said {{hero}}. {{hero}} said that about forty times a day. It was the quickest way to make people stop talking."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "\"Brush your hair. Promise?\" \"I promise!\" \"Shut the duck house. Promise?\" \"I promise!\" That was how {{hero}} got through the day. {{hero}}, who was the youngest in the palace, gave out promises like crumbs and forgot them just as fast. But {{hero}} never forgot about tonight. Tonight, at the Midsummer Feast, {{hero}} would throw the golden ball right up into the roof and ring the great bell, and then everybody could eat. \"Keep it indoors until supper,\" said Grandmother, the Queen, and she put the ball in {{hero}}'s hands. \"I promise!\" said {{hero}}, looking out at the sunny garden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "One little practice throw, {{hero}} thought. Just one. Out in the garden {{hero}} threw the golden ball as high as the trees, and caught it. {{hero}} threw it as high as the chimneys, and caught it. Then {{hero}} threw it straight up into the sun, and couldn't see it at all. PLOP! It had gone down the old well. \"Oh, no,\" said {{hero}}. \"I could get that for you,\" said a voice. A frog was sitting on the edge of the bucket. Around his middle were three iron hoops, like the hoops on a barrel. \"But I want three things for it.\""
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "{{hero}} did keep the ball indoors, all the way until lunch. Then {{hero}} took it outside. Up it went, and down it came. {{hero}} was so good at this! {{hero}} threw it from behind {{their}} back. {{hero}} threw it with both eyes shut. That was the one that bounced off the old stone well, and wobbled, and fell in. It was a long time before the splash. \"That's very deep,\" said a voice. Up on the bucket sat a small green frog. He had three iron hoops around his tummy, and they looked tight. \"I can fetch it,\" he said. \"But you'll have to give me three things.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "\"First, you carry me in through the front door,\" said the frog. \"Then you let me eat from your plate. And then you tell everybody that I'm your friend.\" \"Yes, yes, I promise!\" said {{hero}}, hopping from foot to foot. Down went the frog, into the cold, dark water. Up he came at last, puffing, with the golden ball in his arms. It was as big as he was. {{hero}} grabbed it and ran. \"Wait!\" called the frog. \"I can't go as fast as you!\" {{hero}} heard him. {{hero}} ran faster."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "\"Anything!\" said {{hero}}. The frog counted on his toes. \"One, you carry me in through the front door. Two, I eat from your plate. Three, you tell everybody that I'm your friend.\" \"I promise, I promise, I promise!\" said {{hero}}. So the frog took a big breath and dived. He was gone for a very long time. At last he pushed the ball up over the edge and lay down next to it, shivering. \"Now, if you could just pick me up,\" he said. But {{hero}} was already halfway across the grass. A promise to a frog, {{hero}} decided, didn't really count."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "That night {{hero}} stood up in front of everybody and lifted the golden ball. The whole hall went quiet. Slap. Slap. Slap. Something wet was knocking at the front door. The door swung open, and there on the step sat the frog, all dusty from hopping. \"You forgot me,\" he said. People began to giggle. \"Do you know this frog?\" asked the Queen. {{hero}}'s face went hot. \"No,\" said {{hero}}. \"I've never seen him be... CROAK!\" {{hero}}'s hands had turned green. There was skin between the fingers! The ball slid out of them and rolled away to the Queen's feet, and {{hero}} ran."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "The pies were steaming. The candles were lit. \"Ready?\" said the Queen, and {{hero}} held up the golden ball. Then the front door creaked open. Nobody was there. Everyone looked down. \"Hello,\" said the frog, from the step. He was out of breath, and he was smiling. \"I got here as fast as I could.\" Somebody laughed. \"Did you promise this frog something?\" the Queen asked. It would have been just as easy to say yes. \"No,\" said {{hero}}. \"I nev... CROAK!\" It jumped right out. Green ran down {{hero}}'s arms like paint. {{hero}}'s fingers grew webs. The ball dropped, and rolled to the Queen, and {{hero}} bolted out through the kitchen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "{{hero}} hid in the kitchen garden. {{hero}}'s legs had gone all springy. One step, and {{hero}} sailed right over the wheelbarrow. In the rain barrel was a face with green spots and a very wide mouth. {{hero}} tried to say, \"Go away,\" and half of it came out as a croak. But the green wasn't the worst part. The worst part was the frog on the step. He had gone down into the dark because {{hero}} asked him to. And {{hero}} had looked right at him and said no."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "Out in the dark garden {{hero}} tried to walk, and jumped over the cabbages instead. {{hero}} tried to cry, and croaked. {{hero}} sat down by the rain barrel, held up ten green fingers, and counted promises. There was one for Grandmother. There were three for the frog. There were all the ones from yesterday, and the day before. {{hero}} ran out of fingers. Every one of those people had believed {{hero}}. The frog had believed {{hero}} so much that he had hopped the whole long way to the palace. He had thought it was only a mistake."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "Something small was hopping slowly back to the well. \"Wait!\" croaked {{hero}}. \"Don't worry,\" said the frog. \"When the bell rings, your green will go away. It'll come to me, and I'll be a frog for good. I was a king once. I broke a promise, too, and I can't even remember what it was.\" Through the window, {{hero}} saw the Queen pick up the golden ball. \"What if I keep mine first?\" \"Then we're both free. But if you're too slow, we'll both be frogs.\" {{hero}} didn't say \"I promise.\" {{hero}} picked him up, ran up the steps and carried him in through the front door. CRACK! One iron hoop broke."
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "{{hero}} found the frog by the garden gate, too tired to hop any more. \"Stay here and hide,\" he said kindly. \"When the bell rings, you'll be yourself again, and I'll be a frog forever. I used to be a king, you know. I broke a promise. The sad thing is, I've forgotten what it was.\" {{hero}} could hide. It would be easy, and nobody would ever know. \"What if I do all three things before the bell?\" \"Then the spell breaks. But if you only do two, we'll both stay green.\" {{hero}} held out two webbed hands. \"Get on,\" {{hero}} croaked. And in they went, through the great front door. CRACK! went the first hoop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "{{hero}} put the frog down beside {{their}} own plate and gave him the first bite of pie. CRACK! That was two. But the Queen had thrown the ball! Up it flew, straight at the bell. {{hero}} bent both springy legs and JUMPED, over the table, over the candles, over the Queen, and caught it in two green hands. Thump! Everybody stared. The words came out in lumps. \"I took the ball outside,\" said {{hero}}. \"I said I wouldn't. I said I didn't know him, and I do. He helped me, and I ran away. I'm sorry. He's my friend.\" CRACK! There in the frog's place sat a young king with wet hair. And {{hero}}'s hands were just hands."
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "\"Wait!\" croaked {{hero}}, but everyone was watching the Queen. She swung back her arm. Quick! {{hero}} sat the frog on the table and broke the roll on {{their}} plate in two, half for him and half for {{hero}}. CRACK! That was the second hoop. The Queen threw. There was only one thing to do. {{hero}} leaped like a frog, higher than the flags, and snatched the golden ball out of the air, just before it hit the bell. Down came {{hero}}, in front of everyone. \"I told a lie,\" said {{hero}}, very slowly. \"I do know him. I broke my promise to him, and I broke one to you, Grandmother. He's my friend.\" CRACK! The green was gone. So was the frog. A young king stood there, dripping on the rug and taking an enormous breath."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "{{hero}} gave the golden ball back to the Queen. \"I didn't keep it indoors,\" said {{hero}}. \"So I don't think I should throw it.\" The Queen thought about that, and nodded. The young king threw it instead. It took him nine tries, and by then everyone was so hungry that they cheered the roof off. {{hero}} rang the bell the next year, with one throw. {{hero}} doesn't say \"I promise\" very much these days. But if {{hero}} ever says it to you, you can stop worrying. It's as good as done."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "\"I remember!\" shouted the young king, in the middle of his pie. \"I promised the gardener's boy a ride on a horse!\" The gardener's boy wasn't a boy any more. He had a long gray beard. But he got his ride that very night, three times around the palace, laughing all the way, and {{hero}} led the horse. The Queen rang the bell herself that year. \"It can be your turn next summer,\" she told {{hero}}, \"if the ball stays indoors.\" {{hero}} opened {{their}} mouth, and shut it again, and thought hard. \"Yes,\" said {{hero}}. \"I can do that.\" And {{hero}} did."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

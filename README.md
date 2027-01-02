@@ -141,7 +141,8 @@ only the story it is telling. `lib/corpus-registry.ts` is generated from
 `data/fragments/` by `npm run corpus-registry:build` and checked in CI.
 
 > **Coverage, stated plainly: 208 tale types in the catalogue, 3 with a corpus**
-> (Cinderella, The Lion and the Mouse, The Gingerbread Man — all 6-8/medium).
+> (Cinderella, The Gingerbread Man, The Frog King), plus one fable, The Lion and
+> the Mouse.
 > Every other pick reaches a "not written yet" message. The picker shows the
 > full catalogue rather than hiding the gap.
 
@@ -162,7 +163,7 @@ livelier version of the same one. `lib/story-mode.ts` decides which applies.
 
 The calm prose keeps its original `6-8` filename because that is the reading
 level it was written at. Arcs are one length and have a fixed cast and setting,
-so the form hides the optional details for them. All six tellable tales have an
+so the form hides the optional details for them. Every tellable tale has an
 arc at both ages, with two wordings per step.
 
 To add one: append a `StoryArc`, write both corpora, then run

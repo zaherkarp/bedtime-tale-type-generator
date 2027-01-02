@@ -30,6 +30,9 @@ export const BAKED_CORPORA: readonly BakedCorpus[] = [
   { key: "lion-and-the-mouse.6-8.medium.arc", sourceId: "lion-and-the-mouse", ageBand: "6-8", length: "medium", mode: "arc" },
   { key: "lion-and-the-mouse.6-8.medium", sourceId: "lion-and-the-mouse", ageBand: "6-8", length: "medium", mode: "wind-down" },
   { key: "lion-and-the-mouse.9-12.medium.arc", sourceId: "lion-and-the-mouse", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "the-frog-king.6-8.medium.arc", sourceId: "the-frog-king", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "the-frog-king.6-8.medium", sourceId: "the-frog-king", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "the-frog-king.9-12.medium.arc", sourceId: "the-frog-king", ageBand: "9-12", length: "medium", mode: "arc" },
   { key: "the-gingerbread-man.6-8.medium.arc", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium", mode: "arc" },
   { key: "the-gingerbread-man.6-8.medium", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium", mode: "wind-down" },
   { key: "the-gingerbread-man.9-12.medium.arc", sourceId: "the-gingerbread-man", ageBand: "9-12", length: "medium", mode: "arc" },
@@ -64,6 +67,12 @@ export const CORPUS_LOADERS: Readonly<
     import("../data/fragments/lion-and-the-mouse.6-8.medium.json") as Promise<{ default: FragmentStore }>,
   "lion-and-the-mouse.9-12.medium.arc": () =>
     import("../data/fragments/lion-and-the-mouse.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "the-frog-king.6-8.medium.arc": () =>
+    import("../data/fragments/the-frog-king.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "the-frog-king.6-8.medium": () =>
+    import("../data/fragments/the-frog-king.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "the-frog-king.9-12.medium.arc": () =>
+    import("../data/fragments/the-frog-king.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "the-gingerbread-man.6-8.medium.arc": () =>
     import("../data/fragments/the-gingerbread-man.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "the-gingerbread-man.6-8.medium": () =>
