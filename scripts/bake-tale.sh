@@ -11,8 +11,11 @@
 # too, because CI checks it and a stale fingerprint fails the build after you
 # have already pushed. And the preview step has to be *read*, not just run: the
 # last three pull requests each shipped a fragment that contradicted the chosen
-# setting, because a tag in `scoreGroup` can express preference but not
-# requirement, so a fragment mentioning grass can still be selected for snow.
+# setting. The cause is not selection: only the `place` slot is setting-aware,
+# so there is nothing elsewhere for the engine to choose between. It is that a
+# place paragraph can relocate the tale, after which the other paragraphs — all
+# written for the tale's own world — read as contradictions. The place prompt
+# now forbids that, and `npm run vet:settings` measures whether it held.
 #
 # So this runs the sequence, fails loudly at the first broken step, and ends by
 # printing the setting previews and refusing to claim success until a person has
@@ -25,6 +28,14 @@
 #   ./scripts/bake-tale.sh the-frog-king --age 6-8 --length medium --variants 6
 #   ./scripts/bake-tale.sh the-frog-king --dry-run        # prints prompts, no key, no cost
 #   ./scripts/bake-tale.sh the-frog-king --scaffold-binds # writes a binds template, then stops
+#   ./scripts/bake-tale.sh cinderella --slot place --force # re-bake one slot of a corpus
+#
+# `--slot` re-bakes a single slot and merges it into the corpus already on
+# disk, leaving every other slot byte-for-byte. It exists because the slots are
+# independent, so a prompt fix to one of them should not cost a regeneration of
+# all eighteen and should not churn prose a person already read. `--force` goes
+# with it whenever the corpus was written in a session rather than by the bake
+# script, which is true of every corpus shipped so far.
 #
 # Needs Node 22 (for --experimental-strip-types, which every script here uses).
 
@@ -45,6 +56,8 @@ LENGTH="medium"
 VARIANTS="6"
 DRY_RUN=""
 SCAFFOLD=""
+SLOT=""
+FORCE=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -52,6 +65,8 @@ while [ $# -gt 0 ]; do
     --length)    LENGTH="$2"; shift 2 ;;
     --variants)  VARIANTS="$2"; shift 2 ;;
     --dry-run)   DRY_RUN="1"; shift ;;
+    --slot)      SLOT="$2"; shift 2 ;;
+    --force)     FORCE="1"; shift ;;
     --scaffold-binds) SCAFFOLD="1"; shift ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
@@ -181,16 +196,23 @@ fi
 # ----------------------------------------------------------------- the bake
 if [ -n "$DRY_RUN" ]; then
   say "Dry run: printing prompts only"
-  npm run --silent fragments:bake -- --id "$ID" --age "$AGE" --length "$LENGTH" --dry-run
+  npm run --silent fragments:bake -- --id "$ID" --age "$AGE" --length "$LENGTH" --dry-run \
+    ${SLOT:+--slot "$SLOT"}
   echo
   echo "Dry run complete. Nothing was written and nothing was spent."
   exit 0
 fi
 
-say "Baking ${ID} (${AGE}, ${LENGTH}, ${VARIANTS} variants per slot)"
-echo "  This makes one model call per slot and takes a few minutes."
+if [ -n "$SLOT" ]; then
+  say "Re-baking only the \"${SLOT}\" slot of ${ID} (${AGE}, ${LENGTH})"
+  echo "  Every other slot is left exactly as it is on disk."
+else
+  say "Baking ${ID} (${AGE}, ${LENGTH}, ${VARIANTS} variants per slot)"
+  echo "  This makes one model call per slot and takes a few minutes."
+fi
 npm run --silent fragments:bake -- \
-  --id "$ID" --age "$AGE" --length "$LENGTH" --variants "$VARIANTS"
+  --id "$ID" --age "$AGE" --length "$LENGTH" --variants "$VARIANTS" \
+  ${SLOT:+--slot "$SLOT"} ${FORCE:+--force}
 
 if [ ! -f "$CORPUS" ]; then
   echo "ERROR: the bake reported success but ${CORPUS} does not exist." >&2

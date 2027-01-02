@@ -533,6 +533,43 @@ disguise.
    is a small engine change and probably the right one. Nothing detects the
    problem automatically either way, because it is semantic.
 
+   **There is a third option, and measuring the three shipped corpora says it
+   is the better one.** `npm run vet:settings` assembles one telling per
+   setting from a single seed, so the setting is the only varying input, and
+   reports what changed. Three things it found:
+
+   - Exactly one slot responds to the setting, in all three corpora: `place`.
+     Every setting-tagged group in the repository is in that slot. So a
+     required-tag mechanism has nothing to select between outside `place` — it
+     would empty pools rather than fix them. Do not build it for this problem.
+   - The three corpora independently chose three different meanings for
+     "setting", and two of them are immune to the contradiction by
+     construction. Cinderella's place paragraphs treat the setting as the
+     *story's* location ("The place was deep snow, and the whole of it
+     hushed"), and contradict. Gingerbread's hold the tale's world fixed and
+     put the setting outside a threshold ("Cold out there, warm in here, and a
+     door in between"). Lion's name the setting as the *listener's* place and
+     say outright that the tale's world differs ("Deep snow, which the lion
+     would not understand at all. His grassland is warm even at night").
+   - A purely lexical gate would therefore be wrong. Lion's pool has 21 of 33
+     non-place fragments mentioning grass or dust, and every one is correct,
+     because its place paragraphs already told the listener the grassland is
+     the lion's. Cinderella has one, and it is a real defect. The flag count
+     is a reading aid, not a finding.
+
+   So the fix is in the prompt, not the engine: `scripts/bake-fragments.ts`
+   now requires the reconciling framing of every place paragraph — the setting
+   is where the listener is, the tale keeps its own world, and the paragraph
+   joins them by contrast, by a threshold, or by naming what stays constant.
+   That removes the contradiction class by construction rather than by
+   selection, and it costs nothing at assembly time. Re-baking `place` alone
+   with `--slot` carries it into a corpus for seven calls rather than eighteen.
+
+   What this does *not* fix: the woodland pilots have no `place` slot at all,
+   so a typed setting has nowhere to land. The form tells the parent their
+   setting is fixed, so it is honest, but `vet:settings` reports it rather
+   than letting it pass as a success.
+
 2. **Fable expansion beats encode a spine position the plan cannot see.**
    `expansionBeats` are ordered relative to each other, but their anchor in the
    spine is not declared, and the plan assigns them to insertion points
