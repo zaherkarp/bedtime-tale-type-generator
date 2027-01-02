@@ -87,7 +87,7 @@ test("the third original adventure is ready and survives regeneration and save",
   await page.route("https://**/*",route=>route.fulfill({status:204,body:""}));
   await page.goto("/");
   await page.getByTestId("family-woodland-adventure").click();
-  for(const id of ["woodland-lantern-ferry","woodland-winter-pantry","woodland-woven-bridge"]){
+  for(const id of ["woodland-lantern-ferry","woodland-winter-pantry","woodland-woven-bridge","woodland-growling-village"]){
     await expect(page.getByTestId("ready-"+id)).toHaveAttribute("data-ready","true");
   }
   await page.getByTestId("adventure-woodland-woven-bridge").click();

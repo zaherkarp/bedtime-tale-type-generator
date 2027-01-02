@@ -22,7 +22,7 @@ plans and Bruno Dias's Improv.
 
 ### Original Woodland adventures pilot
 
-The separate **Woodland adventures** choice contains original, fictional story patterns, not a traditional tale type or an adaptation of a published novel. *The lantern at the ferry*, *The winter pantry*, and *The bridge of woven reeds* are medium-length pilots. The calm tellings described here now serve ages 3–5; ages 6 and up get the arc versions. Each uses the same deterministic local planner and assembler, with a dedicated source ID, age/length corpus key, safety notes and source fingerprint. Each story’s 30 directly authored original paragraphs require no model key or live inference. The fixed setting and cast keep every variant narratively consistent; only the hero's name is personalized in these pilots. The age and duration controls show what is genuinely available. Existing saved tales and the original two families are unchanged. Independent editorial review is required before publication.
+The separate **Woodland adventures** choice contains original, fictional story patterns, not a traditional tale type or an adaptation of a published novel. *The lantern at the ferry*, *The winter pantry*, *The bridge of woven reeds*, and *The village that growled* are medium-length pilots. The calm tellings described here now serve ages 3–5; ages 6 and up get the arc versions. Each uses the same deterministic local planner and assembler, with a dedicated source ID, age/length corpus key, safety notes and source fingerprint. Each story’s 30 directly authored original paragraphs require no model key or live inference. The fixed setting and cast keep every variant narratively consistent; only the hero's name is personalized in these pilots. The age and duration controls show what is genuinely available. Existing saved tales and the original two families are unchanged. Independent editorial review is required before publication.
 
 ![A generated story ending in sleep](docs/screenshots/story.png)
 
@@ -162,7 +162,7 @@ livelier version of the same one. `lib/story-mode.ts` decides which applies.
 
 The calm prose keeps its original `6-8` filename because that is the reading
 level it was written at. Arcs are one length and have a fixed cast and setting,
-so the form hides the optional details for them. All six tellable tales have an
+so the form hides the optional details for them. All seven tellable tales have an
 arc at both ages, with two wordings per step.
 
 To add one: append a `StoryArc`, write both corpora, then run

@@ -1,0 +1,304 @@
+{
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-growling-village",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "original-pilot",
+    "note": "Original fictional prose authored directly in a local agent session. No external model bake; independent editorial review required before publication."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "ed7f49478301a279",
+      "settings": "7712fb570139a7e5",
+      "cast": "811c9dc5212a14eb",
+      "identity": "b32d93bc5fe6122e",
+      "beats": "9cec36fd2233f4ef",
+      "expansions": "a358ba50fbec041e",
+      "themes": "577ae565c30b1b1f",
+      "adaptation": "f8ddab74a8c9d07e"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "opener",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "opener"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "opener#1",
+              "text": "The village of Skerrin had a fountain in the middle and a garden at every door. This is the story of {{hero}}, a young pine marten with a soft bushy tail, who was learning to draw maps. The teacher was Dunnet, a kind old jackdaw. One bright morning they spread a large sheet of paper on the workshop table and sharpened two pencils. They were going to draw the whole village, one house at a time."
+            },
+            {
+              "id": "opener#2",
+              "text": "In a sunny workshop in Skerrin, a young pine marten named {{hero}} was learning how to make a map. Dunnet the jackdaw, who was the village mapmaker, showed {{them}} how to draw a house with four small lines and a tree with one round loop. They had a clean sheet of paper and a whole quiet day to fill it. First they drew the square, and the fountain, and the baker's shop."
+            },
+            {
+              "id": "opener#3",
+              "text": "Dunnet the jackdaw made all the maps in the village of Skerrin, and she had a helper. The helper was {{hero}}, a young pine marten with neat paws and a good eye for small things. That morning smelled of warm grass and new bread. Through the open window they could see the fountain playing in the square. \"Today we will draw our own village,\" said Dunnet, and {{hero}} fetched the pencils."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:0#1",
+              "text": "Just then there was a noise under the floor. Grrrm, it went, low and soft, like a tummy before breakfast. {{hero}} looked up from the paper. \"The village is growling,\" said {{hero}}. Dunnet tipped her head to listen. She had heard a great many sounds in her life, and this one did not worry her. \"So it is,\" she said. \"Let us go and find out why. We will stay together, and we will take a pencil.\""
+            },
+            {
+              "id": "spine:0#2",
+              "text": "{{hero}} had drawn the first row of roofs when a sound came up through the floorboards. Grrrm. It was a growl, but a small and comfortable one. Outside in the square, the fountain gave a little cough. \"That is new,\" said Dunnet, and she smiled, because mapmakers like new things. \"A village that growls ought to have it on the map. We can walk round the lanes together and listen.\" {{hero}} put two pencils in the satchel."
+            },
+            {
+              "id": "spine:0#3",
+              "text": "\"Grrrm,\" said something underneath the village. {{hero}} stopped drawing. It came again, deep and gentle, like an old dog dreaming by a fire. \"Did you hear that growl?\" asked {{hero}}. \"I did,\" said Dunnet, \"and I should like to know what makes it.\" There was plenty of time before lunch. She took down her sun hat, and {{hero}} rolled up the paper, and they stepped out into the wide, sunny lane."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:1#1",
+              "text": "Plum the toad was sitting by her gate, and she came along too. The three of them walked slowly, because Dunnet said that a good listener is never in a hurry. At the first corner they stopped. Grrrm. At the second corner they stopped again, and the growl was a little louder. {{hero}} made a small pencil mark on the paper at each place. The marks went along the lane in a line, like buttons on a coat."
+            },
+            {
+              "id": "spine:1#2",
+              "text": "In the lane they met Plum the toad, who liked a walk as long as nobody rushed. They played a listening game. Every time they reached a bench, they sat down and counted to five. At the first bench the growl was faint. At the next bench it was clearer. {{hero}} drew a little ear on the map to show each stopping place. Dunnet walked beside them all the way, and the path was warm and dry."
+            },
+            {
+              "id": "spine:1#3",
+              "text": "Plum the toad joined them at the corner, with three apples in a basket. The lane was wide and sunny, and they strolled down the middle of it. Whenever the growl came, {{hero}} pointed to where it was loudest, and Dunnet nodded, and {{hero}} put a dot on the map. Soon there were five dots in a row. They led past the last garden gate to the edge of the green, where the air felt cool."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#1",
+              "text": "Beside the green was a bank of tall ferns, and the growl was coming from behind it. \"I will look first,\" said Dunnet, and she parted the ferns with her wing. {{hero}} and Plum looked in from the path. They saw a little spring, tumbling out between the stones, and a heap of last year's leaves that had fallen in its way. The water had to squeeze past underneath, and it said grrrm as it went."
+            },
+            {
+              "id": "spine:2#2",
+              "text": "\"It is just behind those ferns,\" whispered {{hero}}. Dunnet held the longest fern aside, so that everyone could see in from the path. A small clear spring came bubbling up at the edge of the green. Old brown leaves had piled over it like a quilt, and the water was gurgling away below. Grrrm, went the bubbles. Plum laughed her soft toad laugh. \"Our growler is water,\" she said, and {{hero}} laughed as well."
+            },
+            {
+              "id": "spine:2#3",
+              "text": "They had come to the place where the ferns grew thickest. Dunnet went ahead and lifted the longest fern. Behind it, a spring ran out from under the green and away toward the fountain. Autumn had left a great pile of leaves there, and the water was bubbling slowly through them. Grrrm, it went, and then gloop. \"It was the spring all along,\" said {{hero}}. It was pleasant to know the answer, and to have found it together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#1",
+              "text": "Two grown-up badgers came along the lane with their long rakes. {{hero}} and Plum sat on a dry bench beside Dunnet, well out of the way, and watched the leaves come out in soft brown heaps. The spring ran clear. The growl grew smaller and smaller, until it was only a hum, like somebody sweeping in the next room. {{hero}} drew the spring on the map in pencil, looked at it again, and made one line a little better."
+            },
+            {
+              "id": "spine:3#2",
+              "text": "Dunnet called to the grown-ups of Skerrin, and the badgers brought their rakes. The young helpers had a different job. They sat on a dry bench with the paper between them, and {{hero}} drew the ferns and the stones while Plum held the corners flat. One rakeful at a time, the badgers lifted the leaves away. The water slipped through easily now. Where there had been a growl, there was a quiet, even hum."
+            },
+            {
+              "id": "spine:3#3",
+              "text": "Clearing the spring was work for grown-ups, and the village badgers knew just how to do it. They raked the old leaves into a tidy pile for the gardens. From a dry seat on the path, {{hero}} and Plum listened to the sound change. First it was a growl, then a mumble, then a hum. \"Look twice before you finish,\" said Dunnet, so {{hero}} looked twice, and added one small fern to the drawing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:4",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "4"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:4#1",
+              "text": "When they came back to the square, the fountain was dancing. The neighbors had brought out cups to taste the fresh, cold water, and they all wanted to see the map. {{hero}} showed them the row of marks and the little spring at the end. \"So that was our growl,\" said the baker, and he gave everyone a warm bun. Then the sun went low, and one by one the neighbors walked home."
+            },
+            {
+              "id": "spine:4#2",
+              "text": "The water had reached the square before they did. It splashed brightly in the fountain, and the neighbors were sitting round the edge to enjoy it. Dunnet pinned up the new map in the workshop window, where everyone could find the spring and the ferny bank. Somebody asked {{hero}} to make the growling sound, and {{hero}} did it very well. They shared bread and honey until the light turned gold, and then everybody went home."
+            },
+            {
+              "id": "spine:4#3",
+              "text": "\"Listen,\" said Plum, when they were back in the square. The fountain was splashing, and under it, very faintly, the village was humming. Dunnet let {{hero}} go over the pencil lines in ink, now that they were sure. The neighbors came to admire the map, and the baker read out the new words beside the spring. The Growler, they said. There was soup at the long table that evening. Afterwards the lamps were lit, and {{hero}} walked home with friends."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:first-maps-remembered-a",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "first-maps-remembered-a"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:first-maps-remembered-a#1",
+              "text": "{{hero}} remembered the very first map {{they}} had made. It showed one kitchen, with a table, a kettle, and a crumb under the chair. Dunnet had looked at it for a long time and said that the crumb was the best part. A map could be as small as that. It was a way of saying that here was a place, and that somebody had noticed it."
+            },
+            {
+              "id": "expansion:first-maps-remembered-a#2",
+              "text": "Dunnet had taught {{hero}} the signs that mapmakers use. Two lines were a path. A row of little humps was a hedge, and a circle with a dot in it was a well. {{hero}} liked to practice them on scraps of paper, page after page of hedges and wells. After a while a paw could do it on its own, and your thoughts could wander wherever they liked."
+            },
+            {
+              "id": "expansion:first-maps-remembered-a#3",
+              "text": "There was a drawer in the workshop that held nothing but old maps. {{hero}} had once spent a rainy afternoon looking through them. The paper was soft at the edges, and the roads were thin brown threads. On every one of them Skerrin was there in the middle, sometimes with six houses and sometimes with twenty. It was comfortable to find it each time, like finding your own cup on the shelf."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:skerrin-from-the-air",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "skerrin-from-the-air"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:skerrin-from-the-air#1",
+              "text": "Dunnet sometimes told {{hero}} what the village looked like from the air. The roofs were a handful of buttons, she said, and the gardens were patches on a quilt. The washing on the lines looked like tiny flags. If you flew very slowly, you could smell each kitchen as you passed over it, first the bread, then the soup, then the toast. {{hero}} liked the toast part best."
+            },
+            {
+              "id": "expansion:skerrin-from-the-air#2",
+              "text": "On still days, Dunnet said, the air above Skerrin held you up like a hand. You could lie on it, and turn a little, and watch the shadows of the clouds move over the fields. {{hero}} had never flown, but {{hero}} had lain in the long grass, looking up, and thought that it must be very nearly the same. The sky was just as big from there."
+            },
+            {
+              "id": "expansion:skerrin-from-the-air#3",
+              "text": "{{hero}} had once asked Dunnet what was past the edge of the map. \"More fields,\" the old jackdaw had said, \"and then more villages, and somebody in each of them putting the kettle on.\" That was a nice thing to know. {{hero}} thought about all those kettles, one after another, out and out in every direction, and a small curl of steam rising from each."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:small-village-sounds-recalled",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "small-village-sounds-recalled"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:small-village-sounds-recalled#1",
+              "text": "Skerrin had many small sounds, if you knew how to listen for them. The baker's door had a squeak. The gate by the orchard went tick, tock when the wind pushed it. In summer the bees in the thyme made one long note that lasted until evening. {{hero}} could tell each part of the village with both eyes closed, just from the sounds going by."
+            },
+            {
+              "id": "expansion:small-village-sounds-recalled#2",
+              "text": "{{hero}}'s friend Plum knew a great deal about listening. She could sit so still, she said, that she had once heard a snail cross a stone. {{hero}} had tried it with her on a mild grey afternoon. At first there was only quiet. Then there was a leaf, and a beetle, and the grass settling. The longer they sat, the more there was, and all of it was small and slow."
+            },
+            {
+              "id": "expansion:small-village-sounds-recalled#3",
+              "text": "When it rained in Skerrin, every roof made its own sound. The slates went tip, tap, and the thatch went hush, and the tin roof on the potting shed played like a little drum. {{hero}} remembered lying in bed and trying to hear all of them together. The drops ran down the gutters and along the lane and away. In the morning everything was washed, and the snails were pleased."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "coda",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "coda"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "coda#1",
+              "text": "At home, {{hero}} washed the pencil dust from both paws and climbed into bed. The window was open a little way. Past the green the spring was humming, low and even, and in the square the fountain answered it. There was nothing left to look for today. Everything was in its place on the map, and everyone was in their own warm house. The hum went on, soft and slow. Goodnight, {{hero}}."
+            },
+            {
+              "id": "coda#2",
+              "text": "The moon came up over the rooftops of Skerrin. {{hero}} lay under a warm blanket and listened. The growl was gone, and in its place was a hum so quiet that it was almost the same as breathing. In, and out. In, and out. The map was finished, and the neighbors were all at home. The water went on its way under the village, clear and cool, in the dark. Goodnight, {{hero}}."
+            },
+            {
+              "id": "coda#3",
+              "text": "{{hero}} tucked the pencil beside the bed, ready for another day. Outside, Skerrin was still. The lanes were empty, and the ferns had folded into shadow, and the spring hummed to itself beneath the stars. {{hero}} could have drawn the way there with both eyes shut, past the gate, along the lane, corner after corner after corner. Each corner was a little slower than the last. Goodnight, {{hero}}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
