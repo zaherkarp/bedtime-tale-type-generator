@@ -239,3 +239,65 @@ describe("woven bridge original story", () => {
     expect(seen.size).toBe(30);
   });
 });
+
+describe("growling village original story", () => {
+  const villageId="woodland-growling-village";
+  const village=taleRequestSchema.parse({...input,adventureId:villageId});
+  it("selects the village independently and falls back to its own corpus", async () => {
+    expect(isReady(villageId)).toBe(true);
+    expect(sourceIdOf(village)).toBe(villageId);
+    expect(findSource(villageId)?.kind).toBe("woodland-adventure");
+    const a=await tell(village,{nonce:"same"});
+    expect(a).toEqual(await tell(village,{nonce:"same"}));
+    for(const other of ["woodland-lantern-ferry","woodland-winter-pantry","woodland-woven-bridge"]){
+      expect(a).not.toEqual(await tell(taleRequestSchema.parse({...input,adventureId:other}),{nonce:"same"}));
+    }
+    const fallback=await tell(taleRequestSchema.parse({...input,adventureId:villageId,length:"long"}));
+    expect(fallback.ok && !fallback.exact && fallback.corpusKey===villageId+".6-8.medium").toBe(true);
+    expect(await tell({...input, kind:"fable",fableId:villageId} as unknown as TaleRequest)).toEqual({ok:false,failure:"unknown-source"});
+  });
+  it("assembles 120 village tellings with ordered causal beats, adults at the spring and a calm coda",async()=>{
+    const outputs=new Set<string>(), seen=new Set<string>();
+    for(let seed=0;seed<120;seed++){
+      const result=await tell(village,{nonce:String(seed)});
+      if(!result.ok)throw Error(result.failure);
+      expect(result.exact).toBe(false);
+      expect(result.corpusKey).toBe(villageId+".6-8.medium");
+      expect(result.served.sourceKind).toBe("woodland-adventure");
+      expect(result.telling.unresolved).toEqual([]);
+      const ids=result.telling.choices.map(c=>c.slotId);
+      expect(ids.filter(x=>x.startsWith("spine:"))).toEqual(["spine:0","spine:1","spine:2","spine:3","spine:4"]);
+      expect(ids.slice(-2)).toEqual(["spine:4","coda"]);
+      expect(ids).not.toContain("place");
+      const text=result.telling.text;
+      const paragraphs=text.trim().split(/\n\n/).slice(1);
+      const at=(slot:string)=>paragraphs[ids.indexOf(slot)];
+      // The hero is introduced as somebody, not just named in passing.
+      expect(at("opener")).toMatch(/Nim/);
+      expect(at("opener")).toMatch(/young pine marten/);
+      expect(text).toMatch(/^# Nim and the village that growled\n/);
+      expect(at("spine:0")).toMatch(/Grrrm/);
+      expect(at("spine:0")).toMatch(/Dunnet/);
+      expect(at("spine:1")).toMatch(/Plum the toad/);
+      expect(at("spine:2")).toMatch(/spring/);
+      expect(at("spine:2")).toMatch(/leaves/);
+      // Clearing the spring is adult work, watched from a dry seat.
+      expect(at("spine:3")).toMatch(/grown-up/i);
+      expect(at("spine:3")).toMatch(/dry (bench|seat)/);
+      expect(at("spine:3")).toMatch(/hum/);
+      expect(at("spine:4")).toMatch(/fountain/);
+      expect(at("spine:4")).toMatch(/home/);
+      expect(at("coda")).toMatch(/Goodnight, Nim\.$/);
+      expect(text).not.toMatch(/Alderhook|Tessil|Mavren|Brindlewick|Orvella|Felwick|Larkfen|Elset|Ruvin|\{\{/);
+      // The beast belongs to the arc for ages 6 and up, never to the calm telling.
+      expect(text).not.toMatch(/beast/i);
+      const words=paragraphs.join(" ").split(/\s+/).length;
+      expect(words).toBeGreaterThanOrEqual(520);
+      expect(words).toBeLessThanOrEqual(760);
+      outputs.add(text);
+      for(const choice of result.telling.choices)seen.add(choice.fragmentId);
+    }
+    expect(outputs.size).toBeGreaterThanOrEqual(100);
+    expect(seen.size).toBe(30);
+  });
+});

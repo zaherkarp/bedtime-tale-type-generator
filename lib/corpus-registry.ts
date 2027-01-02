@@ -33,6 +33,9 @@ export const BAKED_CORPORA: readonly BakedCorpus[] = [
   { key: "the-gingerbread-man.6-8.medium.arc", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium", mode: "arc" },
   { key: "the-gingerbread-man.6-8.medium", sourceId: "the-gingerbread-man", ageBand: "6-8", length: "medium", mode: "wind-down" },
   { key: "the-gingerbread-man.9-12.medium.arc", sourceId: "the-gingerbread-man", ageBand: "9-12", length: "medium", mode: "arc" },
+  { key: "woodland-growling-village.6-8.medium.arc", sourceId: "woodland-growling-village", ageBand: "6-8", length: "medium", mode: "arc" },
+  { key: "woodland-growling-village.6-8.medium", sourceId: "woodland-growling-village", ageBand: "6-8", length: "medium", mode: "wind-down" },
+  { key: "woodland-growling-village.9-12.medium.arc", sourceId: "woodland-growling-village", ageBand: "9-12", length: "medium", mode: "arc" },
   { key: "woodland-lantern-ferry.6-8.medium.arc", sourceId: "woodland-lantern-ferry", ageBand: "6-8", length: "medium", mode: "arc" },
   { key: "woodland-lantern-ferry.6-8.medium", sourceId: "woodland-lantern-ferry", ageBand: "6-8", length: "medium", mode: "wind-down" },
   { key: "woodland-lantern-ferry.9-12.medium.arc", sourceId: "woodland-lantern-ferry", ageBand: "9-12", length: "medium", mode: "arc" },
@@ -70,6 +73,12 @@ export const CORPUS_LOADERS: Readonly<
     import("../data/fragments/the-gingerbread-man.6-8.medium.json") as Promise<{ default: FragmentStore }>,
   "the-gingerbread-man.9-12.medium.arc": () =>
     import("../data/fragments/the-gingerbread-man.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "woodland-growling-village.6-8.medium.arc": () =>
+    import("../data/fragments/woodland-growling-village.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
+  "woodland-growling-village.6-8.medium": () =>
+    import("../data/fragments/woodland-growling-village.6-8.medium.json") as Promise<{ default: FragmentStore }>,
+  "woodland-growling-village.9-12.medium.arc": () =>
+    import("../data/fragments/woodland-growling-village.9-12.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "woodland-lantern-ferry.6-8.medium.arc": () =>
     import("../data/fragments/woodland-lantern-ferry.6-8.medium.arc.json") as Promise<{ default: FragmentStore }>,
   "woodland-lantern-ferry.6-8.medium": () =>

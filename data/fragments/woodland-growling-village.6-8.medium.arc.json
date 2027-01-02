@@ -1,0 +1,218 @@
+{
+  "mode": "arc",
+  "sourceKind": "woodland-adventure",
+  "sourceId": "woodland-growling-village",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude",
+    "via": "session",
+    "at": "2027-01-01",
+    "note": "Arc prose written directly against lib/story-arcs.ts. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "8267f27ce2306db2",
+      "length": "3f0324c40fe84c96",
+      "identity": "0c972ecf8cb09385",
+      "beats": "943a1c893c449b5f",
+      "safety": "b74e407ba9df2bd1"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "arc:hook",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "hook"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:hook#1",
+              "text": "Skerrin was a little village with a big growl underneath it. GRRRRRR, it went, down below the floors, all day and all night. \"There's a beast down there,\" everybody said. {{hero}} wanted to see it. {{hero}} was a young pine marten, with quick paws and a big bushy tail, who was learning to make maps. Dunnet the jackdaw was the teacher. Her map showed every house and every hedge. Only the part underneath was blank. \"I'm going to draw the beast,\" said {{hero}}. \"In pencil first,\" said Dunnet. \"Look twice. Then use ink.\" But {{hero}} never looked at anything twice."
+            },
+            {
+              "id": "arc:hook#2",
+              "text": "{{hero}} had a brand new bottle of ink and nothing to use it on. {{hero}} was a young pine marten, and Dunnet the jackdaw was teaching {{them}} to make maps. Dunnet could fly, so she had already drawn everything: every tree, every stream, every gate. There was just one white space left on the big map. It was the dark place under Skerrin, where the growling came from. GRRRRRR! \"That's where the beast lives,\" said {{hero}}. \"I'll be the first one to draw it.\" Dunnet gave {{them}} a pencil. \"Look twice before you use that ink,\" she said."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:trouble",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "trouble"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:trouble#1",
+              "text": "Then the warm wind came. In three days all the snow on the mountains melted, and the growling got louder. GRRRRRR! Cups jumped off the shelves. Every time it growled, the fountain in the square went cough, cough, cough. \"That beast is getting bigger,\" people said. They piled their beds and their pots onto carts. Everyone was going to move away from Skerrin forever. \"Wait!\" cried {{hero}}. There was a crack in the wall of the baker's cellar, just big enough for someone small. \"All right,\" said Dunnet. \"Look inside, and come straight back. Don't touch anything.\""
+            },
+            {
+              "id": "arc:trouble#2",
+              "text": "One morning {{hero}} was shaken right out of bed. GRRRRRR! The snow on the mountains had melted, all in three days, and the beast was louder than ever. It rattled the windows. It made the fountain in the square cough. {{hero}} ran outside. The baker was tying his oven onto a cart. The shrews were packing their spoons. \"We can't live on top of a beast,\" they said. \"We're leaving.\" {{hero}} didn't want Skerrin to be empty. \"I could fit through the crack in the baker's cellar,\" {{hero}} said. \"I could look.\" Dunnet thought hard. \"Only look,\" she said. \"Touch nothing, and come straight back.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:attempt",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "attempt"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:attempt#1",
+              "text": "{{hero}}'s best friend Plum came too. Plum was a toad, and she brought a rope, just in case. They squeezed through the crack and held up the lantern. Oh! It was a giant room made of crystal, and it sparkled like the inside of a star. The floor was as smooth as a slide, and it went down and down to a big hole in the cliff, with nothing outside but sky. One wall hummed when {{hero}} touched it. \"We'll tell everyone about this last,\" said {{hero}}. Then, GRRRRRR! The noise came out of a deep, dark pit in the next tunnel, with a puff of cold wet air. {{hero}} didn't look. {{hero}} pushed a big round rock, and it fell in. Bonk! The growling stopped."
+            },
+            {
+              "id": "arc:attempt#2",
+              "text": "In they went, {{hero}} first, and then Plum the toad, who had packed a rope and two sandwiches. Behind the cellar wall was the most beautiful place they had ever seen. It was a great big hall, all made of crystal, and one little lantern filled it with a thousand lights. The floor was smooth and shiny, and it sloped down to a hole in the cliff, high above the empty valley. One wall was humming, hmmmm. \"Let's keep this for our best surprise,\" said {{hero}}. In the next tunnel there was a deep black pit. GRRRRRR, it went, and it blew out cold wet air. {{hero}} was too excited to look. {{hero}} rolled a rock into it, as fast as anything. Bonk! Now it was quiet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:setback",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "setback"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:setback#1",
+              "text": "Everybody in Skerrin cheered. They unpacked the carts and had a party in the square. {{hero}} stood on a barrel and wrote on the big map in lovely black ink. I SHUT THE BEAST IN. But then the fountain gave one tiny cough, and stopped. No more water came out. The cups on the tables began to jiggle. The tables began to jiggle too. Nobody could hear any growling. The ground was shaking all by itself, without a sound, and somehow that was much worse. Everyone looked at {{hero}}."
+            },
+            {
+              "id": "arc:setback#2",
+              "text": "There was a party, with cake. {{hero}} was allowed to stand on a barrel and use the ink, right in the middle of Dunnet's big map. HERE IS THE BEAST, {{hero}} wrote. I SHUT IT IN. \"Hooray for {{hero}}!\" everyone shouted. Only Dunnet wasn't shouting. She was looking at the fountain. It had gone dry. Then the cake slid off the table. Splat. A long crack ran across the square, and the ground went wobble, wobble, wobble, and there was no growl at all. \"I thought the beast was shut in,\" said the baker. \"So did I,\" said {{hero}}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:low",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "low"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:low#1",
+              "text": "{{hero}} crept away and sat down in front of the map. And then, for the first time ever, {{hero}} looked at something twice. Here was the deep pit. Here was the fountain, right on top of it. When the growl came, the fountain coughed. When the growl stopped, the fountain stopped. {{hero}}'s tummy turned over. There had never been a beast. It was water! It was all that melted snow, rushing and gurgling under the village. And {{hero}} had pushed a rock into the way out, like a plug in a bath."
+            },
+            {
+              "id": "arc:low#2",
+              "text": "{{hero}} looked into the empty fountain. There was no water, only one tiny bit of crystal, shining at the bottom. That was strange. The crystal came from under the village. So the water must come from under the village too. {{hero}} thought about the cold wet air in the pit, and the growl that had a gurgle in it. \"Oh no,\" said {{hero}}. There wasn't any beast. There was only melted snow, trying to get out. Now a rock was in the way, and the dark place under Skerrin was filling up, and up, and up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:turn",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "turn"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:turn#1",
+              "text": "The water needed another way out, and {{hero}} knew where there was one. It was the crystal hall! Its floor was smooth because a river had run there once, a long, long time ago. If they opened the humming wall, the water could rush out through the cliff, where nobody lived, and Skerrin would be safe. But then the crystal hall would be a river forever. Nobody else would ever see it. {{hero}} swallowed hard. Then {{hero}} ran to Dunnet. \"It isn't a beast, it's water!\" {{hero}} said. \"Take everybody up to the far meadow. Plum and I can let it out.\""
+            },
+            {
+              "id": "arc:turn#2",
+              "text": "\"It's only water,\" {{hero}} told Dunnet, \"and I blocked it up. But I know another way out.\" And {{hero}} told her about the crystal hall, with its smooth river floor and its humming wall and its thousand lights. \"If the water goes that way, it will fall down the cliff, where nobody lives,\" said {{hero}}. \"But the hall will be gone.\" It was the best thing {{hero}} had ever found. {{hero}} looked at all the little houses, and at the shrews holding paws. \"I'll do it,\" said {{hero}}. Dunnet nodded. \"I'll take everyone up to the far meadow, where it's safe,\" she said. And Plum went to get the rope."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:climax",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "climax"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:climax#1",
+              "text": "Soon Skerrin was empty and safe, and {{hero}} and Plum were back in the crystal hall. The humming wall was dripping. \"Pull that big stone!\" said Plum. {{hero}} grabbed it, and then stopped. Look twice! {{hero}} held up the lantern and looked again. The big stone was holding up the roof. But down below was a little wet stone, and all the others were leaning on it. {{hero}} tied the rope around that one. Then they climbed to a high, dry ledge, right by the way out. \"Goodbye, crystals,\" said {{hero}}. \"One, two, three, PULL!\" Pop! Out came the stone. Down came the wall. WHOOSH went the water, and every crystal in the hall rang like a bell."
+            },
+            {
+              "id": "arc:climax#2",
+              "text": "Drip, drip, squirt! Back in the crystal hall, water was poking through the humming wall. There wasn't much time, and {{hero}} wanted to grab the very first stone. But if it was the wrong one, the roof might fall in. So {{hero}} climbed up, the way only a pine marten can, and looked at every stone. Then {{hero}} looked at every stone again. There! It was a small one, near the bottom, with all the others sitting on top. {{hero}} tied on the rope and climbed to the high, dry ledge by the way out, where Plum was waiting. They took one last look at the thousand lights. \"Now!\" said {{hero}}. They pulled, and the water came in with the biggest GRRRRRR of all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "arc:resolution",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "arc",
+              "resolution"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "arc:resolution#1",
+              "text": "In the morning there was a brand new waterfall, jumping out of the cliff, and Skerrin was perfectly dry. The badgers dug out the rock, and the fountain began to cough, and then to splash. And the growl came back, just a little one. Everyone was glad to hear it. {{hero}} had to draw the map all over again. This time {{hero}} used a pencil, and looked at everything twice. At last Dunnet passed {{them}} the bottle of ink. \"What shall we call the waterfall?\" she asked. {{hero}} knew at once. If you look at the map, there it is, in big black letters. THE BEAST."
+            },
+            {
+              "id": "arc:resolution#2",
+              "text": "Everyone came down from the far meadow, and every house in Skerrin was safe and dry. Now there was a waterfall in the cliff. \"Tell us about the crystal hall,\" they said. {{hero}} and Plum tried, but it was hard to explain. You really had to see it, and now nobody could. Then one summer day the baker went to fill a bucket at the stream below the falls. \"Look at this!\" he shouted. Tiny crystals were twinkling in the sand. The water had carried them out of the dark. {{hero}} gave one to every child in Skerrin, and kept the smallest. The rock is gone now, and the fountain splashes, and something still goes grrrrrr under the floor. \"Is that a beast?\" the little ones ask. \"Look twice,\" says {{hero}}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

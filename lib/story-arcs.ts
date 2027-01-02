@@ -113,6 +113,26 @@ export const STORY_ARCS: readonly StoryArc[] = [
     ],
   },
   {
+    sourceId: "woodland-growling-village",
+    title: "the Beast Underneath",
+    protagonist: "a young pine marten, apprentice to Dunnet the mapmaker, who never looks at anything twice",
+    beats: {
+      hook: "The young pine marten wants to fill the last blank on the great map: the dark place under Skerrin where a beast growls.",
+      trouble: "The snow melts all at once, the growl becomes a roar, and the neighbors load their carts to leave for good.",
+      attempt: "With Plum the toad the hero finds a hidden hall of crystal, keeps it back as a surprise, and rolls a boulder into the growling pit without looking in.",
+      setback: "The growl stops and the hero is cheered and signs the map in ink. Then the fountain runs dry and the ground shakes in silence.",
+      low: "The hero looks twice at last. There was never a beast, only melted snow rushing out, and the hero has put in the plug.",
+      turn: "The one other way out runs through the crystal hall, which nobody else has seen. The hero chooses Skerrin.",
+      climax: "The hero does not grab the first stone. The hero looks twice, finds the small one that holds up the rest, and lets the river through the hall.",
+      resolution: "Skerrin is safe, there is a new waterfall, and the hero has learned which things to draw in pencil.",
+    },
+    safetyNotes: [
+      "There is no beast, and nobody is hurt. Dunnet, an adult, takes the whole village to high ground before the water is let out.",
+      "The hero and Plum go underground without a grown-up, because the crack is too narrow for one. They pull the stone from a high, dry ledge beside the way out.",
+      "The crystal hall is lost for good, which may make some listeners sad.",
+    ],
+  },
+  {
     sourceId: "cinderella",
     title: "the Unfinished Tune",
     protagonist: "the child who keeps the kitchen fire and plays a mended fiddle in secret",
