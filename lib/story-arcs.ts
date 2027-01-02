@@ -170,6 +170,26 @@ export const STORY_ARCS: readonly StoryArc[] = [
       "The soft toe and lost button are gingerbread damage, repaired at the end, and do not hurt.",
     ],
   },
+  {
+    sourceId: "the-frog-king",
+    title: "the Frog at the Door",
+    protagonist: "the youngest in the palace, who has the best throwing arm and says \"I promise\" far too easily",
+    beats: {
+      hook: "The hero will throw the golden ball and ring the Midsummer bell tonight, and promises the Queen, their grandmother, to keep the ball indoors.",
+      trouble: "The hero takes it outside to practice and loses it down the old well. A frog with three iron hoops around him offers to fetch it for three things.",
+      attempt: "The hero promises to carry him in by the front door, share a plate and call him a friend in front of everyone, then takes the ball and runs.",
+      setback: "The frog comes to the feast. Asked by the Queen, the hero denies him, croaks, turns green to the elbows, drops the ball and flees.",
+      low: "Alone in the garden on springy legs, the hero counts broken promises and remembers the frog's face.",
+      turn: "When the bell rings the spell will settle on the frog, so hiding would cure the hero. The hero carries him in by the front door instead, and the first hoop breaks.",
+      climax: "The hero shares the plate, leaps with a frog's legs to catch the ball before it rings the bell, and owns up in front of everyone. The last hoop breaks and the frog is a king again.",
+      resolution: "The hero gives up the throw this year, and from now on a promise from the hero is worth having.",
+    },
+    safetyNotes: [
+      "Only the frog goes into the well. The hero never climbs or reaches in.",
+      "Turning partly into a frog is funny and does not hurt, and it is completely undone.",
+      "There is no kiss and no romance. The spell breaks because promises are kept.",
+    ],
+  },
 ];
 
 const BY_SOURCE = new Map(STORY_ARCS.map((arc) => [arc.sourceId, arc]));

@@ -1,0 +1,631 @@
+{
+  "sourceKind": "atu",
+  "sourceId": "the-frog-king",
+  "ageBand": "6-8",
+  "length": "medium",
+  "provenance": {
+    "kind": "generated",
+    "model": "claude",
+    "via": "session",
+    "at": "2027-01-01",
+    "note": "Written to the tag contract in a working session rather than by scripts/bake-fragments.ts. The calm telling for ages 3 to 5. Not yet read by an independent editor."
+  },
+  "fingerprint": {
+    "algorithm": 1,
+    "parts": {
+      "audience": "22541a925b15a044",
+      "length": "1b48062a466d92c4",
+      "settings": "7712fb570139a7e5",
+      "cast": "b398b65d703d21fb",
+      "identity": "c520468df15a11d7",
+      "beats": "ab62cc600d477642",
+      "tone": "015eb71fd3ccfca5",
+      "elements": "e63634c12ae536bb"
+    }
+  },
+  "slots": [
+    {
+      "slotId": "opener",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "opener"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "opener#g0",
+              "text": "This is a small story, {{hero}}, and it has a promise in the middle of it. It happens on a soft evening, when the sky has gone the color of plums and the first star is just coming out. There is a little splash in it, and a very polite voice, and at the end there is a warm bed for everyone who wants one."
+            },
+            {
+              "id": "opener#g1",
+              "text": "Once, when the day was nearly over and the birds had said most of what they wanted to say, there was a splash. It was a small one. It happened to somebody called {{hero}}, who was kind, and who was about to be kind to someone very small. That is how this story goes, and it goes gently all the way through."
+            },
+            {
+              "id": "opener#g2",
+              "text": "Some stories start with a bang, {{hero}}, and this one starts with a plip. Snuggle down and listen for it. You will meet a frog with good manners. You will hear a promise being made, and you will see what happens when it is kept. Then the lamps will go out, one at a time, and everybody will be safe at home."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "place",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "indoor"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#indoor0",
+              "text": "{{setting}} is where you are tonight, all tucked in, with the walls keeping the weather out. The story is a little way off, out under the evening sky, where the grass is cool and there is water close by. You can visit it from here without putting your shoes on. Whenever you like, you can come straight back to the warm."
+            },
+            {
+              "id": "place#indoor1",
+              "text": "You are snug and dry tonight. {{setting}} has a roof over it and a soft light in it, and that makes it a very good place to hear about water. The water in this story belongs to somebody else's evening. It is quiet there, as it is here. Listen, and you might just hear it from where you are."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "garden"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#garden0",
+              "text": "{{setting}} is going blue around you, and the flowers have shut for the night. There is another patch of grass in this story, a little way off, with some quiet water in it. The same sort of evening is coming down over both of them. If you are very still, you can be in this one and think about that one."
+            },
+            {
+              "id": "place#garden1",
+              "text": "The bees have gone home, and the last of the sun is on the leaves. {{setting}} is where you are listening tonight. The story has its own small green place, and the two are a bit like neighbors: the same moon is coming up over both, and the same cool air is going from one to the other."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "forest"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#forest0",
+              "text": "{{setting}} has its own kind of quiet, with tall trees standing all around it like kind grown-ups. That is where you are listening. The story happens somewhere more open, on the grass, near some still water. But a leaf that falls where you are and a ripple that spreads over there make very nearly the same sound."
+            },
+            {
+              "id": "place#forest1",
+              "text": "Listen to the trees for a moment. {{setting}} is where you are tonight, and the branches are swaying you toward a story. It is about another place, out past the last of the trees, where there is a house with its lamps lit. An owl could fly from here to there before you had finished yawning."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "meadow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#meadow0",
+              "text": "{{setting}} is where you are tonight, with the long grass moving and the whole sky to look at. The story has a smaller sky in it. It has a house, and some quiet water, and one person walking slowly between the two. The first star is the same, though. You can both look up at it."
+            },
+            {
+              "id": "place#meadow1",
+              "text": "The air smells of hay and warm earth. {{setting}} is a fine, wide place for listening. In the story there is only a little piece of grass, just big enough for somebody to walk across on the way home. It is the same time of day there. The shadows are long, and the crickets have started."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "sea"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#sea0",
+              "text": "{{setting}} is where you are listening, with the big water going in and out, in and out. The story has some water, too, but a much smaller piece of it. That water stays quite still, and it is round, and it has the sky in it. Big water and little water both say hush when the evening comes."
+            },
+            {
+              "id": "place#sea1",
+              "text": "Hush, goes the water, and hush again. {{setting}} is your place for tonight. In the story there is another sort of water, deep and quiet, a long way from any waves. Someone small lives in it and likes it very much. You can keep the sound of your water in one ear while you hear about his."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "snow"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#snow0",
+              "text": "{{setting}} is where you are tonight, with the cold outside and the warm where you are. In the story it is a mild evening, and the grass is green, and nobody needs mittens. It is nice to hear about a summer evening when there is frost about. You can warm your hands on it, a little at a time."
+            },
+            {
+              "id": "place#snow1",
+              "text": "Everything is white and hushed tonight. {{setting}} is a good place to sit close together and listen. The story is from another time of year, when the evenings are soft and the water is not frozen and the frogs are awake. It will keep. Summer stories keep very well in the cold."
+            }
+          ]
+        },
+        {
+          "tags": [
+            [
+              "slot",
+              "place"
+            ],
+            [
+              "setting",
+              "other"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "place#other0",
+              "text": "{{setting}} is your place for listening tonight, and it is just right. The story has a place of its own, with a lamp in the window and some quiet water not far from the door. Evening comes to both of them in the same way. The light goes low, the sounds get smaller, and people begin to think about bed."
+            },
+            {
+              "id": "place#other1",
+              "text": "Every story needs somewhere to be heard. {{setting}} is where this one is being heard tonight. The place it tells about is a little way off, and it is easy to find. You follow the sound of somebody humming, past a lit window, to where the grass is cool and the water is still."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:0#g0",
+              "text": "{{hero}} had one treasure, and it went everywhere that {{hero}} went. It was {{treasure}}. That evening {{hero}} took it to {{water}} to show it the sunset. Up it went, and back it came into two careful hands. Up it went again, and this time the hands were not quite ready. It rolled over the stones. Plip. Down it went, out of sight.",
+              "binds": [
+                {
+                  "treasure": {
+                    "a": "a golden ball that caught the last of the light",
+                    "the": "the golden ball"
+                  },
+                  "frog": {
+                    "a": "a small green frog with patient eyes",
+                    "the": "the little frog"
+                  },
+                  "water": "the old stone well behind the garden"
+                },
+                {
+                  "treasure": {
+                    "a": "a glass marble as big as a plum",
+                    "the": "the glass marble"
+                  },
+                  "frog": {
+                    "a": "a speckled frog no bigger than a spoon",
+                    "the": "the speckled frog"
+                  },
+                  "water": "the deep green well by the gate"
+                },
+                {
+                  "treasure": {
+                    "a": "a little brass bell on a blue ribbon",
+                    "the": "the brass bell"
+                  },
+                  "frog": {
+                    "a": "a round little frog with a voice like a creaking door",
+                    "the": "the round little frog"
+                  },
+                  "water": "the mossy well at the end of the path"
+                },
+                {
+                  "treasure": {
+                    "a": "a smooth white pebble with a gold stripe",
+                    "the": "the white pebble"
+                  },
+                  "frog": {
+                    "a": "a thoughtful frog who blinked very slowly",
+                    "the": "the thoughtful frog"
+                  },
+                  "water": "the quiet well under the willow"
+                }
+              ]
+            },
+            {
+              "id": "spine:0#g1",
+              "text": "There was a place that {{hero}} liked to sit at the end of the day: {{water}}. {{hero}} always brought {{treasure}}, because treasures like company. But {{hero}} gave an enormous yawn, and yawning makes fingers go loose, and {{treasure:the}} slid away across the grass. It went over the edge with a small, round splash. The rings spread out, and then the water was smooth again.",
+              "binds": [
+                {
+                  "treasure": {
+                    "a": "a golden ball that caught the last of the light",
+                    "the": "the golden ball"
+                  },
+                  "frog": {
+                    "a": "a small green frog with patient eyes",
+                    "the": "the little frog"
+                  },
+                  "water": "the old stone well behind the garden"
+                },
+                {
+                  "treasure": {
+                    "a": "a glass marble as big as a plum",
+                    "the": "the glass marble"
+                  },
+                  "frog": {
+                    "a": "a speckled frog no bigger than a spoon",
+                    "the": "the speckled frog"
+                  },
+                  "water": "the deep green well by the gate"
+                },
+                {
+                  "treasure": {
+                    "a": "a little brass bell on a blue ribbon",
+                    "the": "the brass bell"
+                  },
+                  "frog": {
+                    "a": "a round little frog with a voice like a creaking door",
+                    "the": "the round little frog"
+                  },
+                  "water": "the mossy well at the end of the path"
+                },
+                {
+                  "treasure": {
+                    "a": "a smooth white pebble with a gold stripe",
+                    "the": "the white pebble"
+                  },
+                  "frog": {
+                    "a": "a thoughtful frog who blinked very slowly",
+                    "the": "the thoughtful frog"
+                  },
+                  "water": "the quiet well under the willow"
+                }
+              ]
+            },
+            {
+              "id": "spine:0#g2",
+              "text": "{{hero}} was humming, and the evening was nearly over. In {{hero}}'s lap lay {{treasure}}, the best thing {{hero}} had. Then it was time to stand up, and {{hero}} forgot about laps. Away went {{treasure:the}}, bump, bump, bump, all the way to {{water}}, and in. {{hero}} stayed on the grass and looked. There was only a ring on the water, getting wider.",
+              "binds": [
+                {
+                  "treasure": {
+                    "a": "a golden ball that caught the last of the light",
+                    "the": "the golden ball"
+                  },
+                  "frog": {
+                    "a": "a small green frog with patient eyes",
+                    "the": "the little frog"
+                  },
+                  "water": "the old stone well behind the garden"
+                },
+                {
+                  "treasure": {
+                    "a": "a glass marble as big as a plum",
+                    "the": "the glass marble"
+                  },
+                  "frog": {
+                    "a": "a speckled frog no bigger than a spoon",
+                    "the": "the speckled frog"
+                  },
+                  "water": "the deep green well by the gate"
+                },
+                {
+                  "treasure": {
+                    "a": "a little brass bell on a blue ribbon",
+                    "the": "the brass bell"
+                  },
+                  "frog": {
+                    "a": "a round little frog with a voice like a creaking door",
+                    "the": "the round little frog"
+                  },
+                  "water": "the mossy well at the end of the path"
+                },
+                {
+                  "treasure": {
+                    "a": "a smooth white pebble with a gold stripe",
+                    "the": "the white pebble"
+                  },
+                  "frog": {
+                    "a": "a thoughtful frog who blinked very slowly",
+                    "the": "the thoughtful frog"
+                  },
+                  "water": "the quiet well under the willow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:1#g0",
+              "text": "\"Excuse me,\" said a voice. \"Did you drop something?\" It was {{frog}}. \"I know just where it landed,\" the frog said. \"I can bring it up for you. I would like one thing, if you don't mind. I would like us to be friends.\" {{hero}} thought that was a very nice thing to want. \"Yes, please,\" said {{hero}}. \"I promise.\""
+            },
+            {
+              "id": "spine:1#g1",
+              "text": "Two round eyes came up, and then the rest of somebody. \"Good evening,\" said {{frog}}. \"Something of yours has just gone past my front door. Shall I fetch it?\" \"Oh, yes, please,\" said {{hero}}. \"Then will you be my friend?\" asked the frog, a little shyly. \"Friends go home together, and have supper together.\" \"They do,\" said {{hero}}. \"I promise.\""
+            },
+            {
+              "id": "spine:1#g2",
+              "text": "{{hero}} sniffed, only once. Then somebody very small said, \"There, there.\" It was {{frog}}, sitting on a stone. \"I'm a good swimmer,\" said the frog. \"I can find it in no time. But it is quiet down there, and what I would really like is a friend.\" \"I can be your friend,\" said {{hero}}. \"That's a promise.\" And they shook hands on it, very carefully."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:2#g0",
+              "text": "Down went {{frog:the}}, and up came {{treasure:the}}, shining wet. \"Thank you!\" said {{hero}}. Now there was the promise to think about. It felt a bit odd to hold out a hand to a frog, and the frog's feet were chilly. But a promise is a promise. {{hero}} held very still until the frog was sitting comfortably, and then the two of them went home together."
+            },
+            {
+              "id": "spine:2#g1",
+              "text": "It took one dive and a good many bubbles. Then {{treasure:the}} was back in {{hero}}'s hands, as good as new. {{hero}} could have run indoors with it. {{hero}} did look at the door. Then {{hero}} looked at {{frog:the}}, who was waiting so politely, and crouched down. \"Hop on,\" said {{hero}}. It tickled. They walked slowly, so that nobody would get bumped."
+            },
+            {
+              "id": "spine:2#g2",
+              "text": "\"Here you are,\" puffed {{frog:the}}, and put {{treasure:the}} down on the grass. {{hero}} dried it on {{their}} sleeve. Then {{hero}} dried the frog, too, which made them both laugh. \"I've never had a frog for a friend,\" said {{hero}}. \"I'm not sure how it goes.\" \"Nor am I,\" said the frog. So they decided to find out, and {{hero}} carried him home."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:3#g0",
+              "text": "At supper {{hero}} moved {{their}} chair along to make room, and {{frog:the}} had a saucer all to himself. Afterward {{hero}} folded a soft cloth into a bed just the right size. \"Goodnight,\" whispered {{hero}}. \"I'm glad you came.\" Nobody had said that to the frog for a very long time. All around him, as gently as a lamp being lit, the air began to glow."
+            },
+            {
+              "id": "spine:3#g1",
+              "text": "{{hero}} shared everything: the warm bread, the good cushion, the place beside the lamp. {{frog:the}} sat blinking at it all. \"Are you cold?\" asked {{hero}}, and tucked a corner of the blanket around him, and wished him goodnight. It was only a small kindness. But there was an old spell that had been waiting for one exactly that size, and it came undone, as softly as a bow."
+            },
+            {
+              "id": "spine:3#g2",
+              "text": "\"You can have half my pillow,\" said {{hero}}, and {{hero}} meant it. {{frog:the}} settled down on his half with a happy little sigh. \"Goodnight, friend,\" said {{hero}}. At that word the whole room turned a soft gold, like the inside of a buttercup. Something that had been tied up for a long, long time had just been let go. It didn't make a sound."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "spine:4",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "spine",
+              "4"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "spine:4#g0",
+              "text": "And there, where {{frog:the}} had been, sat a child in a green cloak, smiling all over his face. \"It was me the whole time,\" he said. \"I was under a spell, and you kept your promise, and now I'm not.\" \"Are we still friends?\" asked {{hero}}. \"Oh, yes,\" said the boy. So they pulled the blanket up over both of them, and there was plenty of room."
+            },
+            {
+              "id": "spine:4#g1",
+              "text": "The glow faded, and a boy in a green cloak was sitting there, wiggling his toes as if they were new. \"Hello,\" he said. \"I used to be a frog.\" {{hero}} thought about it. \"You have the same eyes,\" {{hero}} said, and that settled it. They were friends already, so there was nothing else to do. They each took a side of the blanket and lay down."
+            },
+            {
+              "id": "spine:4#g2",
+              "text": "\"Thank you,\" said somebody, and it was the frog's own voice. But it came from a boy in a green cloak, just about {{hero}}'s size. \"The spell could only be undone by a friend who kept a promise,\" he told {{hero}}. \"I waited ever so long for you.\" Then he yawned, and {{hero}} yawned, too. {{treasure:the}} went on the shelf, where they could both see it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-0",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-0"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-0#g0",
+              "text": "It was very peaceful there. The sky was pink at the bottom and dark blue at the top, and the water held a small piece of each. A moth went by. Somewhere a long way off, somebody was calling the hens in. There was no need to hurry. Things that go under the water are often only waiting for someone to come and find them."
+            },
+            {
+              "id": "expansion:after-0#g1",
+              "text": "The ring on the water grew wide and thin, and then it was gone. A cricket tried out one note, and liked it, and played it again. The stones were still warm from the sun. {{hero}} sat down on the grass and listened to the evening. It was a kind sort of evening, just right for meeting somebody new."
+            },
+            {
+              "id": "expansion:after-0#g2",
+              "text": "Around the edge of the water the grass was long and soft, and there was mint growing in it, so that the air smelled green. The swallows made one more loop and went in under the roof. One star had come out above, and one had come out in the water below it, and the two of them twinkled at each other."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-1",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-1"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-1#g0",
+              "text": "Down below, it is cool and green and very quiet. The pebbles are smooth. The weeds wave slowly, as if somebody were combing them. It is a good home for a frog, with a round window of sky for a ceiling. {{hero}} waited on the grass, and counted to ten, and then counted to ten again, a little more slowly."
+            },
+            {
+              "id": "expansion:after-1#g1",
+              "text": "The first thing that friends do is wait for each other, and {{hero}} was good at that. The water wobbled and went smooth. A line of bubbles came up, one, two, three, and each one popped with a tiny tick. The moon had just put its head over the hill, and everything had a thin silver edge around it."
+            },
+            {
+              "id": "expansion:after-1#g2",
+              "text": "A breeze came over the grass to see what was happening, and went away again on tiptoe. The reeds leaned together and whispered. It was the time of day when you can hear small things: a beetle climbing a stalk, a drop falling off a leaf. {{hero}} listened to them all, and felt quite sure that it would be all right."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-2",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-2"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-2#g0",
+              "text": "The way home was short, and the grass was cool and a little wet. The windows of the house were yellow. Somebody indoors was putting plates on a table, clink, clink, clink. {{hero}} walked with careful feet, as you do when you are carrying something alive. The door had been left open, and the light came out across the step to meet them."
+            },
+            {
+              "id": "expansion:after-2#g1",
+              "text": "Indoors it smelled of soup and candle wax. The clock was ticking in its slow evening voice. There were slippers by the fire, and a cat who opened one eye, looked at the visitor, and closed it again. It was the kind of house where there is always room for one more, as long as nobody minds squeezing up."
+            },
+            {
+              "id": "expansion:after-2#g2",
+              "text": "It is a nice feeling to bring a friend home. You see everything again, as if it were new: the blue cups, the crooked step, the lamp with the dent in it. {{hero}} showed him all of it, in a whisper. Outside, the dark came right up to the windows, and the curtains were pulled across, and the house was snug."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "expansion:after-3",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "expansion",
+              "after-3"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "expansion:after-3#g0",
+              "text": "For a moment everything in the house was still. The fire had burned down to a red glow. The curtain lifted a little and sank back again, like something breathing. Outside, the moon had climbed up over the roof, and it looked in at the window. It is always quiet just after something good has happened. You can feel the whole room smiling."
+            },
+            {
+              "id": "expansion:after-3#g1",
+              "text": "The gold light went slowly around the room. It touched the cups and the chair and the end of {{hero}}'s nose, and it was as warm as a hand. Then it grew dimmer, very slowly, until there was only the lamp again. The clock went on ticking. The cat slept right through it all, and was sorry in the morning."
+            },
+            {
+              "id": "expansion:after-3#g2",
+              "text": "Far away, across the dark grass, the water gave one small ripple and lay still. The crickets stopped for a moment and then began again, more softly. {{hero}} felt warm from the top down, the way you do after cocoa. There was nothing to be afraid of. It was a gentle sort of magic, and it was nearly finished."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slotId": "coda",
+      "groups": [
+        {
+          "tags": [
+            [
+              "slot",
+              "coda"
+            ]
+          ],
+          "fragments": [
+            {
+              "id": "coda#g0",
+              "text": "The lamp went out, and the moon took over. Two friends lay under one blanket, and their breathing got slower, and slower, until it matched. {{treasure:the}} was safe. The promise was kept. Outside, the water was quiet, with a star in it. Goodnight, water. Goodnight, star. Goodnight, {{hero}}. You can close your eyes now. Sleep well."
+            },
+            {
+              "id": "coda#g1",
+              "text": "And that is the end of the story, {{hero}}, all except for the sleeping part. The house is dark. The door is shut, and everyone who belongs inside is inside. Somewhere a frog is singing one low note, over and over, to anyone who is still awake. He sings it a little more slowly each time. Goodnight, {{hero}}. Goodnight, friend. Goodnight."
+            },
+            {
+              "id": "coda#g2",
+              "text": "Everything was where it ought to be. {{treasure:the}} was on its shelf, and the friends were in the warm, and the moon was over the house. There was nothing left to fetch and nowhere left to go. The blanket was soft. The pillow was cool on one side and warm on the other. Goodnight, {{hero}}. Sleep now, and the morning will come and find you."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
